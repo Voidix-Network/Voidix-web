@@ -1,110 +1,162 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
-import RealtimeLoader from '../components/RealtimeLoader.astro';
 import { metadata } from '../data/site';
+
+const networks = [
+  { id: 'minigame', name: '小游戏' },
+  { id: 'survival', name: '生存' },
+];
 ---
 
 <BaseLayout meta={metadata.status} path="/status">
-  <section class="min-h-screen bg-gray-900 py-16" data-realtime>
+  <section class="min-h-screen bg-gray-900 py-16">
     <div class="container mx-auto max-w-6xl px-4">
       <Breadcrumb current="服务器状态" class="mb-8" />
 
       <header class="mb-12 text-center">
         <h1 class="mb-4 text-4xl font-bold text-white">服务器状态</h1>
         <p class="text-lg text-gray-300">实时查看 Voidix 网络的服务器状态和统计信息</p>
-        <div class="mt-6 flex items-center justify-center space-x-2">
+        <div class="mt-6 flex items-center justify-center space-x-2" role="status">
           <i class="h-2 w-2 rounded-full bg-gray-400" data-connection-dot></i>
           <span class="text-sm text-gray-400" data-connection-text>连接中...</span>
         </div>
       </header>
 
-      <div class="mb-12 grid grid-cols-1 gap-6 md:grid-cols-4" data-stat-cards>
-        <article class="rounded-lg border border-gray-700 bg-gray-800 p-6 transition-colors hover:border-gray-600">
-          <div class="animate-pulse" data-stat-skeleton>
-            <div class="mb-2 h-4 w-20 rounded bg-gray-600"></div><div class="h-8 w-16 rounded bg-gray-600"></div>
-          </div><div hidden data-stat-content>
-            <h2 class="mb-2 text-sm font-medium text-gray-400">总在线玩家</h2><p
-              class="text-2xl font-bold text-white"
-              data-stat-total-players
-            >
-              —
-            </p><p class="mt-1 text-sm text-gray-500">跨所有服务器</p>
-          </div>
+      <div class="mb-12 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6" data-stat-cards>
+        <article class="rounded-lg border border-gray-700 bg-gray-800 p-4 md:p-6">
+          <h2 class="mb-2 text-sm font-medium text-gray-400">总在线玩家</h2>
+          <p class="text-2xl font-bold tabular-nums" data-stat-total-players>—</p>
+          <p class="mt-1 text-sm text-gray-400" data-stat-scope>小游戏与生存服合计</p>
         </article>
-        <article class="rounded-lg border border-gray-700 bg-gray-800 p-6 transition-colors hover:border-gray-600">
-          <div class="animate-pulse" data-stat-skeleton>
-            <div class="mb-2 h-4 w-20 rounded bg-gray-600"></div><div class="h-8 w-16 rounded bg-gray-600"></div>
-          </div><div hidden data-stat-content>
-            <h2 class="mb-2 text-sm font-medium text-gray-400">在线服务器</h2><p
-              class="text-2xl font-bold text-white"
-              data-stat-online-servers
-            >
-              —
-            </p><p class="mt-1 text-sm text-gray-500">正常运行中</p>
-          </div>
+        <article class="rounded-lg border border-gray-700 bg-gray-800 p-4 md:p-6">
+          <h2 class="mb-2 text-sm font-medium text-gray-400">在线服务器</h2>
+          <p class="text-2xl font-bold tabular-nums" data-stat-online-servers>—</p>
+          <p class="mt-1 text-sm text-gray-400">在线 / 总数</p>
         </article>
-        <article class="rounded-lg border border-gray-700 bg-gray-800 p-6 transition-colors hover:border-gray-600">
-          <div class="animate-pulse" data-stat-skeleton>
-            <div class="mb-2 h-4 w-20 rounded bg-gray-600"></div><div class="h-8 w-16 rounded bg-gray-600"></div>
-          </div><div hidden data-stat-content>
-            <h2 class="mb-2 text-sm font-medium text-gray-400">总运行时间</h2><p
-              class="text-2xl font-bold text-white"
-              data-stat-total-uptime
-            >
-              —
-            </p><p class="mt-1 text-sm text-gray-500">自启动以来</p>
-          </div>
-        </article>
-        <article class="rounded-lg border border-gray-700 bg-gray-800 p-6 transition-colors hover:border-gray-600">
-          <div class="animate-pulse" data-stat-skeleton>
-            <div class="mb-2 h-4 w-20 rounded bg-gray-600"></div><div class="h-8 w-16 rounded bg-gray-600"></div>
-          </div><div hidden data-stat-content>
-            <h2 class="mb-2 text-sm font-medium text-gray-400">当前运行时间</h2><p
-              class="text-2xl font-bold text-white"
-              data-stat-current-uptime
-            >
-              —
-            </p><p class="mt-1 text-sm text-gray-500">本次持续运行</p>
-          </div>
-        </article>
+        {
+          networks.map(({ id, name }) => (
+            <article class="rounded-lg border border-gray-700 bg-gray-800 p-4 md:p-6">
+              <h2 class="mb-2 text-sm font-medium text-gray-400">{name}运行时间</h2>
+              <p class="text-xl font-bold tabular-nums sm:text-2xl" data-current-uptime={id}>
+                —
+              </p>
+              <p class="mt-1 text-sm text-gray-400">
+                累计 <span data-total-uptime={id}>—</span>
+              </p>
+            </article>
+          ))
+        }
       </div>
 
-      <section class="space-y-4">
-        <h2 class="mb-6 text-2xl font-bold text-white">服务器详情</h2>
-        <div class="space-y-4" data-server-groups>
-          {
-            [1, 2, 3].map(() => (
-              <article class="overflow-hidden rounded-lg border border-gray-700 bg-gray-800 animate-pulse">
-                <div class="p-4">
-                  <div class="flex items-center justify-between">
-                    <div class="flex items-center space-x-3">
-                      <div class="h-3 w-3 rounded-full bg-gray-600" />
-                      <div>
-                        <>
-                          <div class="mb-2 h-4 w-32 rounded bg-gray-600" />
-                          <div class="h-3 w-24 rounded bg-gray-700" />
-                        </>
-                      </div>
-                    </div>
-                    <div>
-                      <>
-                        <div class="mb-2 h-4 w-20 rounded bg-gray-600" />
-                        <div class="h-3 w-12 rounded bg-gray-700" />
-                      </>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))
-          }
-        </div>
+      <section class="space-y-8" data-server-groups>
+        {
+          networks.map(({ id, name }) => (
+            <section>
+              <div class="mb-4 flex items-center justify-between gap-2">
+                <h2 class="text-xl font-bold sm:text-2xl">{name}服务器</h2>
+                <span class="text-sm font-semibold text-gray-400" data-network-status={id}>
+                  连接中...
+                </span>
+              </div>
+              <div class="space-y-4" data-tree={id}>
+                <div class="h-20 animate-pulse rounded-lg bg-gray-800" />
+              </div>
+            </section>
+          ))
+        }
       </section>
+
+      <template id="server-group">
+        <details
+          class="overflow-hidden rounded-lg border border-gray-700 bg-gray-800 transition-colors hover:border-gray-600"
+        >
+          <summary
+            class="flex cursor-pointer list-none items-center justify-between gap-2 p-4 hover:bg-gray-700/40 [&::-webkit-details-marker]:hidden"
+            data-toggle-group
+          >
+            <span class="flex items-center gap-3">
+              <svg
+                class="h-5 w-5 text-gray-400 transition-transform"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg
+              >
+              <span
+                ><b class="block text-lg" data-name></b><small class="text-sm text-gray-400" data-online></small></span
+              >
+            </span>
+            <b class="text-lg font-semibold tabular-nums" data-count></b>
+          </summary>
+          <div class="space-y-3 border-t border-gray-700 bg-gray-900/40 p-3 sm:p-4" data-group-panel></div>
+        </details>
+      </template>
+      <template id="server-card">
+        <article class="rounded-lg border border-gray-700 bg-gray-800 p-4 transition-colors hover:border-gray-600">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-3">
+              <i class="h-3 w-3 shrink-0 rounded-full" data-dot></i>
+              <div><h3 class="font-semibold" data-name></h3><p class="text-sm text-gray-400" data-description></p></div>
+            </div>
+            <div class="shrink-0 text-right">
+              <p class="font-semibold tabular-nums" data-count></p>
+              <button
+                type="button"
+                class="cursor-pointer text-sm text-blue-400 hover:text-blue-300"
+                data-toggle-players
+                aria-expanded="false"
+                hidden>查看列表</button
+              >
+            </div>
+          </div>
+          <div class="mt-4 border-t border-gray-700 pt-4" data-player-panel hidden>
+            <h4 class="mb-2 text-sm font-medium text-gray-400" data-player-heading>在线玩家</h4>
+            <div class="grid gap-2 sm:grid-cols-2 md:grid-cols-3" data-players></div>
+          </div>
+          <p class="mt-3 rounded border border-red-800 bg-red-900/20 p-2 text-xs text-red-400" data-error hidden></p>
+        </article>
+      </template>
+      <template id="player-card">
+        <div
+          class="player-card flex items-center gap-2 rounded bg-gray-700 px-3 py-2 text-sm text-gray-300 transition-colors hover:bg-gray-600"
+        >
+          <div class="relative">
+            <img
+              alt=""
+              width="16"
+              height="16"
+              loading="lazy"
+              class="h-4 w-4 rounded-sm bg-gray-600"
+              data-player-avatar
+            />
+            <span
+              class="absolute -right-1 -top-1 h-2 w-2 rounded-full border border-gray-800 bg-green-500"
+              title="正版玩家"
+              hidden></span>
+          </div>
+          <span class="font-medium" data-name></span>
+        </div>
+      </template>
 
       <footer class="mt-16 border-t border-gray-700 pt-8 text-center text-xs text-gray-500">
         © 2026 Voidix Network. 实时服务器状态监控系统
       </footer>
     </div>
   </section>
-  <RealtimeLoader />
 </BaseLayout>
+
+<style is:global>
+  details[open] > [data-toggle-group] svg {
+    transform: rotate(90deg);
+    color: #60a5fa;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-group-panel],
+    [data-player-panel],
+    .player-card {
+      animation: fadeInUp 0.25s ease-out;
+    }
+  }
+</style>

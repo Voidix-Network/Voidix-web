@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import RealtimeLoader from '../components/RealtimeLoader.astro';
 import HeroSection from '../components/home/HeroSection.astro';
 import AboutSection from '../components/home/AboutSection.astro';
 import ServersSection from '../components/home/ServersSection.astro';
@@ -29,7 +28,6 @@ const schema = [
   <AboutSection />
   <TeamSection />
   <TimelineSection />
-  <RealtimeLoader />
 
   <script>
     const reveal = (node: HTMLElement) => {
@@ -66,7 +64,9 @@ const schema = [
           const progress = frame / 18;
           render(
             Array.from({ length }, (_, index) =>
-              index < Math.floor(progress * next.length) ? next[index] || '' : glyphs[Math.floor(Math.random() * glyphs.length)],
+              index < Math.floor(progress * next.length)
+                ? next[index] || ''
+                : glyphs[Math.floor(Math.random() * glyphs.length)],
             ).join(''),
           );
           frame += 1;
