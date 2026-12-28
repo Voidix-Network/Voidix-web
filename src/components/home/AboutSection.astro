@@ -14,65 +14,27 @@
             Voidix是一个由开发者NekoSora和CYsonHab创建的公益小游戏Minecraft服务器，继承VBPIXEL和EternalStar的精神。我们坚持无商业化运营，致力于为所有玩家提供公平与和谐的游戏环境。
           </p>
 
-          <div class="mt-6 hidden grid-cols-3 gap-3 sm:grid">
-            <div
-              class="rounded-lg border border-[#2a365c] bg-[#1a1f2e] px-4 py-3 transition-colors duration-200 hover:bg-[#1f2538]/60"
-            >
-              <div class="mb-1 whitespace-nowrap text-xs text-gray-400">在线玩家</div>
-              <div class="text-center text-base font-bold text-white" data-total-players>0人</div>
+          <div class="mt-6 grid grid-cols-3 gap-2 text-center sm:gap-3">
+            <div class="rounded-lg border border-[#2a365c] bg-[#1a1f2e] px-2 py-3">
+              <div class="mb-1 text-xs text-gray-400">在线玩家</div>
+              <div class="font-bold text-white" data-total-players>—</div>
             </div>
-            <div
-              class="rounded-lg border border-[#2a365c] bg-[#1a1f2e] px-4 py-3 transition-colors duration-200 hover:bg-[#1f2538]/60"
-            >
-              <div class="mb-1 whitespace-nowrap text-xs text-gray-400">运行时间</div>
-              <div
-                class="flex items-center justify-center whitespace-nowrap text-base font-bold text-white"
-                data-current-uptime
-              >
-                0分
-              </div>
-            </div>
-            <div
-              class="rounded-lg border border-[#2a365c] bg-[#1a1f2e] px-4 py-3 transition-colors duration-200 hover:bg-[#1f2538]/60"
-            >
-              <div class="mb-1 whitespace-nowrap text-xs text-gray-400">总运行时长</div>
-              <div
-                class="flex items-center justify-center whitespace-nowrap text-base font-bold text-white"
-                data-total-uptime
-              >
-                0分
-              </div>
-            </div>
-          </div>
-
-          <div class="mt-6 grid grid-cols-3 gap-2 sm:hidden">
-            <div class="rounded-lg border border-[#2a365c] bg-[#1a1f2e] px-3 py-3">
-              <div class="mb-1 text-center text-xs text-gray-400">在线玩家</div>
-              <div
-                class="flex items-center justify-center whitespace-nowrap text-base font-bold text-white"
-                data-total-players
-              >
-                0人
-              </div>
-            </div>
-            <div class="rounded-lg border border-[#2a365c] bg-[#1a1f2e] px-3 py-3">
-              <div class="mb-1 text-center text-xs text-gray-400">运行时间</div>
-              <div
-                class="flex items-center justify-center whitespace-nowrap text-base font-bold text-white"
-                data-current-uptime
-              >
-                0分
-              </div>
-            </div>
-            <div class="rounded-lg border border-[#2a365c] bg-[#1a1f2e] px-3 py-3">
-              <div class="mb-1 text-center text-xs text-gray-400">总运行时间</div>
-              <div
-                class="flex items-center justify-center whitespace-nowrap text-base font-bold text-white"
-                data-total-uptime
-              >
-                0分
-              </div>
-            </div>
+            {
+              [
+                ['minigame', '小游戏'],
+                ['survival', '生存'],
+              ].map(([id, label]) => (
+                <div class="rounded-lg border border-[#2a365c] bg-[#1a1f2e] px-2 py-3">
+                  <div class="mb-1 text-xs text-gray-400">{label}运行时间</div>
+                  <div class="font-bold text-white" data-current-uptime={id}>
+                    —
+                  </div>
+                  <div class="mt-1 text-xs text-gray-400">
+                    累计 <span data-total-uptime={id}>—</span>
+                  </div>
+                </div>
+              ))
+            }
           </div>
         </div>
       </div>
@@ -88,7 +50,7 @@
                 <div class="flex items-center justify-between">
                   <div class="mr-3 flex flex-shrink items-center gap-3">
                     <div
-                      class="h-4 w-4 flex-shrink-0 rounded-full bg-red-500"
+                      class="h-4 w-4 flex-shrink-0 rounded-full bg-gray-400"
                       id="minigame-status-dot-desktop"
                       data-minigame-about-dot
                     >
@@ -96,11 +58,11 @@
                     <span class="text-sm font-medium text-gray-200 md:text-base">小游戏服务器</span>
                   </div>
                   <div
-                    class="min-w-[70px] flex-shrink-0 whitespace-nowrap text-right font-mono text-sm font-semibold text-red-400 md:text-base"
+                    class="min-w-[70px] flex-shrink-0 whitespace-nowrap text-right font-mono text-sm font-semibold text-gray-400 md:text-base"
                     id="minigame-status-badge-desktop"
                     data-minigame-summary
                   >
-                    连接失败
+                    连接中...
                   </div>
                 </div>
               </div>
@@ -109,18 +71,19 @@
                 <div class="flex items-center justify-between">
                   <div class="mr-3 flex flex-shrink items-center gap-3">
                     <div
-                      class="h-4 w-4 flex-shrink-0 animate-pulse rounded-full bg-yellow-500"
+                      class="h-4 w-4 flex-shrink-0 rounded-full bg-gray-400"
                       id="survival-status-dot-desktop"
+                      data-survival-about-dot
                     >
                     </div>
                     <span class="text-sm font-medium text-gray-200 md:text-base">生存服务器</span>
                   </div>
                   <div
-                    class="min-w-[70px] flex-shrink-0 whitespace-nowrap text-right font-mono text-sm font-semibold text-yellow-400 md:text-base"
+                    class="min-w-[70px] flex-shrink-0 whitespace-nowrap text-right font-mono text-sm font-semibold text-gray-400 md:text-base"
                     id="survival-status-badge-desktop"
                     data-survival-summary
                   >
-                    连接失败
+                    连接中...
                   </div>
                 </div>
               </div>
