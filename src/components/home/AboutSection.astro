@@ -1,108 +1,46 @@
 ---
-
+import { servers } from '../../data/site';
 ---
 
-<section class="mb-32 scroll-mt-32 2xl:mb-24" id="about">
-  <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 2xl:py-16">
-    <div class="flex flex-col items-center gap-8 md:flex-row md:gap-12">
-      <div class="md:w-1/2">
-        <div data-motion="fade-left" style="--motion-distance: 20px">
-          <h2 class="mb-6 text-3xl font-bold">
-            关于<span class="ml-2"><span class="gradient-text font-bold font-sans">Voidix</span></span>
-          </h2>
-          <p class="mb-6 text-gray-400">
-            Voidix是一个由开发者NekoSora和CYsonHab创建的公益小游戏Minecraft服务器，继承VBPIXEL和EternalStar的精神。我们坚持无商业化运营，致力于为所有玩家提供公平与和谐的游戏环境。
-          </p>
-
-          <div class="mt-6 grid grid-cols-3 gap-2 text-center sm:gap-3">
-            <div class="rounded-lg border border-[#2a365c] bg-[#1a1f2e] px-2 py-3">
-              <div class="mb-1 text-xs text-gray-400">在线玩家</div>
-              <div class="font-bold text-white" data-total-players>—</div>
-            </div>
-            {
-              [
-                ['minigame', '小游戏'],
-                ['survival', '生存'],
-              ].map(([id, label]) => (
-                <div class="rounded-lg border border-[#2a365c] bg-[#1a1f2e] px-2 py-3">
-                  <div class="mb-1 text-xs text-gray-400">{label}运行时间</div>
-                  <div class="font-bold text-white" data-current-uptime={id}>
-                    —
-                  </div>
-                  <div class="mt-1 text-xs text-gray-400">
-                    累计 <span data-total-uptime={id}>—</span>
-                  </div>
-                </div>
-              ))
-            }
-          </div>
-        </div>
+<section class="wrap" id="about">
+  <div class="home-section">
+    <div class="grid gap-8 md:grid-cols-2">
+      <h2 class="section-title">Voidix 是什么？</h2>
+      <div>
+        <p class="max-w-2xl text-lg leading-8 text-gray-400">
+          Voidix 是 NekoSora 和 CYsonHab 创立的一个 Minecraft 公益服务器，继承了 VBPIXEL 和 EternalStar
+          的精神。我们坚持无商业化运营，致力于为所有玩家提供公平与和谐的游戏环境。
+        </p>
+        <a href="/status/" class="mt-6 inline-flex items-center gap-2 text-sm font-medium hover:underline"
+          >查看完整状态 <span aria-hidden="true">→</span></a
+        >
       </div>
-
-      <div class="relative mt-10 md:mt-0 md:w-1/2">
-        <div data-motion="fade-right" style="--motion-distance: 20px">
-          <div class="absolute -left-8 -top-8 h-32 w-32 rounded-full bg-blue-600 opacity-20 blur-3xl"></div>
-          <div class="absolute -bottom-8 -right-8 h-32 w-32 rounded-full bg-indigo-600 opacity-20 blur-3xl"></div>
-          <div class="relative rounded-2xl border border-[#2a365c] bg-[#1a1f2e]/50 p-6 backdrop-blur-sm md:p-8">
-            <h3 class="mb-5 text-center text-xl font-bold md:text-left">服务器状态</h3>
-            <div class="space-y-4">
-              <div class="rounded-lg border border-[#2a365c]/70 bg-[#151b2d]/80 px-5 py-4">
-                <div class="flex items-center justify-between">
-                  <div class="mr-3 flex flex-shrink items-center gap-3">
-                    <div
-                      class="h-4 w-4 flex-shrink-0 rounded-full bg-gray-400"
-                      id="minigame-status-dot-desktop"
-                      data-minigame-about-dot
-                    >
-                    </div>
-                    <span class="text-sm font-medium text-gray-200 md:text-base">小游戏服务器</span>
-                  </div>
-                  <div
-                    class="min-w-[70px] flex-shrink-0 whitespace-nowrap text-right font-mono text-sm font-semibold text-gray-400 md:text-base"
-                    id="minigame-status-badge-desktop"
-                    data-minigame-summary
-                  >
-                    连接中...
-                  </div>
-                </div>
-              </div>
-
-              <div class="rounded-lg border border-[#2a365c]/70 bg-[#151b2d]/80 px-5 py-4">
-                <div class="flex items-center justify-between">
-                  <div class="mr-3 flex flex-shrink items-center gap-3">
-                    <div
-                      class="h-4 w-4 flex-shrink-0 rounded-full bg-gray-400"
-                      id="survival-status-dot-desktop"
-                      data-survival-about-dot
-                    >
-                    </div>
-                    <span class="text-sm font-medium text-gray-200 md:text-base">生存服务器</span>
-                  </div>
-                  <div
-                    class="min-w-[70px] flex-shrink-0 whitespace-nowrap text-right font-mono text-sm font-semibold text-gray-400 md:text-base"
-                    id="survival-status-badge-desktop"
-                    data-survival-summary
-                  >
-                    连接中...
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-6 text-center">
-              <a
-                href="/status"
-                class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
-              >
-                查看完整状态
-                <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
+    </div>
+    <div class="mt-12 grid gap-8 border-t pt-8 tabular-nums md:grid-cols-3 md:divide-x">
+      <div>
+        <p class="text-sm text-gray-400">在线玩家</p>
+        <p class="mt-3 text-3xl tracking-tight" data-total-players>—</p>
+        <p class="mt-2 text-sm text-gray-400" data-stat-scope>小游戏与生存服合计</p>
+      </div>
+      {
+        servers.map(({ id, name }) => (
+          <div class="md:pl-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-gray-400">
+              <span>{name}运行时间</span>
+              <a href={`/status/#${id}`} class="flex items-center gap-2">
+                <i class="size-2 rounded-full bg-gray-400" data-status-dot={id} />
+                <span data-status={id}>连接中...</span>
               </a>
             </div>
+            <p class="mt-3 text-3xl tracking-tight" data-current-uptime={id}>
+              —
+            </p>
+            <p class="mt-2 text-sm text-gray-400">
+              累计 <span data-total-uptime={id}>—</span>
+            </p>
           </div>
-        </div>
-      </div>
+        ))
+      }
     </div>
   </div>
 </section>

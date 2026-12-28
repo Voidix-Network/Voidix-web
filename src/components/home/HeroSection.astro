@@ -1,115 +1,340 @@
 ---
+import { servers } from '../../data/site';
+import CopyAddress from '../CopyAddress.astro';
 import LucideIcon from '../LucideIcon.astro';
+const highlights = [
+  ['公平至上的 Minecraft 体验', '免费加入，没有付费优势。'],
+  ['NekoSora 和 CYAN-HEX', '两位开发者共同创建了 Voidix。'],
+  ['传承 VBPIXEL 和 EternalStar', '延续公益、免费、和谐的社区精神。'],
+];
 ---
 
-<section
-  class="relative flex flex-col select-none px-6 min-[976px]:min-h-[min(calc(100svh-var(--header-height)),1100px)]"
-  style="--header-height: 64px"
-  data-realtime
->
-  <div
-    class="relative mx-auto flex min-h-[min(calc(100svh-var(--header-height)),1100px)] w-full max-w-[1400px] flex-none flex-col justify-center min-[976px]:min-h-0 min-[976px]:flex-1"
-  >
-    <div
-      class="relative flex min-h-0 flex-1 flex-col items-center justify-center pb-[2.5em] min-[976px]:flex-row min-[976px]:items-center min-[976px]:justify-between min-[976px]:gap-0 min-[976px]:py-[2.5em]"
-    >
-      <div
-        class="pointer-events-none relative z-0 flex min-h-0 min-w-0 flex-1 w-full min-[976px]:absolute min-[976px]:inset-0 min-[976px]:flex-none min-[976px]:w-auto"
-      >
-        <div
-          class="absolute left-1/2 top-1/2 aspect-[3/2] h-[min(125vw,400px)] max-w-[100vw] -translate-x-1/2 -translate-y-1/2 min-[768px]:h-[min(100vw,650px)] min-[976px]:h-full min-[976px]:max-h-[560px] min-[976px]:w-auto min-[976px]:max-w-[min(1080px,100vw)]"
-        >
-          <figure class="absolute inset-0 flex items-center justify-center">
-            <img
-              src="/logo.svg"
-              alt="Voidix"
-              class="block h-[clamp(300px,82vw,360px)] w-auto max-w-none min-[768px]:h-[clamp(300px,100vw,650px)] min-[976px]:h-[clamp(300px,calc(75vw-645px),400px)]"
-            />
-          </figure>
-        </div>
+<section class="hero" aria-labelledby="headline">
+  <div class="wrap frame">
+    <div class="stage">
+      <div class="art">
+        <img src="/logo.svg" alt="Voidix" fetchpriority="high" width="420" height="420" />
       </div>
-
-      <header
-        class="relative z-10 order-2 mx-auto flex w-full max-w-[444px] flex-col items-center gap-4 text-center min-[976px]:order-none min-[976px]:mx-0 min-[976px]:items-start min-[976px]:gap-8 min-[976px]:text-left"
-        data-motion="fade-up"
-      >
-        <p class="hidden text-[15px] font-medium text-gray-400 min-[976px]:block">公平至上的Minecraft体验</p>
-        <h1
-          class="text-[48px] font-normal leading-[56px] tracking-[-0.06em] text-white min-[480px]:text-[64px] min-[480px]:leading-[64px] min-[976px]:!text-[64px] min-[976px]:!leading-[64px]"
-        >
-          下一代<br />公益服务器
-        </h1>
-        <p
-          class="relative min-h-6 w-full max-w-sm text-center font-mono text-base leading-6 text-gray-400 min-[976px]:hidden"
-          data-hero-scramble
-          aria-live="polite"
-        >
-          <span class="invisible" aria-hidden="true" data-hero-scramble-measure
-            >继承VBPIXEL和EternalStar精神的公益小游戏服务器</span
+      <header>
+        <h1 id="headline">下一代<wbr />公益服务器</h1>
+        <p class="scramble font-mono">
+          <span class="invisible" aria-hidden="true">{highlights[2][0]}</span>
+          <span aria-hidden="true" data-hero-scramble data-phrases={JSON.stringify(highlights.map(([title]) => title))}
+            >{highlights[0][0]}</span
           >
-          <span class="absolute inset-0" data-hero-scramble-output>公平至上的Minecraft体验</span>
+          <span class="sr-only">{highlights.map(([title, detail]) => title + '，' + detail).join('')}</span>
         </p>
-        <div
-          class="mt-3 flex w-full flex-col items-center justify-center gap-3 min-[640px]:flex-row min-[768px]:w-min min-[976px]:mt-0 min-[976px]:items-start min-[976px]:justify-start"
-        >
-          <a
-            href="#versions"
-            class="inline-flex h-10 w-full shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#6a93ff] px-3 text-base font-medium text-[#08090a] transition-colors hover:bg-[#7367f0] min-[640px]:w-auto"
-            >加入方式<LucideIcon name="external-link" class="h-4 w-4" /></a
-          >
-          <a
-            href="/status/"
-            class="inline-flex h-10 w-full shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/15 px-3 text-base font-medium text-gray-200 transition-colors hover:border-white/30 hover:bg-white/5 hover:text-white min-[640px]:w-auto"
-            >服务器状态</a
-          >
+        <div class="join">
+          <a href="#versions" class="action primary">加入方式</a>
+          <a href="/status/" class="action">服务器状态</a>
         </div>
       </header>
-
-      <div
-        class="relative z-10 order-3 mt-7 hidden w-full max-w-[301px] text-center text-[17px] leading-7 text-gray-400 min-[976px]:order-none min-[976px]:mx-0 min-[976px]:mt-0 min-[976px]:block min-[976px]:text-left"
-        data-motion="fade-up"
-        style="--motion-delay: 140ms"
-      >
-        <p>由开发者NekoSora和CYAN-HEX创建</p>
-        <p class="mt-1">继承VBPIXEL和EternalStar精神的公益小游戏服务器</p>
+      <div class="highlights">
+        {
+          highlights.map(([title, description]) => (
+            <button type="button" aria-expanded="false">
+              <strong>{title}</strong>
+              <span>{description}</span>
+            </button>
+          ))
+        }
       </div>
     </div>
-  </div>
-
-  <div
-    class="relative z-10 mx-auto w-full max-w-6xl shrink-0 pb-10 pt-6"
-    data-motion="fade-up"
-    style="--motion-delay: 280ms"
-  >
-    <div class="mb-4 flex items-center justify-between px-1">
-      <h2 class="text-sm font-medium text-white">服务器</h2><span class="text-xs text-gray-500">实时状态</span>
-    </div>
-    <div class="grid gap-3 md:grid-cols-2">
+    <div class="networks">
       {
-        ['minigame', 'survival'].map((id) => (
-          <article class="border border-white/10 bg-[#0d0d0f] px-5 py-5">
-            <div class="flex items-center gap-2 text-sm">
-              <span class="h-3 w-3 rounded-full bg-gray-400" {...{ ['data-' + id + '-hero-dot']: true }} />
-              {id === 'minigame' ? '小游戏' : '生存'}
-              <span class="ml-auto text-gray-400" {...{ ['data-' + id + '-status']: true }}>
-                连接中...
-              </span>
-            </div>
-            <div class="mt-3 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <span class="font-mono text-sm text-gray-200">{id}.voidix.net</span>
-              <span class="text-xs text-gray-500">Java {id === 'minigame' ? '26.1–26.1.2' : '1.7.2–最新'}</span>
-            </div>
+        servers.map(({ id, name, address, version, icon }) => (
+          <article>
+            <h2>
+              <LucideIcon name={icon} class="size-5" />
+              {name}服务器
+            </h2>
+            <CopyAddress address={address} />
+            <span class="version">Java {version}</span>
+            <a href={`/status/#${id}`} class="flex items-center gap-2 whitespace-nowrap text-sm">
+              <>
+                <i data-status-dot={id} class="size-2 rounded-full bg-gray-400" />
+                <span data-status={id}>连接中...</span>
+              </>
+            </a>
           </article>
         ))
       }
     </div>
-    <a
-      href="https://geysermc.org/wiki/geyser/"
-      class="mt-3 flex items-center gap-2 border border-white/10 px-5 py-3 text-xs text-gray-500 transition-colors hover:bg-white/[0.03] hover:text-gray-300 sm:px-6"
-      ><LucideIcon name="check" class="h-4 w-4 text-green-400" />基岩版可加入<LucideIcon
-        name="external-link"
-        class="ml-auto h-3.5 w-3.5"
-      /></a
-    >
   </div>
 </section>
+<style>
+  .hero {
+    overflow: clip;
+  }
+  .frame {
+    display: flex;
+    flex-direction: column;
+    min-height: min(calc(100svh - 64px), 1100px);
+    position: relative;
+  }
+  .stage {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 0;
+  }
+  .art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    --logo-size: min(29vw, 440px, 65svh);
+    display: grid;
+    place-items: center;
+  }
+  .art img,
+  .art::before {
+    position: absolute;
+    width: var(--logo-size);
+    max-width: none;
+    aspect-ratio: 1;
+  }
+  .art::before {
+    content: '';
+    background: url('/logo.svg') center / contain no-repeat;
+    filter: blur(34px);
+    opacity: 0.62;
+    transition:
+      opacity 0.5s,
+      transform 0.5s;
+  }
+  .stage:has([aria-expanded='true']) .art::before {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+
+  header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+    width: 100%;
+    max-width: 444px;
+  }
+  h1 {
+    font-size: 64px;
+    line-height: 64px;
+    font-weight: 400;
+    letter-spacing: -0.042em;
+    word-break: keep-all;
+  }
+  .join {
+    display: flex;
+    gap: 12px;
+  }
+  .join .action {
+    min-width: 124px;
+    padding-inline: 24px;
+  }
+  .scramble {
+    display: none;
+  }
+  .highlights {
+    position: relative;
+    width: min(364px, 34%);
+    padding: 32px 8px;
+    display: grid;
+    gap: 8px;
+  }
+  .highlights button {
+    text-align: left;
+    line-height: 24px;
+    color: var(--muted);
+  }
+  .highlights strong {
+    display: block;
+    font-weight: 550;
+    color: var(--ink);
+    transition: color 500ms;
+  }
+  .highlights span {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      max-height 200ms ease-out,
+      opacity 300ms;
+  }
+  .highlights button[aria-expanded='true'] span {
+    max-height: 72px;
+    opacity: 1;
+  }
+  .highlights:has([aria-expanded='true']) button[aria-expanded='false'] strong {
+    color: var(--muted);
+  }
+  @media (min-width: 961px) {
+    :global(body:has(.consent-bar:not([hidden]))) .frame {
+      padding-bottom: 70px;
+    }
+  }
+  .networks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 34px 0 50px;
+    position: relative;
+  }
+  article,
+  article h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  article {
+    justify-content: space-between;
+    padding-right: clamp(20px, 4vw, 64px);
+  }
+  article + article {
+    border-left: 1px solid var(--line);
+    padding: 0 0 0 clamp(20px, 4vw, 64px);
+  }
+  article h2 {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .version {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  @media (width < 1150px) {
+    article {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    article :global(.copy-address) {
+      grid-row: 2;
+    }
+    article a {
+      grid-area: 1 / 2;
+      justify-self: end;
+    }
+    .version {
+      text-align: right;
+    }
+  }
+  @media (width < 961px) {
+    .stage {
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 0 40px;
+    }
+    .art {
+      position: relative;
+      width: 100%;
+      height: min(60vw, 390px);
+      --logo-size: min(84vw, 510px);
+    }
+    header {
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+    h1 {
+      font-size: 48px;
+      line-height: 56px;
+    }
+    .scramble {
+      display: grid;
+      position: relative;
+      width: 100%;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 24px;
+    }
+    [data-hero-scramble] {
+      position: absolute;
+      inset: 0;
+    }
+    [data-scrambling] {
+      word-break: break-all;
+    }
+    .join {
+      margin-top: 12px;
+    }
+    .highlights {
+      display: none;
+    }
+  }
+  @media (width < 780px) {
+    .networks {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 10px 0 32px;
+    }
+    article,
+    article + article {
+      border: 0;
+      padding: 0;
+    }
+    article + article {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+  }
+  @media (width < 601px) {
+    .art {
+      height: min(75vw, 240px);
+      --logo-size: min(90vw, 360px);
+    }
+    .networks {
+      font-size: 14px;
+    }
+  }
+  @media (width < 401px) {
+    .join {
+      width: 100%;
+      flex-direction: column;
+    }
+  }
+  @media (width < 370px) {
+    .version {
+      font-size: 11px;
+    }
+    article :global(.copy-address) {
+      font-size: 12px;
+    }
+  }
+</style>
+<script>
+  import { cyclePhrases } from '../../scripts/scramble';
+  const output = document.querySelector<HTMLElement>('[data-hero-scramble]')!;
+  cyclePhrases(output, JSON.parse(output.dataset.phrases!));
+
+  const group = document.querySelector<HTMLElement>('.highlights')!;
+  const buttons = [...group.querySelectorAll('button')];
+  let pending: number;
+  function expand(active?: HTMLButtonElement) {
+    clearTimeout(pending);
+    buttons.forEach((button) => button.setAttribute('aria-expanded', String(button === active)));
+  }
+  buttons.forEach((button) => {
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(pending);
+      pending = window.setTimeout(() => expand(button), group.querySelector('[aria-expanded=true]') ? 0 : 50);
+    });
+    button.addEventListener('click', (event) =>
+      expand(
+        button.ariaExpanded === 'true' && (event.detail === 0 || matchMedia('(hover:none)').matches)
+          ? undefined
+          : button,
+      ),
+    );
+  });
+  group.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') expand();
+  });
+  group.addEventListener('focusout', () => expand());
+  group.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') expand();
+  });
+</script>

@@ -1,0 +1,64 @@
+---
+import LucideIcon from './LucideIcon.astro';
+interface Props {
+  address: string;
+}
+const { address } = Astro.props;
+---
+
+<button type="button" data-copy={address} aria-label={`复制 ${address}`} class="copy-address">
+  <span>{address}</span>
+  <LucideIcon name="copy" class="size-4" />
+  <span role="status"></span>
+</button>
+<style>
+  .copy-address {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font:
+      14px/24px 'Geist Mono Variable',
+      monospace;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+  .copy-address :global(svg) {
+    color: var(--muted);
+    transition: color 150ms;
+  }
+  .copy-address:hover :global(svg) {
+    color: white;
+  }
+  [role='status']:not(:empty) {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    right: 0;
+    background: var(--ink);
+    color: black;
+    border-radius: 6px;
+    padding: 1px 9px;
+    font-size: 12px;
+  }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const feedback = button.querySelector<HTMLElement>('[role=status]')!;
+    let timer: number;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        feedback.textContent = '已复制';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(button.firstElementChild!);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        feedback.textContent = '请手动复制';
+      }
+      clearTimeout(timer);
+      timer = window.setTimeout(() => (feedback.textContent = ''), 1800);
+    });
+  });
+</script>

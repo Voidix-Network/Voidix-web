@@ -57,6 +57,27 @@ export const metadata: Record<string, Meta> = {
   login: { title: '登录 | Voidix', description: '使用游戏账号登录 Voidix。', noindex: true },
 };
 
+export const servers = [
+  {
+    id: 'minigame',
+    name: '小游戏',
+    address: 'minigame.voidix.net',
+    version: '26.1–26.1.2',
+    icon: 'trophy',
+    description: '我们有起床战争等玩法，更多玩法正在持续更新中！',
+    features: ['支持 26.1–26.1.2', '持续优化性能', '多种玩法可选择'],
+  },
+  {
+    id: 'survival',
+    name: '生存',
+    address: 'survival.voidix.net',
+    version: '1.7.2–最新',
+    icon: 'mountain',
+    description: '没有花里胡哨的特效，没有乱糟糟的界面，只有最纯净的生存。',
+    features: ['极致的性能', '超纯净生存', '装有回档保护'],
+  },
+] as const;
+
 export const navigation = [
   { href: '/status/', label: '状态页' },
   { href: '/faq/', label: '常见问题' },

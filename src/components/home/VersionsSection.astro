@@ -1,135 +1,151 @@
 ---
+import { servers } from '../../data/site';
+import CopyAddress from '../CopyAddress.astro';
 import LucideIcon from '../LucideIcon.astro';
-
-const javaSteps = ['启动Minecraft Java版', '点击"多人游戏"', '点击"添加服务器"', '点击"完成"并加入服务器'];
-const bedrockSteps = [
-  '启动Minecraft基岩版 (Windows 10/11, Mobile, Xbox, PS, Switch)',
-  '点击"游戏" → "服务器"选项卡',
-  '滚动到底部，点击"添加服务器"',
-  '点击"保存"，然后在服务器列表中找到并加入Voidix',
-];
+const versions = [
+  {
+    id: 'java',
+    label: 'Java 版',
+    icon: 'monitor',
+    steps: [
+      '启动电脑版 Minecraft Java 版。',
+      '点击「多人游戏」。',
+      '点击「添加服务器」。',
+      '输入下方任一服务器地址。',
+      '点击「完成」，选择服务器并加入。',
+    ],
+  },
+  {
+    id: 'bedrock',
+    label: '基岩版',
+    icon: 'smartphone',
+    steps: [
+      '启动 Minecraft 基岩版（Windows 10/11、Mobile、Xbox、PS、Switch）。',
+      '点击「游戏」，切换到「服务器」选项卡。',
+      '滚动到底部，点击「添加服务器」。',
+      '服务器名称可填 Voidix 或任意名称，输入下方任一地址和端口。',
+      '点击「保存」，在服务器列表中找到并加入 Voidix。',
+    ],
+  },
+] as const;
 ---
 
-<section class="px-5 py-16 sm:px-6 sm:py-24" id="versions">
-  <div class="mx-auto max-w-6xl border-t border-white/10 pt-12 sm:pt-20">
-    <div class="max-w-2xl">
-      <h2 class="text-[42px] font-semibold leading-[1.1] text-white" data-motion="fade-up">怎么加入</h2>
-      <p class="mt-5 text-[17px] leading-7 text-gray-400" data-motion="fade-up" style="--motion-delay: 80ms">
-        按你的设备选择一个标签，照着做就能进服。两个服务器的地址都在下面。
-      </p>
+<section id="versions" class="wrap">
+  <div class="home-section grid gap-10 min-[961px]:grid-cols-[1fr_1.4fr]">
+    <div>
+      <h2 class="section-title">怎么加入</h2>
+      <p class="section-intro max-w-sm">按你的设备选择连接指南。两个服务器的地址都在下面。</p>
     </div>
-
-    <div
-      class="mt-12 overflow-hidden rounded-lg border border-white/10 bg-[#111113]"
-      data-motion="fade-up"
-      style="--motion-delay: 160ms"
-    >
-      <div class="relative flex border-b border-white/10" role="tablist" aria-label="连接平台">
-        <button
-          class="tab-btn px-5 py-4 text-sm font-medium text-white sm:px-6"
-          data-version-tab="0"
-          type="button"
-          role="tab"
-          aria-selected="true">Java版连接</button
-        >
-        <button
-          class="tab-btn px-5 py-4 text-sm font-medium text-gray-500 transition-colors hover:text-white sm:px-6"
-          data-version-tab="1"
-          type="button"
-          role="tab"
-          aria-selected="false">基岩版连接</button
-        >
-        <div class="absolute bottom-0 h-px bg-[#6a93ff] transition-all duration-200" data-version-underline></div>
+    <div>
+      <div class="flex gap-8 border-b" role="tablist" aria-label="连接平台">
+        {
+          versions.map(({ id, label, icon }, i) => (
+            <button
+              id={id + '-tab'}
+              class="tab"
+              type="button"
+              role="tab"
+              aria-controls={id + '-guide'}
+              aria-selected={i === 0}
+              tabindex={i === 0 ? 0 : -1}
+            >
+              <LucideIcon name={icon} class="size-4" />
+              {label}连接
+            </button>
+          ))
+        }
       </div>
-
-      <div class="relative overflow-hidden transition-[height] duration-200" data-version-container>
-        <div class="flex transition-transform duration-200" data-version-slider>
-          <div class="w-full flex-shrink-0" data-version-panel role="tabpanel">
-            <div class="p-6 sm:p-8">
-              <div class="flex items-center gap-4">
-                <LucideIcon name="monitor" class="h-5 w-5 text-[#a6b8ff]" />
-                <div>
-                  <h3 class="text-lg font-medium text-white">Java版玩家连接指南</h3>
-                  <p class="mt-1 text-sm text-gray-500">适用于PC端Minecraft Java版</p>
-                </div>
-              </div>
-              <ol class="mt-7 divide-y divide-white/10 border-y border-white/10">
-                {
-                  javaSteps.slice(0, 3).map((step, index) => (
-                    <li class="flex gap-5 py-4 text-sm text-gray-300">
-                      <>
-                        <span class="w-4 text-[#a6b8ff]">{index + 1}</span>
-                        <span>{step}</span>
-                      </>
-                    </li>
-                  ))
-                }
-                <li class="flex gap-5 py-4 text-sm text-gray-300">
-                  <span class="w-4 text-[#a6b8ff]">4</span>
+      {
+        versions.map(({ id, steps, label }, i) => (
+          <div id={id + '-guide'} role="tabpanel" aria-labelledby={id + '-tab'} hidden={i !== 0}>
+            <h3 class="sr-only">{label}玩家连接指南</h3>
+            <ol class="divide-y">
+              {steps.map((step, index) => (
+                <li class="flex gap-5 py-5 text-gray-300">
+                  <span class="font-mono text-sm leading-6 text-gray-500">0{index + 1}</span>
                   <div>
-                    <span>输入服务器地址：</span><div class="mt-3 flex flex-wrap gap-2 font-mono text-xs text-white">
-                      <span class="rounded-md bg-white/5 px-3 py-2">minigame.voidix.net</span><span
-                        class="rounded-md bg-white/5 px-3 py-2">survival.voidix.net</span
-                      >
-                    </div>
-                  </div>
-                </li>
-                <li class="flex gap-5 py-4 text-sm text-gray-300">
-                  <span class="w-4 text-[#a6b8ff]">5</span><span>{javaSteps[3]}</span>
-                </li>
-              </ol>
-            </div>
-          </div>
-
-          <div class="w-full flex-shrink-0" data-version-panel role="tabpanel">
-            <div class="p-6 sm:p-8">
-              <div class="flex items-center gap-4">
-                <LucideIcon name="smartphone" class="h-5 w-5 text-green-400" />
-                <div>
-                  <h3 class="text-lg font-medium text-white">基岩版玩家连接指南</h3>
-                  <p class="mt-1 text-sm text-gray-500">
-                    启动Minecraft基岩版 (Windows 10/11, Mobile, Xbox, PS, Switch)
-                  </p>
-                </div>
-              </div>
-              <ol class="mt-7 divide-y divide-white/10 border-y border-white/10">
-                {
-                  bedrockSteps.slice(0, 3).map((step, index) => (
-                    <li class="flex gap-5 py-4 text-sm text-gray-300">
-                      <>
-                        <span class="w-4 text-green-400">{index + 1}</span>
-                        <span>{step}</span>
-                      </>
-                    </li>
-                  ))
-                }
-                <li class="flex gap-5 py-4 text-sm text-gray-300">
-                  <span class="w-4 text-green-400">4</span>
-                  <div class="space-y-2">
-                    <span>输入以下信息：</span><div class="space-y-2 text-xs">
-                      <div>
-                        <span class="text-gray-500">服务器名称：</span><span class="font-medium text-white">Voidix</span
-                        ><span class="text-gray-500">（任意）</span>
-                      </div><div class="flex flex-wrap gap-2">
-                        <span class="text-gray-500">服务器地址：</span><span class="font-mono text-white"
-                          >minigame.voidix.net</span
-                        ><span class="text-gray-500">或</span><span class="font-mono text-white"
-                          >survival.voidix.net</span
-                        >
-                      </div><div>
-                        <span class="text-gray-500">端口：</span><span class="font-mono text-white">10205</span>
+                    <p>{step}</p>
+                    {index === 3 && (
+                      <div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+                        {servers.map(({ address }) => (
+                          <CopyAddress address={address} />
+                        ))}
+                        {id === 'bedrock' && (
+                          <p class="text-sm">
+                            端口：<code class="text-white">10205</code>
+                          </p>
+                        )}
                       </div>
-                    </div>
+                    )}
                   </div>
                 </li>
-                <li class="flex gap-5 py-4 text-sm text-gray-300">
-                  <span class="w-4 text-green-400">5</span><span>{bedrockSteps[3]}</span>
-                </li>
-              </ol>
-            </div>
+              ))}
+            </ol>
+            {id === 'bedrock' && (
+              <a
+                class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white"
+                href="https://geysermc.org/wiki/geyser/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                了解基岩版互通工具 GeyserMC <LucideIcon name="external-link" class="size-3.5" />
+              </a>
+            )}
           </div>
-        </div>
-      </div>
+        ))
+      }
     </div>
   </div>
 </section>
+<style>
+  .tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    padding-bottom: 16px;
+    margin-bottom: -1px;
+    border-bottom: 2px solid transparent;
+    transition:
+      color 150ms,
+      border-color 150ms;
+  }
+  .tab:hover,
+  .tab[aria-selected='true'] {
+    color: var(--ink);
+  }
+  .tab[aria-selected='true'] {
+    border-color: currentColor;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [role='tabpanel'] {
+      animation: fadeInUp 200ms;
+    }
+  }
+</style>
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('#versions [role=tab]')];
+  function select(index: number) {
+    tabs.forEach((tab, i) => {
+      const active = i === index;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')!)!.hidden = !active;
+    });
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(index));
+    tab.addEventListener('keydown', (event) => {
+      const next = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(next);
+      tabs[next].focus();
+    });
+  });
+</script>

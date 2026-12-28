@@ -6,19 +6,20 @@ import '../styles/issue.css';
 ---
 
 <BaseLayout meta={metadata.login} path="/login">
-  <section class="flex min-h-screen items-center justify-center bg-[#0d1321] px-4" data-issue-app data-mode="login">
+  <section
+    class="flex min-h-[calc(100svh-64px)] items-center justify-center py-12 px-4"
+    data-issue-app
+    data-mode="login"
+  >
     <div class="w-full max-w-sm">
       <header class="mb-8 text-center">
-        <h1
-          class="mb-2 text-2xl font-bold"
-          style="background:linear-gradient(135deg,#6a93ff,#7367f0);background-clip:text;-webkit-background-clip:text;color:transparent"
-        >
-          欢迎回来
-        </h1><p class="text-sm text-gray-500">使用你的游戏账号登录</p>
+        <h1 class="mb-3 text-3xl font-medium tracking-tight">欢迎回来</h1><p class="text-sm text-gray-500">
+          使用你的游戏账号登录
+        </p>
       </header>
       <form class="space-y-4" data-login-form>
         <input
-          class="w-full rounded-lg border border-gray-700/50 bg-[#151f38] px-4 py-3 text-white placeholder-gray-500 transition-colors focus:border-purple-500/50 focus:outline-none"
+          class="w-full rounded-lg border border-gray-700/50 bg-[#0a0a0a] px-4 py-3 text-white placeholder-gray-500 transition-colors focus:border-gray-400 focus:outline-none"
           name="username"
           autocomplete="username"
           placeholder="用户名"
@@ -27,7 +28,7 @@ import '../styles/issue.css';
         />
         <div class="relative">
           <input
-            class="w-full rounded-lg border border-gray-700/50 bg-[#151f38] px-4 py-3 pr-11 text-white placeholder-gray-500 transition-colors focus:border-purple-500/50 focus:outline-none"
+            class="w-full rounded-lg border border-gray-700/50 bg-[#0a0a0a] px-4 py-3 pr-11 text-white placeholder-gray-500 transition-colors focus:border-gray-400 focus:outline-none"
             name="password"
             type="password"
             autocomplete="current-password"
@@ -60,15 +61,10 @@ import '../styles/issue.css';
         >
           <LucideIcon name="alert-circle" class="h-4 w-4 flex-shrink-0" /><span data-form-error-message></span>
         </p>
-        <button
-          class="w-full rounded-lg bg-gradient-to-r from-purple-500 to-blue-500 py-3 font-medium text-white transition-all hover:from-purple-600 hover:to-blue-600 disabled:cursor-not-allowed disabled:from-gray-600 disabled:to-gray-700"
-          type="submit"
-          disabled
-          data-login-submit>登录</button
-        >
+        <button class="action primary w-full" type="submit" disabled data-login-submit>登录</button>
       </form>
-      <p class="mt-6 text-center text-xs text-gray-600">
-        没有账号？在游戏内使用 <code class="text-purple-400">/register</code> 注册
+      <p class="mt-6 text-center text-sm text-gray-400">
+        没有账号？在游戏内使用 <code class="text-gray-100">/register</code> 注册
       </p>
     </div>
   </section>

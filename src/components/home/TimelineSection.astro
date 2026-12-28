@@ -22,23 +22,18 @@ const events = [
 ];
 ---
 
-<section class="px-5 py-16 sm:px-6 sm:py-24" id="timeline">
-  <div class="mx-auto max-w-6xl border-t border-white/10 pt-12 sm:pt-20">
+<section class="wrap" id="timeline">
+  <div class="home-section">
     <div class="max-w-2xl">
-      <h2 class="text-[42px] font-semibold leading-[1.1] text-white" data-motion="fade-up">我们是怎么走到这里的</h2>
-      <p class="mt-5 text-[17px] leading-7 text-gray-400" data-motion="fade-up" style="--motion-delay: 80ms">
-        从 VBPIXEL 到 Voidix，留下了这些时间点。
-      </p>
+      <h2 class="section-title">我们是怎么走到这里的</h2>
+      <p class="section-intro">从 VBPIXEL 到 Voidix，留下了这些时间点。</p>
     </div>
 
     <div class="mt-12 border-t border-white/10">
       {
-        events.map(([date, title, description, additionalDescription], index) => (
-          <article
-            class="grid gap-3 border-b border-white/10 py-7 sm:grid-cols-[180px_1fr] sm:gap-10"
-            data-motion={index % 2 ? 'fade-left' : 'fade-right'}
-          >
-            <time class="text-sm text-gray-500">{date}</time>
+        events.map(([date, title, description, additionalDescription]) => (
+          <article class="grid gap-3 border-b border-white/10 py-7 sm:grid-cols-[30%_1fr] sm:gap-10">
+            <time class="text-sm text-gray-400">{date}</time>
             <div>
               <h3 class="text-lg font-medium text-white">{title}</h3>
               <p class="mt-3 max-w-3xl text-[15px] leading-7 text-gray-400">{description}</p>

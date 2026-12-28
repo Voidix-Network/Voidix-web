@@ -132,17 +132,14 @@ function renderNetwork(id: Network, status: Status | null | undefined) {
     status === undefined ? '连接中...' : !status ? '重连中...' : online ? `${status.totalPlayers} 在线` : '离线';
   const color = !status ? 'text-yellow-400' : online ? 'text-green-400' : 'text-red-400';
   const dot = !status ? 'bg-yellow-500 animate-pulse' : online ? 'bg-green-500 animate-pulse' : 'bg-red-500';
-  document
-    .querySelectorAll<HTMLElement>(`[data-${id}-status], [data-network-status="${id}"], [data-${id}-summary]`)
-    .forEach((node) => {
-      node.textContent =
-        online && node.hasAttribute('data-network-status') ? `代理在线 ${status.totalPlayers} 人` : label;
-      node.classList.remove('text-gray-400', 'text-red-400', 'text-yellow-400', 'text-green-400');
-      node.classList.add(color);
-    });
-  document.querySelectorAll<HTMLElement>(`[data-${id}-hero-dot], [data-${id}-about-dot]`).forEach((node) => {
-    node.className =
-      (node.hasAttribute(`data-${id}-hero-dot`) ? 'h-3 w-3' : 'h-4 w-4 shrink-0') + ' rounded-full ' + dot;
+  document.querySelectorAll<HTMLElement>(`[data-status="${id}"], [data-network-status="${id}"]`).forEach((node) => {
+    node.textContent =
+      online && node.hasAttribute('data-network-status') ? `代理在线 ${status.totalPlayers} 人` : label;
+    node.classList.remove('text-gray-400', 'text-red-400', 'text-yellow-400', 'text-green-400');
+    node.classList.add(color);
+  });
+  document.querySelectorAll<HTMLElement>(`[data-status-dot="${id}"]`).forEach((node) => {
+    node.className = 'size-2 shrink-0 rounded-full ' + dot;
   });
   write(`[data-current-uptime="${id}"]`, status ? format(status.runtime.current_running_time) : '—');
   write(`[data-total-uptime="${id}"]`, status ? format(status.runtime.total_running_time) : '—');
@@ -170,12 +167,9 @@ function renderTotals() {
   write('[data-stat-scope]', complete ? '小游戏与生存服合计' : '仅统计已连接的服务器');
   write('[data-stat-online-servers]', connected.length ? `${online}/${total}` : '—');
 
-  const waiting = loading && !connected.length;
   const healthy = complete && connected.every((s) => s.onlineServers > 0);
-  find(document, '[data-footer-skeleton]').hidden = !waiting;
-  find(document, '[data-footer-content]').hidden = waiting;
   find(document, '[data-footer-dot]').className =
-    'h-4 w-4 shrink-0 rounded-full ' + (healthy ? 'bg-green-400' : 'bg-yellow-400');
+    'size-2 shrink-0 rounded-full ' + (healthy ? 'bg-green-400' : 'bg-yellow-400');
   const footer = find(document, '[data-footer-status]');
   footer.className = 'text-sm font-medium ' + (healthy ? 'text-green-400' : 'text-yellow-400');
   footer.textContent = '服务器状态: ' + (!complete ? text : healthy ? '正常运行' : online ? '部分离线' : '离线');
