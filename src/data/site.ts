@@ -5,7 +5,10 @@ export const site = {
   description:
     'Voidix是一个永久免费的Minecraft公益服务器，提供稳定的MC小游戏与生存服务器体验。包含起床战争、空岛战争等热门小游戏，低延迟连接，致力于为玩家打造公平、互助、绿色的MC玩家社区。',
   api: 'https://webba.voidix.net:5699',
-  websocket: 'wss://api.voidix.net:10203',
+  websocket: {
+    minigame: 'wss://api.voidix.net:10203',
+    survival: 'wss://svapi.voidix.net:10203',
+  },
 };
 
 export type Meta = {
