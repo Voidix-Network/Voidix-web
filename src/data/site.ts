@@ -4,6 +4,9 @@ export const site = {
   title: 'Voidix Minecraft公益服务器 - 免费我的世界生存与小游戏服务器',
   description:
     'Voidix是一个永久免费的Minecraft公益服务器，提供稳定的MC小游戏与生存服务器体验。包含起床战争、空岛战争等热门小游戏，低延迟连接，致力于为玩家打造公平、互助、绿色的MC玩家社区。',
+  minigameVersions: '26.1-26.3',
+  qqGroupUrl:
+    'https://qm.qq.com/cgi-bin/qm/qr?k=aMRoacVuxcGVSzEwfjb49oN4CWCv6yHj&jump_from=webapi&authKey=hw0EhRKGDGN1vmHD4AfK2yJCzPzSA+AXGJOEcugZpsA7KfK9GhNXpe9GNWCjCcmr',
   api: 'https://webba.voidix.net:5699',
   websocket: {
     minigame: 'wss://api.voidix.net:10203',
@@ -25,7 +28,7 @@ export const metadata: Record<string, Meta> = {
     title: site.title,
     description: site.description,
     publishedTime: '2025-07-01T00:00:00+08:00',
-    updatedTime: '2026-08-17T00:00:00+08:00',
+    updatedTime: '2026-12-30T00:00:00+08:00',
   },
   status: {
     title: '服务器实时状态 - 在线玩家与延迟监控 | Voidix',
@@ -41,7 +44,7 @@ export const metadata: Record<string, Meta> = {
   bugReport: {
     title: 'Bug反馈与建议 - 联系我们 | Voidix',
     description:
-      '发现游戏Bug或有任何建议？请通过此页面向Voidix管理团队提交。我们提供QQ群、Discord和邮件等多种联系方式，并承诺会认真对待每一条反馈。',
+      '发现游戏Bug或有任何建议？请通过此页面向Voidix管理团队提交。您可以通过QQ群、邮件或Issue系统反馈，我们会认真对待每一条反馈。',
   },
   privacy: {
     title: '隐私政策 | Voidix',
@@ -75,12 +78,9 @@ export const faq = [
   ],
   [
     '服务器支持哪些Minecraft版本？',
-    '我们的小游戏服务器支持26.1-26.1.2(信息更新可能滞后)的Java版，生存服务器则使用最新的Java版，但也支持1.7.2-最新版。同时，通过GeyserMC技术，基岩版玩家也可以连接到我们的服务器，基岩版一般支持最新版，过旧的基岩版可能不会被支持。',
+    `小游戏服务器支持 Java 版 ${site.minigameVersions}（信息更新可能滞后），生存服务器则使用最新的Java版，但也支持1.7.2-最新版。同时，通过GeyserMC技术，基岩版玩家也可以连接到我们的服务器，基岩版一般支持最新版，过旧的基岩版可能不会被支持。`,
   ],
-  [
-    '如果我遇到了Bug或者有建议，应该怎么办？',
-    '您可以通过我们的Bug反馈页面提交问题，或者在我们的QQ群/Discord社群中向管理员反馈。',
-  ],
+  ['如果我遇到了Bug或者有建议，应该怎么办？', '您可以通过我们的Bug反馈页面提交问题，或者在QQ群中向管理员反馈。'],
   [
     '我可以申请成为管理团队的一员吗？',
     '我们欣赏您的这份热情！我们的“开放”理念，意味着我们乐见任何为社群做出卓越贡献、并展现出责任心的成员成为我们的一员。管理团队的加入并非通过简单申请，而是基于您在社群中的长期贡献、专业能力以及与社群理念的契合度。如果您确信自己符合要求，欢迎您通过电子邮件或现管理成员提交一份正式的申请，阐述您的动机、构想和能为社群带来的价值。我们将认真评估每一份用心的申请。',
@@ -111,7 +111,7 @@ export const timeline = [
 export const privacySections = [
   [
     '我们收集的信息',
-    '我们会根据您使用的功能处理以下信息：\n• 网站访问与技术信息：IP地址、访问时间、浏览器和设备信息、请求日志及错误信息，用于安全、故障排查和服务运行。\n• 分析信息（仅在您同意分析Cookie后）：页面浏览、来源、设备信息、点击和使用情况，可能由Google Analytics、Microsoft Clarity、百度统计和字节跳动相关统计脚本处理。\n• Issue功能信息：登录时提交的用户名和密码、服务器返回的账号标识（如UUID）及登录令牌；您提交的Issue、评论、标签和相关时间信息。登录令牌保存在浏览器本地存储中，用于维持登录状态。\n• 联系信息：您主动通过邮件、QQ群或Discord提供的内容。\n请勿在Issue、评论或联系渠道中提交身份证号、支付信息、密码等不必要的敏感信息。',
+    '我们会根据您使用的功能处理以下信息：\n• 网站访问与技术信息：IP地址、访问时间、浏览器和设备信息、请求日志及错误信息，用于安全、故障排查和服务运行。\n• 分析信息（仅在您同意分析Cookie后）：页面浏览、来源、设备信息、点击和使用情况，可能由Google Analytics、Microsoft Clarity、百度统计和字节跳动相关统计脚本处理。\n• Issue功能信息：登录时提交的用户名和密码、服务器返回的账号标识（如UUID）及登录令牌；您提交的Issue、评论、标签和相关时间信息。登录令牌保存在浏览器本地存储中，用于维持登录状态。\n• 联系信息：您主动通过邮件或QQ群提供的内容。\n请勿在Issue、评论或联系渠道中提交身份证号、支付信息、密码等不必要的敏感信息。',
   ],
   [
     '信息的使用',
@@ -135,7 +135,7 @@ export const privacySections = [
   ],
   [
     '联系我们',
-    '如有隐私相关问题、访问或删除请求，请联系：\n• 邮箱：support@voidix.net\n• QQ群：186438621\n• Discord：https://discord.gg/fUMyfhuQ5b\n请在请求中说明您的需求和可用于核验的信息。我们会在合理期限内回复，并可能在处理前进行必要的身份核验。',
+    '如有隐私相关问题、访问或删除请求，请联系：\n• 邮箱：support@voidix.net\n• QQ群：186438621\n请在请求中说明您的需求和可用于核验的信息。我们会在合理期限内回复，并可能在处理前进行必要的身份核验。',
   ],
 ] as const;
 
@@ -169,14 +169,6 @@ export const team: readonly TeamMember[] = [
     avatar: 'cyh2',
     aka: ['cyh', 'CYsonHab'],
     contributions: ['2025-至今: Voidix联合创始人', '现任EternalStar服主', '负责次要编程开发'],
-  },
-  {
-    name: 'Almost Declaes',
-    role: '服务器管理员',
-    description: '游戏玩法设计师，擅长构思创新玩法并提出建设性意见',
-    avatar: 'Almost_Declaes',
-    aka: ['Hao_zi-Rat'],
-    contributions: ['2025-至今: 服务器玩法顾问', '提出多个服务器特色玩法方案', '善于发现游戏平衡性问题并提供解决方案'],
   },
   {
     name: 'ASKLL',

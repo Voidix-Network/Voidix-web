@@ -2,25 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import LucideIcon from '../components/LucideIcon.astro';
-import { metadata } from '../data/site';
+import { metadata, site } from '../data/site';
 
 const channels = [
-  [
-    'QQ群',
-    '186438621 (推荐，可截图和实时交流)',
-    'message-square',
-    'https://qm.qq.com/cgi-bin/qm/qr?k=aMRoacVuxcGVSzEwfjb49oN4CWCv6yHj&jump_from=webapi&authKey=hw0EhRKGDGN1vmHD4AfK2yJCzPzSA+AXGJOEcugZpsA7KfK9GhNXpe9GNWCjCcmr',
-    'from-blue-500 to-cyan-500',
-    false,
-  ],
-  [
-    'Discord服务器',
-    '加入我们的 Discord',
-    'globe',
-    'https://discord.gg/fUMyfhuQ5b',
-    'from-indigo-500 to-purple-500',
-    false,
-  ],
+  ['QQ群', '186438621 (推荐，可截图和实时交流)', 'message-square', site.qqGroupUrl, 'from-blue-500 to-cyan-500', false],
   ['邮件支持', 'support@voidix.net', 'mail', 'mailto:support@voidix.net', 'from-green-500 to-emerald-500', false],
   ['Issue系统', '在我们的Issue系统中提交Bug', 'github', '/issue/', 'from-gray-500 to-slate-500', true],
 ] as const;
@@ -63,7 +48,7 @@ const requirements = [
                     href={href}
                     target={internal || href.startsWith('mailto:') ? undefined : '_blank'}
                     rel={internal || href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-                    class="group flex w-full items-center gap-4 rounded-lg border border-gray-700/50 bg-gray-800/50 p-4 text-left transition-all duration-300 hover:scale-[.98] hover:border-gray-600 hover:bg-gray-700/50"
+                    class="group flex w-full items-center gap-4 rounded-lg border border-gray-700/50 bg-gray-800/50 p-4 text-left transition-all duration-300 md:first:col-span-2 hover:scale-[.98] hover:border-gray-600 hover:bg-gray-700/50"
                   >
                     <span
                       class:list={[

@@ -19,13 +19,6 @@ const visuals = [
   },
   {
     gradientFrom: 'from-purple-900/40',
-    gradientTo: 'to-fuchsia-900/40',
-    role: 'text-fuchsia-400',
-    text: 'text-fuchsia-400',
-    abbreviation: 'Almost',
-  },
-  {
-    gradientFrom: 'from-purple-900/40',
     gradientTo: 'to-blue-900/40',
     role: 'text-blue-400',
     text: 'text-blue-400',
@@ -90,13 +83,13 @@ const rules = [
       </p>
     </div>
 
-    <div class="mb-16 grid items-start gap-8 md:grid-cols-2 lg:grid-cols-3">
+    <div class="mb-16 flex flex-wrap justify-center gap-8">
       {
         team.map((member, index) => {
           const visual = visuals[index];
           const hasContributions = member.contributions.length > 0;
           return (
-            <div class="h-full">
+            <div class="w-full md:w-[calc((100%-2rem)/2)] lg:w-[calc((100%-4rem)/3)]">
               <div
                 class="relative h-96 cursor-pointer overflow-hidden rounded-2xl border border-gray-700 bg-gray-800/50 backdrop-blur-sm transition-all duration-300"
                 data-team-card={hasContributions ? '' : undefined}

@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
-import { faq, metadata } from '../data/site';
+import { faq, metadata, site } from '../data/site';
 const schema = [
   {
     '@context': 'https://schema.org',
@@ -53,7 +53,7 @@ const schema = [
                         <a class="text-blue-400 hover:text-blue-300 hover:underline" href="/bug-report/">
                           Bug反馈页面
                         </a>{' '}
-                        提交问题，或者在我们的QQ群/Discord社群中向管理员反馈。
+                        提交问题，或者在QQ群中向管理员反馈。
                       </p>
                     ) : index === 4 ? (
                       <p class="leading-relaxed text-gray-300">
@@ -78,18 +78,13 @@ const schema = [
         style="--motion-delay: 400ms"
       >
         <h2 class="mb-4 text-2xl font-bold text-white">还有其他问题？</h2><p class="mb-6 text-gray-300">
-          如果您的问题没有在上面找到答案，欢迎通过以下方式联系我们：
+          如果以上解答没有解决您的问题，欢迎加入QQ群联系我们。
         </p><div class="flex flex-col gap-4 sm:flex-row">
           <a
             class="inline-flex items-center rounded-lg bg-blue-600 px-6 py-3 font-medium text-white transition-colors hover:bg-blue-700"
-            href="https://qm.qq.com/cgi-bin/qm/qr?k=aMRoacVuxcGVSzEwfjb49oN4CWCv6yHj&jump_from=webapi&authKey=hw0EhRKGDGN1vmHD4AfK2yJCzPzSA+AXGJOEcugZpsA7KfK9GhNXpe9GNWCjCcmr"
+            href={site.qqGroupUrl}
             target="_blank"
             rel="noopener noreferrer">加入QQ群</a
-          ><a
-            class="inline-flex items-center rounded-lg bg-indigo-600 px-6 py-3 font-medium text-white transition-colors hover:bg-indigo-700"
-            href="https://discord.gg/fUMyfhuQ5b"
-            target="_blank"
-            rel="noopener noreferrer">加入Discord</a
           >
         </div>
       </aside>

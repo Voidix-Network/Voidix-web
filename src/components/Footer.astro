@@ -1,3 +1,12 @@
+---
+import { site } from '../data/site';
+
+const communityLinks = [
+  ['QQ群', site.qqGroupUrl],
+  ['GitHub', 'https://github.com/Voidix-Network'],
+];
+---
+
 <footer class="cls-optimized border-t border-gray-600 bg-gray-800/70">
   <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
     <div class="cls-optimized grid min-h-[200px] grid-cols-1 gap-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-20">
@@ -26,16 +35,10 @@
           <h3 class="mb-6 text-lg font-semibold">社区链接</h3>
           <ul class="space-y-3">
             {
-              ['QQ群', 'Discord', 'GitHub'].map((label, index) => (
+              communityLinks.map(([label, href]) => (
                 <li>
                   <a
-                    href={
-                      index === 0
-                        ? 'https://qm.qq.com/cgi-bin/qm/qr?k=aMRoacVuxcGVSzEwfjb49oN4CWCv6yHj&jump_from=webapi&authKey=hw0EhRKGDGN1vmHD4AfK2yJCzPzSA+AXGJOEcugZpsA7KfK9GhNXpe9GNWCjCcmr'
-                        : index === 1
-                          ? 'https://discord.gg/fUMyfhuQ5b'
-                          : 'https://github.com/Voidix-Network'
-                    }
+                    href={href}
                     target="_blank"
                     rel="noopener noreferrer"
                     class="group flex h-8 items-center gap-3 text-sm text-gray-300 transition-colors hover:text-white"

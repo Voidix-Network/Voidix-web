@@ -1,4 +1,5 @@
 ---
+import { site } from '../../data/site';
 import LucideIcon from '../LucideIcon.astro';
 
 const servers = [
@@ -10,7 +11,7 @@ const servers = [
     iconClass: 'text-blue-400',
     iconBackground: 'from-blue-500/20 to-purple-500/20',
     borderGradient: 'via-blue-500',
-    features: ['支持 26.1-26.1.2', '尽最大努力的优化', '多种玩法可选择'],
+    features: [`支持 ${site.minigameVersions}`, '尽最大努力的优化', '多种玩法可选择'],
   },
   {
     name: '生存服务器',
