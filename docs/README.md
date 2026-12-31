@@ -8,7 +8,6 @@
     <a href="./LICENSE_CONTENT"><img src="https://img.shields.io/badge/Content-CC_BY_SA_4.0-orange" alt="Content License" /></a>
     <br />
     <a href="https://github.com/Voidix-Network/voidix-web/actions/workflows/check.yml"><img src="https://github.com/Voidix-Network/voidix-web/actions/workflows/check.yml/badge.svg" alt="Build Status" /></a>
-    <a href="https://github.com/Voidix-Network/voidix-web/actions/workflows/CodeQL.yml"><img src="https://github.com/Voidix-Network/voidix-web/actions/workflows/CodeQL.yml/badge.svg" alt="Security" /></a>
   </div>
   <br />
   <p align="center">
@@ -26,7 +25,7 @@
 
 Voidix Minecraft 服务器的官方网站，提供服务器状态、服务器信息和社区入口。
 
-技术栈：Astro 5 + TypeScript + Tailwind CSS
+技术栈：Astro 7 + TypeScript + Tailwind CSS，Node.js 版本要求 ≥ 22.23.4。
 
 ## 快速开始
 
