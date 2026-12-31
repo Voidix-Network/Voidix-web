@@ -8,11 +8,6 @@
       "source": "https://voidix.net/*",
       "destination": "https://www.voidix.net/:splat",
       "statusCode": 301
-    },
-    {
-      "source": "/issue/*",
-      "destination": "/issue/index.html",
-      "statusCode": 200
     }
   ],
   "headers": [

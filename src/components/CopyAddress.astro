@@ -1,0 +1,78 @@
+---
+import LucideIcon from './LucideIcon.astro';
+interface Props {
+  address: string;
+}
+const { address } = Astro.props;
+---
+
+<button type="button" data-copy={address} aria-label={`复制 ${address}`} class="copy-address">
+  <span>{address}</span>
+  <LucideIcon name="copy" class="copy-icon size-4" />
+  <LucideIcon name="check" class="check-icon size-4" />
+  <span role="status" class="sr-only"></span>
+</button>
+<style>
+  .copy-address {
+    display: inline-grid;
+    grid-template-columns: auto 1rem;
+    min-height: 32px;
+    align-items: center;
+    column-gap: 8px;
+    font:
+      14px/24px 'Geist Mono Variable',
+      monospace;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+  .copy-address :global(.copy-icon) {
+    color: var(--muted);
+    transition: color 150ms;
+  }
+  .copy-address:hover :global(.copy-icon) {
+    color: var(--ink);
+  }
+  .copy-address[data-copied] :global(.copy-icon),
+  .copy-address:not([data-copied]) :global(.check-icon) {
+    display: none;
+  }
+  .copy-address[data-copied] {
+    color: #66d995;
+  }
+  [role='status']:not(.sr-only) {
+    grid-column: 1 / -1;
+    text-align: left;
+    color: var(--muted);
+    font-size: 13px;
+  }
+</style>
+<script>
+  let clearFeedback: (() => void) | undefined;
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const feedback = button.querySelector<HTMLElement>('[role=status]')!;
+    button.addEventListener('click', async () => {
+      clearFeedback?.();
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy!);
+        button.toggleAttribute('data-copied', true);
+        feedback.textContent = '已复制';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(button.firstElementChild!);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        feedback.classList.remove('sr-only');
+        feedback.textContent = '请手动复制';
+      }
+      const timer = window.setTimeout(reset, 2000);
+      function reset() {
+        clearTimeout(timer);
+        feedback.textContent = '';
+        feedback.classList.add('sr-only');
+        button.removeAttribute('data-copied');
+      }
+      clearFeedback = reset;
+    });
+  });
+</script>

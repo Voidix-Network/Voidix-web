@@ -1,55 +1,73 @@
 ---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import LucideIcon from '../components/LucideIcon.astro';
 import { site, type Meta } from '../data/site';
 
 interface Props {
   meta: Meta;
-  path?: string;
-  schema?: Record<string, unknown>[];
+  schema?: Record<string, unknown>;
 }
-const { meta, path = '/', schema = [] } = Astro.props;
-const canonicalPath = path === '/' ? '/' : `${path.replace(/\/$/, '')}/`;
-const canonical = new URL(canonicalPath, site.url).href;
+const { meta, schema } = Astro.props;
+const home = new URL('/', Astro.site).href;
+const canonical = new URL(meta.path, home).href;
+const logo = new URL('/logo.png', home).href;
+const logoAlt = 'Voidix 服务器标志';
 const ga = 'G-SPQQPKW4VN';
 const clarity = 'y3j7ln85s3';
 const baidu = '57ae7e11272151066255c405cc93d1d8';
 const bytedance =
   '38c7b610b4424addab832189173b924c389f5b68fd5222ecfdd99c937ceaf3ddfd9a9dcb5ced4d7780eb6f3bbd089073c2a6d54440560d63862bbf4ec01bba3a';
 const organization = {
-  '@context': 'https://schema.org',
   '@type': 'Organization',
-  name: 'Voidix Minecraft Server',
-  alternateName: 'Voidix',
-  url: site.url,
-  logo: `${site.url}/logo.png`,
+  '@id': `${home}#organization`,
+  name: 'Voidix Team',
+  alternateName: site.name,
+  url: home,
+  logo,
+  sameAs: ['https://github.com/Voidix-Network'],
   description: site.description,
   foundingDate: '2025',
   email: 'support@voidix.net',
   founder: [
     { '@type': 'Person', name: 'NekoSora', jobTitle: '核心开发者' },
-    { '@type': 'Person', name: 'CYsonHab', jobTitle: '核心开发者' },
+    { '@type': 'Person', name: 'CYAN-HEX', alternateName: 'CYsonHab', jobTitle: '核心开发者' },
   ],
   areaServed: { '@type': 'Country', name: 'China' },
 };
+const webSite = {
+  '@type': 'WebSite',
+  '@id': `${home}#website`,
+  name: site.name,
+  alternateName: 'Voidix Minecraft 公益服务器',
+  url: home,
+  inLanguage: 'zh-CN',
+  publisher: { '@id': organization['@id'] },
+};
 const webPage = {
-  '@context': 'https://schema.org',
   '@type': 'WebPage',
+  '@id': `${canonical}#webpage`,
   name: meta.title,
   description: meta.description,
   url: canonical,
   inLanguage: 'zh-CN',
-  isPartOf: { '@type': 'WebSite', url: site.url },
+  isPartOf: { '@id': webSite['@id'] },
+  datePublished: meta.publishedTime,
+  dateModified: meta.updatedTime,
+  ...schema,
 };
+const structuredData = { '@context': 'https://schema.org', '@graph': [organization, webSite, webPage] };
 ---
 
 <!doctype html>
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
-    <meta name="theme-color" content="#151f38" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
@@ -63,108 +81,62 @@ const webPage = {
     {meta.publishedTime && <meta property="bytedance:published_time" content={meta.publishedTime} />}
     {meta.updatedTime && <meta property="bytedance:lrDate_time" content={meta.updatedTime} />}
     {meta.updatedTime && <meta property="bytedance:updated_time" content={meta.updatedTime} />}
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.ico" sizes="any" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" /><link
-      rel="manifest"
-      href="/site.webmanifest"
-    />
-    <meta property="og:type" content={meta.type || 'website'} /><meta property="og:url" content={canonical} /><meta
-      property="og:title"
-      content={meta.title}
-    /><meta property="og:description" content={meta.description} /><meta
-      property="og:image"
-      content={`${site.url}/logo.png`}
-    /><meta property="og:site_name" content="Voidix - 专业Minecraft服务器" /><meta
-      property="og:locale"
-      content="zh_CN"
-    />
-    <meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content={meta.title} /><meta
-      name="twitter:description"
-      content={meta.description}
-    /><meta name="twitter:image" content={`${site.url}/logo.png`} />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     {
-      [organization, webPage, ...schema].map((item) => (
-        <script is:inline type="application/ld+json" set:html={JSON.stringify(item)} />
-      ))
+      !meta.noindex && (
+        <>
+          <link rel="canonical" href={canonical} />
+          <meta property="og:type" content={meta.type ?? 'website'} />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:title" content={meta.title} />
+          <meta property="og:description" content={meta.description} />
+          <meta property="og:site_name" content={site.name} />
+          <meta property="og:locale" content="zh_CN" />
+          <meta property="og:image" content={logo} />
+          <meta property="og:image:type" content="image/png" />
+          <meta property="og:image:width" content="512" />
+          <meta property="og:image:height" content="512" />
+          <meta property="og:image:alt" content={logoAlt} />
+          <meta name="twitter:card" content="summary" />
+          <meta name="twitter:title" content={meta.title} />
+          <meta name="twitter:description" content={meta.description} />
+          <meta name="twitter:image" content={logo} />
+          <meta name="twitter:image:alt" content={logoAlt} />
+          <script
+            is:inline
+            type="application/ld+json"
+            set:html={JSON.stringify(structuredData).replaceAll('<', '\\u003c')}
+          />
+        </>
+      )
     }
   </head>
   <body data-ga={ga} data-clarity={clarity} data-baidu={baidu} data-bytedance={bytedance}>
-    <div class="min-h-screen bg-[#0f172a] font-['Inter'] text-white">
-      <a class="skip-to-content" href="#main-content">跳转到首页主内容</a>
-      <Header currentPath={path} />
-      <main id="main-content" class="pt-16"><slot /></main>
-      <Footer />
-    </div>
-    <aside
-      class="fixed bottom-0 left-0 right-0 z-50 border-t border-gray-700 bg-gray-900 p-4 transition-opacity duration-300"
-      data-consent-banner
-      hidden
-      aria-live="polite"
-    >
-      <div class="mx-auto flex max-w-6xl flex-col items-start gap-4 md:flex-row md:items-center">
-        <div class="flex-1">
-          <h2 class="mb-2 font-medium text-white">🍪 Cookie设置</h2><p class="text-sm text-gray-300">
-            我们使用Cookie来改善您的浏览体验，提供个性化内容和分析网站流量。您可以选择接受所有Cookie或自定义设置。<a
-              href="/privacy/"
-              class="ml-1 text-purple-400 underline hover:text-purple-300">了解更多</a
+    <a class="skip-to-content" href="#main-content">跳转到主内容</a>
+    <aside class="consent-bar" data-consent-banner hidden aria-label="分析 Cookie">
+      <div class="wrap" data-nosnippet>
+        <div>
+          <h2 class="mb-1 flex items-center gap-2 font-medium text-white">
+            <LucideIcon name="cookie" class="size-4" />分析 Cookie
+          </h2>
+          <p>
+            我们希望使用分析 Cookie 了解网站的使用情况。您可以拒绝，网站功能不受影响。<a
+              href="/privacy/#analytics"
+              class="ml-1 underline underline-offset-4">了解更多</a
             >
           </p>
-        </div><div class="flex flex-col gap-2 sm:flex-row">
-          <button
-            class="rounded-lg border border-gray-600 px-4 py-2 text-sm text-gray-300 transition-colors hover:bg-gray-800"
-            data-consent-settings>自定义设置</button
-          ><button
-            class="rounded-lg border border-gray-600 px-4 py-2 text-sm text-gray-300 transition-colors hover:bg-gray-800"
-            data-consent="deny">拒绝非必要</button
-          ><button
-            class="rounded-lg bg-purple-600 px-6 py-2 text-sm font-medium text-white transition-colors hover:bg-purple-700"
-            data-consent="allow">接受所有</button
-          >
+        </div>
+        <div class="flex shrink-0 gap-2">
+          <button class="action small" data-consent="deny">不同意</button>
+          <button class="action small" data-consent="allow">同意</button>
         </div>
       </div>
     </aside>
-    <section
-      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      data-consent-settings-dialog
-      hidden
-      aria-modal="true"
-      aria-labelledby="consent-settings-title"
-      role="dialog"
-    >
-      <div class="max-h-[80vh] w-full max-w-md overflow-y-auto rounded-xl bg-gray-900 p-6">
-        <h2 id="consent-settings-title" class="mb-4 text-xl font-bold text-white">Cookie设置</h2><div
-          class="mb-6 space-y-4"
-        >
-          <div class="flex items-center justify-between rounded-lg bg-gray-800 p-3">
-            <div>
-              <h3 class="font-medium text-white">必要Cookie</h3><p class="text-sm text-gray-400">
-                网站基本功能所需，始终启用。
-              </p>
-            </div><span class="flex h-6 w-10 items-center rounded-full bg-purple-600 px-1"
-              ><i class="ml-auto h-4 w-4 rounded-full bg-white"></i></span
-            >
-          </div><div class="flex items-center justify-between rounded-lg bg-gray-800 p-3">
-            <div>
-              <h3 class="font-medium text-white">分析Cookie</h3><p class="text-sm text-gray-400">
-                帮助我们了解网站使用情况。
-              </p>
-            </div><label class="relative inline-flex cursor-pointer items-center"
-              ><input type="checkbox" class="peer sr-only" data-analytics-toggle /><span
-                class="h-6 w-10 rounded-full bg-gray-600 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all peer-checked:bg-purple-600 peer-checked:after:translate-x-full"
-              ></span></label
-            >
-          </div>
-        </div><div class="flex gap-3">
-          <button
-            class="flex-1 rounded-lg border border-gray-600 px-4 py-2 text-gray-300 transition-colors hover:bg-gray-800"
-            data-consent-settings-cancel>取消</button
-          ><button
-            class="flex-1 rounded-lg bg-purple-600 px-4 py-2 text-white transition-colors hover:bg-purple-700"
-            data-consent-settings-save>保存设置</button
-          >
-        </div>
-      </div>
-    </section>
+    <Header currentPath={meta.path} />
+    <main id="main-content" class="pt-16"><slot /></main>
+    <Footer />
     <script is:inline>
       const brandArt = `
  __     __    _     _ _
@@ -192,40 +164,39 @@ const webPage = {
       (() => {
         const key = 'voidix-analytics-consent';
         const banner = document.querySelector('[data-consent-banner]');
-        const dialog = document.querySelector('[data-consent-settings-dialog]');
-        const analyticsToggle = document.querySelector('[data-analytics-toggle]');
+        const status = document.querySelector('[data-cookie-status]');
+        const reset = document.querySelector('[data-reset-consent]');
+        const readConsent = () => {
+          try {
+            return localStorage.getItem(key);
+          } catch {
+            return null;
+          }
+        };
+        let value = readConsent();
+        try {
+          localStorage.removeItem('voidix_user');
+        } catch {}
+        new ResizeObserver(() => {
+          document.documentElement.style.setProperty('--consent-height', banner.offsetHeight + 'px');
+        }).observe(banner);
         const ga = document.body.dataset.ga;
         const clarity = document.body.dataset.clarity;
         const baidu = document.body.dataset.baidu;
         const bytedance = document.body.dataset.bytedance;
         const analyticsCookieName =
           /^(?:_ga(?:_|$)|_gid$|_gat(?:_|$)|_gcl_au$|_clck$|_clsk$|CLID$|ANONCHK$|MR$|MUID$|SM$|Hm_lvt_|Hm_lpvt_|HMACCOUNT$|BAIDUID$|tt_webid|ttwid$)/;
-        const motionTargets = [...document.querySelectorAll('[data-motion]')];
-        if (motionTargets.length) {
-          const reveal = (node) => {
-            node.dataset.motionVisible = 'true';
-          };
-          if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window))
-            motionTargets.forEach(reveal);
-          else {
-            const observer = new IntersectionObserver(
-              (entries, currentObserver) =>
-                entries.forEach((entry) => {
-                  if (entry.isIntersecting && entry.target instanceof HTMLElement) {
-                    reveal(entry.target);
-                    currentObserver.unobserve(entry.target);
-                  }
-                }),
-              { threshold: 0.3, rootMargin: '-50px' },
-            );
-            motionTargets.forEach((node) => observer.observe(node));
-          }
-        }
         const syncConsentStatus = () => {
-          const allowed = localStorage.getItem(key) === 'true';
-          document.querySelectorAll('[data-cookie-status]').forEach((node) => {
-            node.textContent = allowed ? '已同意' : '未同意';
-            node.classList.toggle('allowed', allowed);
+          const allowed = value === 'true';
+          const chosen = allowed || value === 'false';
+          banner.hidden = chosen || Boolean(status);
+          if (!status) return;
+          status.textContent = allowed ? '已同意' : chosen ? '已拒绝' : '未选择';
+          status.classList.toggle('allowed', allowed);
+          reset.hidden = !chosen;
+          document.querySelectorAll('#analytics [data-consent]').forEach((button) => {
+            button.hidden = chosen && (button.dataset.consent === 'allow') === allowed;
+            if (button.dataset.consent === 'deny') button.textContent = allowed ? '撤回同意' : '不同意';
           });
         };
         const updateGoogleConsent = (allowed) => {
@@ -253,7 +224,9 @@ const webPage = {
           document
             .querySelectorAll('script[data-ga], script[data-clarity], script[data-baidu], script[data-bytedance]')
             .forEach((script) => script.remove());
-          clearAnalyticsCookies();
+          try {
+            clearAnalyticsCookies();
+          } catch {}
         };
         const loadAnalytics = () => {
           updateGoogleConsent(true);
@@ -294,51 +267,36 @@ const webPage = {
             document.head.append(t);
           }
         };
-        const saveAnalyticsConsent = (allowed) => {
-          localStorage.setItem(key, String(allowed));
-          if (allowed) loadAnalytics();
-          else disableAnalytics();
-          if (banner) banner.hidden = true;
-          if (dialog) dialog.hidden = true;
+        const applyConsent = (next) => {
+          const revoke = value === 'true' && next !== 'true';
+          value = next;
           syncConsentStatus();
+          if (value === 'true') loadAnalytics();
+          else if (revoke || value === 'false') disableAnalytics();
+          // 移除 script 节点不会停止已执行的统计脚本。
+          if (revoke) location.reload();
         };
-        const value = localStorage.getItem(key);
-        if (value === 'true') loadAnalytics();
-        else if (value === 'false') disableAnalytics();
-        else if (banner) banner.hidden = false;
-        syncConsentStatus();
-        document.addEventListener('click', (event) => {
-          const el = event.target.closest('[data-consent]');
-          if (el) saveAnalyticsConsent(el.dataset.consent === 'allow');
-          if (event.target.closest('[data-consent-settings]')) {
-            if (analyticsToggle) analyticsToggle.checked = localStorage.getItem(key) === 'true';
-            if (dialog) dialog.hidden = false;
-          }
-          if (event.target.closest('[data-consent-settings-cancel]')) {
-            if (dialog) dialog.hidden = true;
-          }
-          if (event.target.closest('[data-consent-settings-save]'))
-            saveAnalyticsConsent(analyticsToggle?.checked === true);
-          if (event.target.closest('[data-reset-consent]')) {
-            localStorage.removeItem(key);
-            disableAnalytics();
-            if (banner) banner.hidden = false;
-            syncConsentStatus();
-            window.alert('您的Cookie设置已被重置。请在页面底部的横幅中重新进行选择。');
-          }
-          const copy = event.target.closest('[data-copy]');
-          if (copy && navigator.clipboard) {
-            const text = copy.dataset.copy;
-            navigator.clipboard.writeText(text);
-            copy.textContent = `${text} (已复制)`;
-            copy.classList.remove('text-gray-300');
-            copy.classList.add('text-green-400');
-            setTimeout(() => {
-              copy.textContent = text;
-              copy.classList.remove('text-green-400');
-              copy.classList.add('text-gray-300');
-            }, 2000);
-          }
+        const saveConsent = (next) => {
+          try {
+            if (next === null) localStorage.removeItem(key);
+            else localStorage.setItem(key, next);
+          } catch {}
+          applyConsent(next);
+        };
+        applyConsent(value);
+        document.querySelectorAll('[data-consent]').forEach((button) => {
+          button.addEventListener('click', () => saveConsent(String(button.dataset.consent === 'allow')));
+        });
+        reset?.addEventListener('click', () => saveConsent(null));
+        const refreshConsent = () => {
+          const next = readConsent();
+          if (next !== value) applyConsent(next);
+        };
+        window.addEventListener('storage', (event) => {
+          if (event.key === key || event.key === null) refreshConsent();
+        });
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted) refreshConsent();
         });
       })();
     </script>

@@ -1,104 +1,405 @@
 ---
-import { site } from '../../data/site';
+import { servers } from '../../data/site';
+import CopyAddress from '../CopyAddress.astro';
+import LucideIcon from '../LucideIcon.astro';
+const highlights = [
+  ['公平至上的 Minecraft 体验', '无付费优势，只有纯粹的 Minecraft 乐趣。'],
+  ['由 NekoSora 和 CYAN-HEX 创建', '两位开发者共同负责插件开发与服务器维护。'],
+  ['继承 VBPIXEL 和 EternalStar 的精神', '公益、免费、和谐的游戏环境。'],
+];
 ---
 
-<section class="mx-auto max-w-7xl px-4 pb-20 pt-12 sm:px-6 lg:px-8">
-  <div class="text-center">
-    <div class="mb-6 inline-block rounded-full bg-[#1a2541] px-4 py-2" data-motion="fade-up">
-      <span class="text-sm font-medium text-indigo-400">公平至上的Minecraft体验</span>
-    </div>
-
-    <h1
-      class="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl"
-      data-motion="fade-up"
-      style="--motion-delay: 100ms"
-    >
-      <span class="text-white">下一代 </span><span class="gradient-text font-bold font-sans">公益服务器</span>
-    </h1>
-
-    <div
-      class="mx-auto mt-6 max-w-3xl text-lg text-gray-300 sm:text-xl"
-      data-motion="fade-up"
-      style="--motion-delay: 200ms"
-    >
-      <p>由开发者NekoSora和CYAN-HEX创建</p>
-      <p>继承VBPIXEL和EternalStar精神的公益小游戏服务器</p>
-    </div>
-
-    <div
-      class="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center"
-      data-motion="fade-up"
-      style="--motion-delay: 300ms"
-    >
-      <div
-        class="flex min-h-[140px] w-full max-w-xs flex-col justify-between rounded-xl border border-gray-700 bg-[#1a1f2e]/50 p-6 backdrop-blur-sm"
-      >
-        <div>
-          <div class="mb-2 flex items-center gap-2">
-            <div class="h-3 w-3 rounded-full bg-gray-400" data-minigame-hero-dot></div>
-            <span class="text-sm font-medium text-gray-300">MINIGAME</span>
-          </div>
-          <div class="mb-2 font-mono text-lg font-bold">minigame.voidix.net</div>
-        </div>
-        <div class="flex items-end justify-between">
-          <div class="mt-2 text-xs text-gray-300">兼容 {site.minigameVersions}</div>
-          <div class="text-sm font-semibold text-gray-400" data-minigame-status>连接中...</div>
-        </div>
+<section class="hero" aria-labelledby="headline">
+  <div class="wrap frame">
+    <div class="stage">
+      <div class="art">
+        <img src="/logo.svg" alt="Voidix" fetchpriority="high" width="420" height="420" />
       </div>
-
-      <div
-        class="flex min-h-[140px] w-full max-w-xs flex-col justify-between rounded-xl border border-gray-700 bg-[#1a1f2e]/50 p-6 backdrop-blur-sm"
-      >
-        <div>
-          <div class="mb-2 flex items-center gap-2">
-            <div class="h-3 w-3 rounded-full bg-gray-400" data-survival-hero-dot></div>
-            <span class="text-sm font-medium text-gray-300">SURVIVAL</span>
-          </div>
-          <div class="mb-2 font-mono text-lg font-bold">survival.voidix.net</div>
+      <header>
+        <h1 id="headline">下一代<wbr />公益服务器</h1>
+        <p class="scramble font-mono">
+          <span class="invisible" aria-hidden="true" data-nosnippet>{highlights[2][0]}</span>
+          <span
+            aria-hidden="true"
+            data-nosnippet
+            data-hero-scramble
+            data-phrases={JSON.stringify(highlights.map(([title]) => title))}>{highlights[0][0]}</span
+          >
+          <span class="sr-only">{highlights.map(([title, detail]) => title + '，' + detail).join('')}</span>
+        </p>
+        <div class="join">
+          <a href="#versions" class="action primary">加入服务器</a>
+          <a href="/status/" class="action">查看服务器状态</a>
         </div>
-        <div class="flex items-end justify-between">
-          <div class="mt-2 text-xs text-gray-300">兼容 1.7.2-最新</div>
-          <div class="text-sm font-semibold text-gray-400" data-survival-status>连接中...</div>
-        </div>
+      </header>
+      <div class="highlights">
+        {
+          highlights.map(([title, description]) => (
+            <button type="button" aria-expanded="false">
+              <strong>{title}</strong>
+              <span>{description}</span>
+            </button>
+          ))
+        }
       </div>
     </div>
-
-    <div class="mt-8 flex justify-center" data-motion="fade-up" style="--motion-delay: 400ms">
-      <a href="https://geysermc.org/wiki/geyser/">
-        <div class="inline-flex items-center gap-2 rounded-full border border-gray-700 bg-[#1a1f2e]/50 px-4 py-2">
-          <svg class="h-5 w-5 text-green-500" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true">
-            <path
-              clip-rule="evenodd"
-              d="M16.707 5.293a1 1 0 0 1 0 1.414l-8 8a1 1 0 0 1-1.414 0l-4-4a1 1 0 1 1 1.414-1.414L8 12.586l7.293-7.293a1 1 0 0 1 1.414 0Z"
-              fill-rule="evenodd"></path>
-          </svg>
-          <span class="text-sm font-medium">基岩版玩家兼容性</span>
-        </div>
-      </a>
-    </div>
-  </div>
-
-  <div class="mt-20 flex justify-center" data-motion="fade" style="--motion-delay: 500ms">
-    <div class="relative h-64 w-full max-w-4xl overflow-hidden rounded-2xl border border-[#2a365c] sm:h-80 md:h-96">
-      <div class="absolute inset-0 bg-gradient-to-br from-blue-900/20 to-indigo-900/20"></div>
-      <div class="absolute inset-0 flex items-center justify-center">
-        <div class="p-8 text-center">
-          <div class="mb-4 text-2xl font-bold sm:text-3xl">探索无限可能的世界</div>
-          <p class="mx-auto mb-6 max-w-lg text-gray-300">完全公平的游戏环境，无付费优势，只有纯粹的Minecraft乐趣</p>
-          <div class="flex flex-row items-center justify-center gap-3">
-            <a
-              href="/status/"
-              class="inline-flex max-w-36 items-center justify-center rounded-lg bg-blue-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
-              >查看服务器状态</a
-            >
-            <a
-              href="/faq/"
-              class="inline-flex max-w-36 items-center justify-center rounded-lg bg-gray-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-gray-700"
-              >常见问题解答</a
-            >
-          </div>
-        </div>
-      </div>
+    <div class="networks">
+      {
+        servers.map(({ id, name, address, version, icon }) => (
+          <article>
+            <h2>
+              <LucideIcon name={icon} class="size-5" />
+              {name}服务器
+            </h2>
+            <CopyAddress address={address} />
+            <span class="version">兼容 {version}</span>
+            <a href={`/status/#${id}`} class="flex items-center gap-2 whitespace-nowrap text-sm">
+              <>
+                <i data-status-dot={id} class="size-2 rounded-full bg-gray-400" />
+                <span data-status={id} data-nosnippet>
+                  连接中...
+                </span>
+              </>
+            </a>
+          </article>
+        ))
+      }
     </div>
   </div>
 </section>
+<style>
+  .hero {
+    --hero-height: min(calc(100svh - 64px), 1100px);
+    min-height: var(--hero-height);
+    overflow: clip;
+  }
+  .frame {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-height: calc(var(--hero-height) - var(--consent-height, 0px));
+    transition: min-height 280ms var(--ease-out);
+  }
+  .stage {
+    flex: 1;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 40px 0;
+  }
+  .art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    --logo-size: min(29vw, 440px, 65svh);
+    display: grid;
+    place-items: center;
+  }
+  .art img,
+  .art::before {
+    position: absolute;
+    width: var(--logo-size);
+    max-width: none;
+    aspect-ratio: 1;
+  }
+  .art::before {
+    content: '';
+    background: url('/logo.svg') center / contain no-repeat;
+    filter: blur(34px);
+    opacity: 0.62;
+    transition:
+      opacity 0.5s,
+      transform 0.5s;
+  }
+  .stage:has([aria-expanded='true']) .art::before {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+
+  header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    align-items: flex-start;
+    width: 100%;
+    max-width: min(444px, 36%);
+  }
+  h1 {
+    font-size: clamp(52px, 5vw, 64px);
+    line-height: 1.1;
+    font-weight: 400;
+    letter-spacing: -0.042em;
+    word-break: keep-all;
+  }
+  .join {
+    display: flex;
+    gap: 12px;
+  }
+  .join .action {
+    min-width: 124px;
+    padding-inline: 18px;
+  }
+  .scramble {
+    display: none;
+  }
+  .highlights {
+    position: relative;
+    width: min(364px, 34%);
+    padding: 32px 8px;
+    display: grid;
+    gap: 8px;
+  }
+  .highlights button {
+    text-align: left;
+    line-height: 24px;
+    color: var(--muted);
+  }
+  .highlights strong {
+    display: block;
+    font-weight: 550;
+    color: var(--ink);
+    transition: color 500ms;
+  }
+  .highlights span {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition:
+      max-height 200ms ease-out,
+      opacity 300ms;
+  }
+  .highlights button[aria-expanded='true'] span {
+    max-height: 72px;
+    opacity: 1;
+  }
+  .highlights:has([aria-expanded='true']) button[aria-expanded='false'] strong {
+    color: var(--muted);
+  }
+  .stage header,
+  .networks,
+  .highlights button {
+    animation: fadeInUp 520ms var(--ease-out) backwards;
+  }
+  .highlights button:nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .highlights button:nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .networks {
+    animation-delay: 190ms;
+  }
+  .art img {
+    animation: assemble 720ms var(--ease-out) backwards;
+  }
+  @keyframes assemble {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.88);
+    }
+  }
+  .networks {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 34px 0 50px;
+    position: relative;
+  }
+  article,
+  article h2 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  article {
+    justify-content: space-between;
+    padding-right: clamp(20px, 4vw, 64px);
+  }
+  article + article {
+    border-left: 1px solid var(--line);
+    padding: 0 0 0 clamp(20px, 4vw, 64px);
+  }
+  article h2 {
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .version {
+    color: var(--muted);
+    font-size: 13px;
+  }
+  @media (width < 1200px) {
+    article {
+      display: grid;
+      grid-template-columns: auto auto;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    article :global(.copy-address) {
+      grid-row: 2;
+    }
+    article a {
+      grid-area: 1 / 2;
+      justify-self: end;
+    }
+    .version {
+      text-align: right;
+    }
+  }
+  @media (width < 961px) {
+    .stage {
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 0 24px;
+    }
+    .art {
+      position: relative;
+      width: 100%;
+      flex: 1 0 164px;
+      max-height: min(60vw, 390px);
+      container-type: size;
+      --logo-size: min(84vw, 510px, 155cqh);
+    }
+    header {
+      max-width: 444px;
+      align-items: center;
+      text-align: center;
+      gap: 16px;
+    }
+    h1 {
+      font-size: 48px;
+      line-height: 56px;
+    }
+    .scramble {
+      display: grid;
+      position: relative;
+      width: 100%;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 24px;
+      text-wrap: balance;
+    }
+    [data-hero-scramble] {
+      position: absolute;
+      inset: 0;
+    }
+    [data-scrambling] {
+      word-break: break-all;
+    }
+    .join {
+      margin-top: 12px;
+    }
+    .highlights {
+      display: none;
+    }
+  }
+  @media (width < 780px) {
+    .networks {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 10px 0 20px;
+    }
+    article,
+    article + article {
+      border: 0;
+      padding: 0;
+    }
+    article + article {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+  }
+  @media (width < 601px) {
+    .networks {
+      font-size: 14px;
+    }
+  }
+  @media (width < 355px) {
+    .join .action {
+      min-width: 0;
+      padding-inline: 14px;
+      font-size: 14px;
+    }
+    .scramble {
+      font-size: 14px;
+    }
+  }
+  @media (width < 370px) {
+    .version {
+      font-size: 12px;
+    }
+    article :global(.copy-address) {
+      font-size: 12px;
+    }
+  }
+  @media (width < 961px) and (height < 700px) {
+    .art {
+      flex-basis: 112px;
+    }
+    h1 {
+      font-size: 42px;
+      line-height: 1.12;
+    }
+    header {
+      gap: 12px;
+    }
+    .join {
+      margin-top: 4px;
+    }
+  }
+  @media (480px <= width < 961px) and (height < 480px) {
+    .stage {
+      flex-direction: row;
+      padding-block: 16px;
+    }
+    .art {
+      flex: 1;
+      height: 36svh;
+      --logo-size: min(100cqw, 155cqh);
+    }
+    header {
+      width: max(58%, 292px);
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 40px);
+    }
+    .scramble {
+      font-size: 14px;
+    }
+  }
+</style>
+<script>
+  import { cyclePhrases } from '../../scripts/scramble';
+  const output = document.querySelector<HTMLElement>('[data-hero-scramble]')!;
+  cyclePhrases(output, JSON.parse(output.dataset.phrases!));
+
+  const group = document.querySelector<HTMLElement>('.highlights')!;
+  const buttons = [...group.querySelectorAll('button')];
+  let pending: number;
+  function expand(active?: HTMLButtonElement) {
+    clearTimeout(pending);
+    buttons.forEach((button) => button.setAttribute('aria-expanded', String(button === active)));
+  }
+  buttons.forEach((button) => {
+    button.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(pending);
+      pending = window.setTimeout(() => expand(button), group.querySelector('[aria-expanded=true]') ? 0 : 50);
+    });
+    button.addEventListener('click', (event) =>
+      expand(
+        button.ariaExpanded === 'true' && (event.detail === 0 || matchMedia('(hover:none)').matches)
+          ? undefined
+          : button,
+      ),
+    );
+  });
+  group.addEventListener('pointerleave', (event) => {
+    if (event.pointerType === 'mouse') expand();
+  });
+  group.addEventListener('focusout', () => expand());
+  group.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') expand();
+  });
+</script>

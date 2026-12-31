@@ -1,0 +1,145 @@
+---
+interface Props {
+  mode: 'minigame' | 'survival';
+}
+const { mode } = Astro.props;
+const games = mode === 'minigame';
+const block = mode + '-block';
+const tiles = Array.from({ length: 81 }, (_, i) => ({ x: (i % 9) - 4, z: Math.floor(i / 9) - 4 }))
+  .filter(({ x, z }) => x * x + z * z < 23)
+  .sort((a, b) => a.x + a.z - b.x - b.z);
+const islands = games
+  ? [
+      [168, 156],
+      [472, 132],
+    ]
+  : [[320, 141]];
+const trees = [
+  [-72, 0, 1],
+  [0, -28, 1.3],
+  [72, 0, 0.8],
+  [48, 28, 1.15],
+  [-48, 42, 0.65],
+];
+---
+
+<svg viewBox="0 0 640 288" aria-hidden="true" class:list={['landscape', { games }]}>
+  <defs>
+    <g id={block}>
+      <path d="M-12 0L0 7V24L-12 17Z" fill="#fff" opacity=".22"></path>
+      <path d="M0 7L12 0V17L0 24Z" fill="#fff" opacity=".09"></path>
+      <path d="M-12 0L0 -7L12 0L0 7Z" fill="currentColor"></path>
+      <path d="M-12 0L0 7L12 0V4L0 11L-12 4Z" fill="currentColor" opacity=".5"></path>
+    </g>
+    <g id={mode + '-island'}>
+      {
+        tiles.map(({ x, z }) => {
+          const stream = !games && (x === 1 || (x === 0 && z > 0));
+          const height = stream ? 4 : ((x * x + z * z) % 3) * -2;
+          const shade = ((x + 5) * (z + 7)) % 5;
+          return (
+            <use
+              href={`#${block}`}
+              x={(x - z) * 12}
+              y={(x + z) * 7 + height}
+              color={stream ? '#7dbbee' : `hsl(${games ? 219 : 163} 35% ${46 + shade * 6}%)`}
+            />
+          );
+        })
+      }
+    </g>
+    {
+      !games && (
+        <g id="spruce" fill="#336754">
+          <path d="M-4 0V-28H4V0L0 2Z" fill="#79645a" />
+          {[0, 1, 2].map((i) => (
+            <g transform={`translate(0 ${-i * 17}) scale(${1 - i * 0.26})`}>
+              <path d="M-23 -22V-35L0 -47L23 -35V-22L0 -10Z" />
+              <path d="M-23 -35L0 -47L23 -35L0 -23Z" fill="#84bba2" />
+              <path d="M0 -23L23 -35V-22L0 -10Z" fill="#163d37" />
+            </g>
+          ))}
+        </g>
+      )
+    }
+    <linearGradient id={mode + '-fall'} x2="0" y2="1">
+      <stop stop-color="#76bffa"></stop><stop offset="1" stop-color="#326fc6" stop-opacity="0"></stop>
+    </linearGradient>
+    <pattern id={mode + '-grid'} patternUnits="userSpaceOnUse" width="48" height="28">
+      <path d="M0 0L48 28M0 28L48 0" stroke="white" stroke-width=".6" opacity=".13"></path>
+    </pattern>
+  </defs>
+  <rect y="40" width="640" height="248" fill={`url(#${mode}-grid)`} class="ground"></rect>
+  {
+    islands.map(([x, y], i) => (
+      <g transform={`translate(${x} ${y}) scale(${games ? 1 : 1.32} ${games ? 1 : 1.15})`}>
+        <path fill="#2f3542" d="M-72 0L0 42L72 0V40L48 54V66L24 80V93L0 107L-24 93V77L-48 63V53L-72 39Z" />
+        <path fill="#191c26" d="M0 42L72 0V40L48 54V66L24 80V93L0 107Z" />
+        <path d="M-48 28V63M-24 44V93M24 44V93M48 28V66" stroke="#fff" opacity=".08" />
+        <use href={`#${mode}-island`} />
+        {games ? (
+          <g transform="translate(0 -6)">
+            <use href={`#${block}`} color="#c9d7f0" y="-13" />
+            <path d="M0 -14V-96" stroke="#d2d6da" stroke-width="4" />
+            <path d="M2 -94L43 -81V-52L2 -65Z" fill={i === 0 ? '#ff756b' : '#538dfa'} />
+            <path d="M23 -87L43 -81V-52L23 -59Z" fill="#000" opacity=".18" />
+            <circle cy="-96" r="4" fill="#fff" />
+          </g>
+        ) : (
+          <>
+            <path d="M-48 32L-36 39V101H-48ZM-36 39L-24 46V98H-36Z" fill={`url(#${mode}-fall)`} />
+            {trees.map(([tx, ty, scale], index) => (
+              <g transform={`translate(${tx} ${ty}) scale(${scale})`}>
+                <use href="#spruce" class="tree" style={`--delay: ${120 + index * 65}ms`} />
+              </g>
+            ))}
+          </>
+        )}
+      </g>
+    ))
+  }
+  {
+    games &&
+      Array.from({ length: 13 }, (_, i) => (
+        <use
+          href={`#${block}`}
+          class="bridge"
+          style={`--delay: ${100 + Math.min(i, 12 - i) * 55}ms`}
+          x={248 + i * 12}
+          y={154 - i * 2 - Math.sin((i * Math.PI) / 12) * 24}
+          color={i < 6 ? '#ea756a' : i === 6 ? '#fff' : '#568ced'}
+        />
+      ))
+  }
+</svg>
+<style>
+  .landscape {
+    width: 100%;
+    height: auto;
+    background: radial-gradient(ellipse at 50% 70%, #143c3b, transparent 68%), #080e10;
+  }
+  .games {
+    background: radial-gradient(ellipse at 50% 70%, #222e53, transparent 68%), #0a0c14;
+  }
+  .ground {
+    mask-image: linear-gradient(transparent 12%, black 60%, transparent);
+  }
+  :global(.revealed) .tree {
+    animation: grow 500ms var(--ease-out) var(--delay) backwards;
+  }
+  :global(.revealed) .bridge {
+    animation: place 360ms var(--ease-out) var(--delay) backwards;
+  }
+  @keyframes grow {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+  @keyframes place {
+    from {
+      opacity: 0;
+      transform: translateY(-24px);
+    }
+  }
+</style>

@@ -13,7 +13,7 @@
 
 1. 从 master 创建分支：`git checkout -b feature/xxx`
 2. 进行开发
-3. 运行检查：`npm run lint && npm run test`
+3. 运行检查：`npm run format:check && npm run build`
 4. 提交更改
 5. 推送并创建 PR
 
@@ -27,7 +27,6 @@ fix: 修复移动端布局问题
 docs: 更新安装说明
 style: 格式化代码
 refactor: 重构工具函数
-test: 添加单元测试
 ```
 
 ## 代码检查
@@ -35,9 +34,8 @@ test: 添加单元测试
 提交前请确保通过：
 
 ```bash
-npm run style:check   # 格式检查
-npm run type-check    # 类型检查
-npm run test          # 测试
+npm run format:check  # 格式检查
+npm run build         # Astro 类型和模板检查、生产构建
 ```
 
 ## PR 要求

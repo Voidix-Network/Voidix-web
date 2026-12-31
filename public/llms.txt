@@ -6,7 +6,7 @@
 
 - [Homepage and connection guide](https://www.voidix.net/): Server overview, supported editions, and connection information.
 - [Server status](https://www.voidix.net/status/): Current server availability and player statistics. Real-time data is available only from networks that can reach the status service in mainland China.
-- [Frequently asked questions](https://www.voidix.net/faq/): Joining instructions, version compatibility, rules, and common troubleshooting.
+- [Frequently asked questions](https://www.voidix.net/faq/): How to join, supported versions, free play, feedback, and joining the team.
 - [Bug reports and feedback](https://www.voidix.net/bug-report/): Official feedback channels for bugs and suggestions.
 - [Privacy policy](https://www.voidix.net/privacy/): Information about data processing, cookies, and third-party services.
 

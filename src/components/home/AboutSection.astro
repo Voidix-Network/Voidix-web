@@ -1,108 +1,124 @@
 ---
-
+import { servers } from '../../data/site';
 ---
 
-<section class="mb-32 scroll-mt-32 2xl:mb-24" id="about">
-  <div class="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 2xl:py-16">
-    <div class="flex flex-col items-center gap-8 md:flex-row md:gap-12">
-      <div class="md:w-1/2">
-        <div data-motion="fade-left" style="--motion-distance: 20px">
-          <h2 class="mb-6 text-3xl font-bold">
-            关于<span class="ml-2"><span class="gradient-text font-bold font-sans">Voidix</span></span>
-          </h2>
-          <p class="mb-6 text-gray-400">
-            Voidix是一个由开发者NekoSora和CYsonHab创建的公益小游戏Minecraft服务器，继承VBPIXEL和EternalStar的精神。我们坚持无商业化运营，致力于为所有玩家提供公平与和谐的游戏环境。
-          </p>
-
-          <div class="mt-6 grid grid-cols-3 gap-2 text-center sm:gap-3">
-            <div class="rounded-lg border border-[#2a365c] bg-[#1a1f2e] px-2 py-3">
-              <div class="mb-1 text-xs text-gray-400">在线玩家</div>
-              <div class="font-bold text-white" data-total-players>—</div>
-            </div>
-            {
-              [
-                ['minigame', '小游戏'],
-                ['survival', '生存'],
-              ].map(([id, label]) => (
-                <div class="rounded-lg border border-[#2a365c] bg-[#1a1f2e] px-2 py-3">
-                  <div class="mb-1 text-xs text-gray-400">{label}运行时间</div>
-                  <div class="font-bold text-white" data-current-uptime={id}>
-                    —
-                  </div>
-                  <div class="mt-1 text-xs text-gray-400">
-                    累计 <span data-total-uptime={id}>—</span>
-                  </div>
-                </div>
-              ))
-            }
-          </div>
+<section class="wrap" id="about">
+  <div class="home-section">
+    <div class="about-grid">
+      <h2 class="section-title">关于 Voidix</h2>
+      <p class="section-intro mt-0">
+        Voidix 是由 NekoSora 和 CYAN-HEX 创建的 Minecraft 公益服务器，继承了 VBPIXEL 和 EternalStar
+        的精神。我们坚持无商业化运营，致力于为所有玩家提供公平与和谐的游戏环境。
+      </p>
+    </div>
+    <div class="about-grid metrics" data-nosnippet>
+      <div class="metric">
+        <div class="metric-header">
+          <h3>在线玩家</h3>
+          <a href="/status/">查看完整状态 <span aria-hidden="true">→</span></a>
         </div>
+        <p class="value" data-total-players>—</p>
+        <p data-stat-scope>小游戏与生存服合计</p>
       </div>
-
-      <div class="relative mt-10 md:mt-0 md:w-1/2">
-        <div data-motion="fade-right" style="--motion-distance: 20px">
-          <div class="absolute -left-8 -top-8 h-32 w-32 rounded-full bg-blue-600 opacity-20 blur-3xl"></div>
-          <div class="absolute -bottom-8 -right-8 h-32 w-32 rounded-full bg-indigo-600 opacity-20 blur-3xl"></div>
-          <div class="relative rounded-2xl border border-[#2a365c] bg-[#1a1f2e]/50 p-6 backdrop-blur-sm md:p-8">
-            <h3 class="mb-5 text-center text-xl font-bold md:text-left">服务器状态</h3>
-            <div class="space-y-4">
-              <div class="rounded-lg border border-[#2a365c]/70 bg-[#151b2d]/80 px-5 py-4">
-                <div class="flex items-center justify-between">
-                  <div class="mr-3 flex flex-shrink items-center gap-3">
-                    <div
-                      class="h-4 w-4 flex-shrink-0 rounded-full bg-gray-400"
-                      id="minigame-status-dot-desktop"
-                      data-minigame-about-dot
-                    >
-                    </div>
-                    <span class="text-sm font-medium text-gray-200 md:text-base">小游戏服务器</span>
-                  </div>
-                  <div
-                    class="min-w-[70px] flex-shrink-0 whitespace-nowrap text-right font-mono text-sm font-semibold text-gray-400 md:text-base"
-                    id="minigame-status-badge-desktop"
-                    data-minigame-summary
-                  >
-                    连接中...
-                  </div>
-                </div>
-              </div>
-
-              <div class="rounded-lg border border-[#2a365c]/70 bg-[#151b2d]/80 px-5 py-4">
-                <div class="flex items-center justify-between">
-                  <div class="mr-3 flex flex-shrink items-center gap-3">
-                    <div
-                      class="h-4 w-4 flex-shrink-0 rounded-full bg-gray-400"
-                      id="survival-status-dot-desktop"
-                      data-survival-about-dot
-                    >
-                    </div>
-                    <span class="text-sm font-medium text-gray-200 md:text-base">生存服务器</span>
-                  </div>
-                  <div
-                    class="min-w-[70px] flex-shrink-0 whitespace-nowrap text-right font-mono text-sm font-semibold text-gray-400 md:text-base"
-                    id="survival-status-badge-desktop"
-                    data-survival-summary
-                  >
-                    连接中...
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="mt-6 text-center">
-              <a
-                href="/status"
-                class="inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-700"
-              >
-                查看完整状态
-                <svg class="ml-2 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
-                </svg>
+      {
+        servers.map(({ id, name }) => (
+          <div class="metric">
+            <div class="metric-header">
+              <h3>{name}运行时间</h3>
+              <a href={`/status/#${id}`}>
+                <i class="size-2 rounded-full bg-gray-400" data-status-dot={id} />
+                <span data-status={id}>连接中...</span>
               </a>
             </div>
+            <p class="value" data-current-uptime={id}>
+              —
+            </p>
+            <p>
+              累计运行 <span data-total-uptime={id}>—</span>
+            </p>
           </div>
-        </div>
-      </div>
+        ))
+      }
     </div>
   </div>
 </section>
+
+<style>
+  .about-grid {
+    display: grid;
+    gap: 20px;
+  }
+  .metrics {
+    margin-top: clamp(32px, 4vw, 56px);
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .metric + .metric {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .metric-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--ink);
+  }
+  .metric-header a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .metric-header a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .value {
+    margin: 12px 0 8px;
+    min-height: 40px;
+    align-content: center;
+    font-size: 16px;
+    line-height: 1;
+    color: #c9c9c9;
+  }
+  .value :global(span) {
+    margin-right: 5px;
+    color: var(--ink);
+    font-size: clamp(32px, 2.6vw, 40px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .value :global(span + span) {
+    margin-left: 8px;
+  }
+  @media (width >= 768px) {
+    .about-grid {
+      --gutter-half: clamp(20px, 3vw, 48px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: calc(2 * var(--gutter-half));
+    }
+    .section-intro {
+      grid-column: span 2;
+    }
+    .metrics {
+      padding-top: 36px;
+    }
+    .metric + .metric {
+      position: relative;
+      padding-top: 0;
+      border-top: none;
+    }
+    .metric + .metric::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 calc(-1 * var(--gutter-half));
+      border-left: 1px solid var(--line);
+    }
+  }
+</style>

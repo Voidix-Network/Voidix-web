@@ -1,4 +1,4 @@
-import { site } from '../data/site';
+import { servers, site } from '../data/site';
 import { watchStatus, type ServerNode, type Status } from './status-client';
 
 type Network = keyof typeof site.websocket;
@@ -10,6 +10,19 @@ const find = <T extends HTMLElement = HTMLElement>(root: ParentNode, selector: s
 function write(selector: string, value: string, root: ParentNode = document) {
   root.querySelectorAll(selector).forEach((node) => {
     if (node.textContent !== value) node.textContent = value;
+  });
+}
+
+function writeMetric(selector: string, value: string) {
+  document.querySelectorAll(selector).forEach((node) => {
+    if (node.textContent === value) return;
+    const parts = value.split(/(\d+)/).map((part, index) => {
+      if (index % 2 === 0) return part;
+      const number = document.createElement('span');
+      number.textContent = part;
+      return number;
+    });
+    node.replaceChildren(...parts);
   });
 }
 
@@ -77,12 +90,8 @@ function renderTree(container: HTMLElement, tree: ServerNode[], status: Status) 
       stats.players += count;
       const implementing = node.extra?.status === 'implementing';
       const label = implementing ? '施工中' : server.online ? '在线' : '离线';
-      const color = implementing
-        ? 'bg-yellow-500 animate-pulse'
-        : server.online
-          ? 'bg-green-500 animate-pulse'
-          : 'bg-red-500';
-      find(card, '[data-dot]').className = 'h-3 w-3 shrink-0 rounded-full ' + color;
+      const color = implementing ? 'bg-yellow-500' : server.online ? 'bg-green-500' : 'bg-red-500';
+      find(card, '[data-dot]').className = 'size-2 justify-self-center rounded-full ' + color;
       write('[data-description]', [label, server.version?.name].filter(Boolean).join(' • '), card);
       write('[data-count]', server.online && !implementing ? `${count} 玩家` : '', card);
       const error = find(card, '[data-error]');
@@ -122,34 +131,38 @@ document.querySelector('[data-server-groups]')?.addEventListener('click', (event
   if (!button) return;
   const open = button.ariaExpanded === 'true';
   button.ariaExpanded = String(!open);
-  button.textContent = open ? '查看列表' : '隐藏列表';
+  write('[data-toggle-label]', open ? '查看列表' : '隐藏列表', button);
   find(button.closest('article')!, '[data-player-panel]').hidden = open;
 });
 
 function renderNetwork(id: Network, status: Status | null | undefined) {
   const online = status && status.onlineServers > 0;
-  const label =
-    status === undefined ? '连接中...' : !status ? '重连中...' : online ? `${status.totalPlayers} 在线` : '离线';
-  const color = !status ? 'text-yellow-400' : online ? 'text-green-400' : 'text-red-400';
-  const dot = !status ? 'bg-yellow-500 animate-pulse' : online ? 'bg-green-500 animate-pulse' : 'bg-red-500';
-  document
-    .querySelectorAll<HTMLElement>(`[data-${id}-status], [data-network-status="${id}"], [data-${id}-summary]`)
-    .forEach((node) => {
-      node.textContent =
-        online && node.hasAttribute('data-network-status') ? `代理在线 ${status.totalPlayers} 人` : label;
-      node.classList.remove('text-gray-400', 'text-red-400', 'text-yellow-400', 'text-green-400');
-      node.classList.add(color);
-    });
-  document.querySelectorAll<HTMLElement>(`[data-${id}-hero-dot], [data-${id}-about-dot]`).forEach((node) => {
-    node.className =
-      (node.hasAttribute(`data-${id}-hero-dot`) ? 'h-3 w-3' : 'h-4 w-4 shrink-0') + ' rounded-full ' + dot;
+  const warning = !status || status.maintenance;
+  const color = warning ? 'text-yellow-400' : online ? 'text-green-400' : 'text-red-400';
+  const dot = warning ? 'bg-yellow-500 animate-pulse' : online ? 'bg-green-500 animate-pulse' : 'bg-red-500';
+  document.querySelectorAll<HTMLElement>(`[data-status="${id}"], [data-network-status="${id}"]`).forEach((node) => {
+    const detailed = node.hasAttribute('data-network-status');
+    if (!status) node.textContent = status === undefined ? '连接中...' : '重连中...';
+    else if (status.maintenance) node.textContent = detailed ? `维护中 · 代理在线 ${status.totalPlayers} 人` : '维护中';
+    else if (detailed) {
+      const label = online ? `代理在线 ${status.totalPlayers} 人` : '离线';
+      node.textContent = status.maintenance === null ? label + ' · 维护状态未知' : label;
+    } else node.textContent = online ? `${status.totalPlayers} 人在线` : '离线';
+    node.classList.remove('text-gray-400', 'text-red-400', 'text-yellow-400', 'text-green-400');
+    node.classList.add(color);
   });
-  write(`[data-current-uptime="${id}"]`, status ? format(status.runtime.current_running_time) : '—');
+  document.querySelectorAll<HTMLElement>(`[data-status-dot="${id}"]`).forEach((node) => {
+    node.className = 'size-2 shrink-0 rounded-full ' + dot;
+  });
+  writeMetric(`[data-current-uptime="${id}"]`, status ? format(status.runtime.current_running_time) : '—');
   write(`[data-total-uptime="${id}"]`, status ? format(status.runtime.total_running_time) : '—');
   const container = document.querySelector<HTMLElement>(`[data-tree="${id}"]`);
   if (container) {
-    container.hidden = !status;
-    if (status) renderTree(container, status.tree, status);
+    const notice = find(document, `[data-tree-notice="${id}"]`);
+    container.hidden = !status?.tree.length;
+    notice.hidden = !container.hidden;
+    if (status?.tree.length) renderTree(container, status.tree, status);
+    else notice.textContent = status === undefined ? '获取中...' : status === null ? '连接中断，正在重连' : '暂无子服';
   }
 }
 
@@ -165,35 +178,57 @@ function renderTotals() {
   const players = connected.reduce((n, s) => n + s.totalPlayers, 0);
   const online = connected.reduce((n, s) => n + s.onlineServers, 0);
   const total = connected.reduce((n, s) => n + s.servers.size, 0);
-  write('[data-stat-total-players], [data-footer-players]', connected.length ? String(players) : '—');
-  write('[data-total-players]', connected.length ? `${players}人` : '—');
-  write('[data-stat-scope]', complete ? '小游戏与生存服合计' : '仅统计已连接的服务器');
-  write('[data-stat-online-servers]', connected.length ? `${online}/${total}` : '—');
+  write('[data-footer-players]', complete ? String(players) : '—');
+  writeMetric('[data-stat-total-players]', connected.length ? String(players) : '—');
+  writeMetric('[data-total-players]', connected.length ? `${players}人` : '—');
+  const partial = !complete && servers.find(({ id }) => sources[id]);
+  write('[data-stat-scope]', complete ? '小游戏与生存服合计' : partial ? `仅统计${partial.name}服` : '获取中...');
+  writeMetric('[data-stat-online-servers]', connected.length ? `${online}/${total}` : '—');
 
-  const waiting = loading && !connected.length;
-  const healthy = complete && connected.every((s) => s.onlineServers > 0);
-  find(document, '[data-footer-skeleton]').hidden = !waiting;
-  find(document, '[data-footer-content]').hidden = waiting;
+  const maintenance = servers.filter(({ id }) => sources[id]?.maintenance);
+  const allOnline = complete && connected.every((s) => s.onlineServers > 0);
+  const healthy = allOnline && connected.every((s) => s.maintenance === false);
   find(document, '[data-footer-dot]').className =
-    'h-4 w-4 shrink-0 rounded-full ' + (healthy ? 'bg-green-400' : 'bg-yellow-400');
+    'size-2 shrink-0 rounded-full ' + (healthy ? 'bg-green-400' : 'bg-yellow-400');
   const footer = find(document, '[data-footer-status]');
   footer.className = 'text-sm font-medium ' + (healthy ? 'text-green-400' : 'text-yellow-400');
-  footer.textContent = '服务器状态: ' + (!complete ? text : healthy ? '正常运行' : online ? '部分离线' : '离线');
+  let summary = text;
+  if (maintenance.length) {
+    summary = maintenance.map(({ name }) => name + '服').join('、') + '维护中';
+    if (!complete) summary += ' · ' + text;
+  } else if (allOnline) summary = healthy ? '正常运行' : '在线 · 维护状态未知';
+  else if (complete) summary = online ? '部分离线' : '离线';
+  footer.textContent = '服务器状态: ' + summary;
 }
 
-function start() {
+function start(anchor: Element | null = null) {
+  if (anchor) {
+    const cancel = () => (anchor = null);
+    for (const event of ['wheel', 'pointerdown', 'keydown', 'touchstart']) {
+      window.addEventListener(event, cancel, { once: true, passive: true });
+    }
+  }
   const stop = networks.map((id) =>
     watchStatus(site.websocket[id], (status) => {
       sources[id] = status;
       renderNetwork(id, status);
       renderTotals();
-      if (status) write('[data-footer-updated]', new Date().toLocaleString('zh-CN'));
+      if (status) {
+        const now = new Date();
+        write('[data-footer-updated]', now.toLocaleString('zh-CN'));
+        write('[data-status-updated]', now.toLocaleTimeString('zh-CN'));
+      }
+      if (anchor && !Object.values(sources).includes(undefined)) {
+        if (location.hash === '#' + anchor.id) anchor.scrollIntoView({ behavior: 'instant' });
+        anchor = null;
+      }
     }),
   );
   window.addEventListener('pagehide', () => stop.forEach((close) => close()), { once: true });
 }
 
-start();
+const target = document.getElementById(location.hash.slice(1));
+start(target?.parentElement?.hasAttribute('data-server-groups') ? target : null);
 window.addEventListener('pageshow', (event) => {
   if (!event.persisted) return;
   for (const id of networks) {
