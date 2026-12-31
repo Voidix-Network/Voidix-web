@@ -9,9 +9,8 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
 
 <header data-site-header>
   <nav class="wrap flex h-16 items-center" aria-label="主导航">
-    <a class="wordmark" href="/" aria-label="Voidix 首页">
-      <img src="/logo.svg" width="46" height="46" alt="" />
-      <span class="voidix-logo-flow">Voidix</span>
+    <a class="logo" href="/" aria-label="Voidix 首页">
+      <img src="/logo.svg" width="52" height="52" alt="" />
     </a>
     <button type="button" aria-label="主菜单" aria-expanded="false" aria-controls="mobile-menu" data-mobile-menu-button>
       <span></span><span></span>
@@ -43,18 +42,15 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
   header[data-scrolled] {
     box-shadow: 0 1px var(--line);
   }
-  .wordmark {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    margin-left: -4px;
+  .logo {
+    margin-left: -5px;
   }
-
-  .wordmark img {
+  .logo img {
+    filter: brightness(1.4);
     transition: transform 300ms var(--ease-out);
   }
-  .wordmark:is(:hover, :focus-visible) img {
-    transform: translateY(-2px) scale(1.08);
+  .logo:is(:hover, :focus-visible) img {
+    transform: scale(1.08);
   }
   .links,
   .actions {
@@ -63,7 +59,7 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
   }
   .links {
     gap: 2px;
-    margin-left: 24px;
+    margin-left: 16px;
   }
   .links a {
     color: var(--muted);

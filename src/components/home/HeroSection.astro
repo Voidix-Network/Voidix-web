@@ -3,9 +3,9 @@ import { servers } from '../../data/site';
 import CopyAddress from '../CopyAddress.astro';
 import LucideIcon from '../LucideIcon.astro';
 const highlights = [
-  ['公平至上的 Minecraft 体验', '无付费优势，只有纯粹的 Minecraft 乐趣。'],
-  ['由 NekoSora 和 CYAN-HEX 创建', '两位开发者共同负责插件开发与服务器维护。'],
-  ['继承 VBPIXEL 和 EternalStar 的精神', '公益、免费、和谐的游戏环境。'],
+  ['公平至上的 Minecraft 体验', '，没有付费优势，只有纯粹的游戏乐趣。'],
+  ['由 NekoSora 和 CYAN-HEX 创建', '，两人共同负责插件开发与服务器维护。'],
+  ['继承 VBPIXEL 和 EternalStar 的精神', '，坚持公益运营，营造和谐的游戏环境。'],
 ];
 ---
 
@@ -25,7 +25,7 @@ const highlights = [
             data-hero-scramble
             data-phrases={JSON.stringify(highlights.map(([title]) => title))}>{highlights[0][0]}</span
           >
-          <span class="sr-only">{highlights.map(([title, detail]) => title + '，' + detail).join('')}</span>
+          <span class="sr-only">{highlights.map(([title, detail]) => title + detail).join('')}</span>
         </p>
         <div class="join">
           <a href="#versions" class="action primary">加入服务器</a>
@@ -36,8 +36,12 @@ const highlights = [
         {
           highlights.map(([title, description]) => (
             <button type="button" aria-expanded="false">
-              <strong>{title}</strong>
-              <span>{description}</span>
+              <span class="phrase">
+                <>
+                  <strong>{title}</strong>
+                  <span class="detail">{description}</span>
+                </>
+              </span>
             </button>
           ))
         }
@@ -152,27 +156,37 @@ const highlights = [
     gap: 8px;
   }
   .highlights button {
+    display: grid;
+    grid-template-rows: 0fr;
     text-align: left;
     line-height: 24px;
     color: var(--muted);
+    transition:
+      grid-template-rows 240ms var(--ease-out),
+      padding 240ms var(--ease-out);
+  }
+  .highlights button[aria-expanded='true'] {
+    grid-template-rows: 1fr;
+    padding-bottom: 12px;
+  }
+  .phrase {
+    min-height: 1lh;
+    overflow: hidden;
   }
   .highlights strong {
-    display: block;
-    font-weight: 550;
+    font-weight: 400;
     color: var(--ink);
-    transition: color 500ms;
+    transition: color 240ms;
   }
-  .highlights span {
-    display: block;
-    max-height: 0;
-    overflow: hidden;
+  .detail {
+    visibility: hidden;
     opacity: 0;
     transition:
-      max-height 200ms ease-out,
-      opacity 300ms;
+      visibility 200ms,
+      opacity 200ms;
   }
-  .highlights button[aria-expanded='true'] span {
-    max-height: 72px;
+  .highlights button[aria-expanded='true'] .detail {
+    visibility: visible;
     opacity: 1;
   }
   .highlights:has([aria-expanded='true']) button[aria-expanded='false'] strong {

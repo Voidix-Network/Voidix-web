@@ -175,7 +175,7 @@ export type TeamMember = {
   name: string;
   role: string;
   description: string;
-  avatar?: string;
+  avatar: string;
   aka?: readonly string[];
   contributions: readonly string[];
 };
@@ -217,5 +217,4 @@ export const team: readonly TeamMember[] = [
     aka: ['才羽桃井'],
     contributions: ['2026-至今: 功能与玩法测试', '负责Voidix新功能的测试与反馈', '提升用户界面友好度与确保功能正确'],
   },
-  { name: '玩家们', role: '服务器支持者', description: '正因为有了你们游玩，Voidix才会继续走下去', contributions: [] },
 ] as const;
