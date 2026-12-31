@@ -2,13 +2,14 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LucideIcon from '../components/LucideIcon.astro';
 const meta = {
+  path: '/404/',
   title: '页面未找到 - Voidix',
   description: '抱歉，您访问的页面不存在。返回Voidix首页探索更多精彩内容。',
   noindex: true,
 };
 ---
 
-<BaseLayout meta={meta} path="/404">
+<BaseLayout meta={meta}>
   <section class="flex min-h-[calc(100svh-64px)] items-center justify-center px-6 py-16">
     <div class="mx-auto max-w-2xl text-center">
       <header class="mb-8">

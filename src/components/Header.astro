@@ -19,7 +19,7 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
     <div class="links" id="mobile-menu">
       {
         links.map(({ href, label }) => (
-          <a href={href} aria-current={currentPath + '/' === href ? 'page' : undefined}>
+          <a href={href} aria-current={currentPath === href ? 'page' : undefined}>
             {label}
           </a>
         ))
@@ -48,9 +48,6 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
     align-items: center;
     gap: 3px;
     margin-left: -4px;
-    font-size: 23px;
-    font-weight: 600;
-    letter-spacing: -0.065em;
   }
 
   .wordmark img {

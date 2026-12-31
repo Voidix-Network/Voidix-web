@@ -4,14 +4,14 @@ import Breadcrumb from '../components/Breadcrumb.astro';
 import { metadata, servers } from '../data/site';
 ---
 
-<BaseLayout meta={metadata.status} path="/status">
+<BaseLayout meta={metadata.status}>
   <section class="min-h-screen pb-20 pt-12">
     <div class="wrap max-w-6xl">
       <Breadcrumb current="服务器状态" class="mb-8" />
 
       <header class="doc-lead flex flex-wrap items-end justify-between gap-4">
         <div><h1>服务器状态</h1><p>实时查看 Voidix 网络的服务器状态和统计信息</p></div>
-        <div class="flex items-center gap-2 pb-1" role="status">
+        <div class="flex items-center gap-2 pb-1" role="status" data-nosnippet>
           <i class="h-2 w-2 rounded-full bg-gray-400" data-connection-dot></i>
           <span class="text-sm text-gray-400" data-connection-text>连接中...</span>
         </div>
@@ -52,11 +52,11 @@ import { metadata, servers } from '../data/site';
             <section id={id}>
               <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-xl font-bold sm:text-2xl">{name}服务器</h2>
-                <span class="text-sm font-semibold text-gray-400" data-network-status={id}>
+                <span class="text-sm font-semibold text-gray-400" data-network-status={id} data-nosnippet>
                   连接中...
                 </span>
               </div>
-              <div class="space-y-4" data-tree={id}>
+              <div class="space-y-4" data-tree={id} data-nosnippet>
                 <div class="h-20 animate-pulse rounded-lg bg-gray-800" />
               </div>
             </section>

@@ -2,20 +2,20 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import { faq, metadata, site } from '../data/site';
-const schema = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faq.map(([question, answer]) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: { '@type': 'Answer', text: answer },
-    })),
-  },
-];
+const schema = {
+  '@type': 'FAQPage',
+  mainEntity: faq.map(([question, answer]) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: answer.map((part) => (typeof part === 'string' ? part : part.label)).join(''),
+    },
+  })),
+};
 ---
 
-<BaseLayout meta={metadata.faq} path="/faq" schema={schema}>
+<BaseLayout meta={metadata.faq} schema={schema}>
   <section class="doc-page">
     <Breadcrumb current="常见问题" class="mb-8" /><header class="doc-lead">
       <h1>常见问题</h1><p>快速解答关于 Voidix 服务器的常见疑问</p>
@@ -26,33 +26,19 @@ const schema = [
             <span class="mt-1 font-mono text-sm text-gray-500">0{index + 1}</span>
             <div class="min-w-0 flex-1">
               <h2 class="mb-3 text-lg font-semibold text-white">{question}</h2>
-              {index === 0 ? (
-                <p class="leading-relaxed text-gray-300">
-                  请参考我们首页的{' '}
-                  <a class="text-blue-400 hover:text-blue-300 hover:underline" href="/#versions">
-                    Java版和基岩版连接指南
-                  </a>
-                  。通常您只需要在游戏的多人游戏菜单中添加我们的服务器地址即可。
-                </p>
-              ) : index === 3 ? (
-                <p class="leading-relaxed text-gray-300">
-                  请在
-                  <a class="text-blue-400 hover:text-blue-300 hover:underline" href="/bug-report/">
-                    Bug反馈页面
-                  </a>
-                  查看联系方式，通过QQ群或邮件向我们反馈。
-                </p>
-              ) : index === 4 ? (
-                <p class="leading-relaxed text-gray-300">
-                  我们欣赏您的这份热情！我们的“开放”理念，意味着我们乐见任何为社群做出卓越贡献、并展现出责任心的成员成为我们的一员。管理团队的加入并非通过简单申请，而是基于您在社群中的长期贡献、专业能力以及与社群理念的契合度。如果您确信自己符合要求，欢迎您通过{' '}
-                  <a class="text-blue-400 hover:text-blue-300 hover:underline" href="mailto:support@voidix.net">
-                    电子邮件
-                  </a>{' '}
-                  或现管理成员提交一份正式的申请，阐述您的动机、构想和能为社群带来的价值。我们将认真评估每一份用心的申请。
-                </p>
-              ) : (
-                <p class="leading-relaxed text-gray-300">{answer}</p>
-              )}
+              <p class="leading-relaxed text-gray-300">
+                {answer.map((part) =>
+                  typeof part === 'string' ? (
+                    part
+                  ) : (
+                    <a
+                      class="text-blue-400 hover:text-blue-300 hover:underline"
+                      href={part.href}
+                      set:text={part.label}
+                    />
+                  ),
+                )}
+              </p>
             </div>
           </article>
         ))

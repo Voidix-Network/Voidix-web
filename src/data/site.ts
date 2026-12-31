@@ -1,9 +1,8 @@
 export const site = {
-  url: 'https://www.voidix.net',
   name: 'Voidix',
-  title: 'Voidix Minecraft公益服务器 - 免费我的世界生存与小游戏服务器',
+  title: 'Voidix Minecraft 公益服务器 | 生存与小游戏',
   description:
-    'Voidix是一个永久免费的Minecraft公益服务器，提供稳定的MC小游戏与生存服务器体验。包含起床战争、空岛战争等热门小游戏，低延迟连接，致力于为玩家打造公平、互助、绿色的MC玩家社区。',
+    'Voidix 是永久免费的《我的世界》公益服务器，提供纯净生存、起床战争等玩法，支持 Java 版与基岩版互通。在这里查看服务器地址、兼容版本和连接步骤。',
   minigameVersions: '26.1-26.3',
   qqGroupUrl:
     'https://qm.qq.com/cgi-bin/qm/qr?k=aMRoacVuxcGVSzEwfjb49oN4CWCv6yHj&jump_from=webapi&authKey=hw0EhRKGDGN1vmHD4AfK2yJCzPzSA+AXGJOEcugZpsA7KfK9GhNXpe9GNWCjCcmr',
@@ -14,6 +13,7 @@ export const site = {
 };
 
 export type Meta = {
+  path: string;
   title: string;
   description: string;
   type?: 'website' | 'article';
@@ -22,35 +22,41 @@ export type Meta = {
   updatedTime?: string;
 };
 
-export const metadata: Record<string, Meta> = {
+export const metadata = {
   home: {
+    path: '/',
     title: site.title,
     description: site.description,
     publishedTime: '2025-07-01T00:00:00+08:00',
     updatedTime: '2026-12-31T00:00:00+08:00',
   },
   status: {
-    title: '服务器实时状态 - 在线玩家与维护状态 | Voidix',
+    path: '/status/',
+    title: '服务器状态与在线人数 | Voidix',
     description:
-      '查看Voidix小游戏服和生存服的在线玩家、运行时间、版本和维护状态。玩家变动实时推送，维护状态每分钟更新一次。',
+      '查看 Voidix 小游戏服和生存服是否在线、是否正在维护，以及各子服的在线人数和玩家列表。玩家变动实时推送，维护状态每分钟更新一次。',
   },
   faq: {
-    title: '常见问题解答 - Voidix问题解答 | Voidix',
+    path: '/faq/',
+    title: '加入服务器与版本兼容常见问题 | Voidix',
     description:
-      'Voidix服务器常见问题（FAQ）完整解答。为新手玩家提供保姆级教程，涵盖如何免费加入服务器、游戏规则、小游戏玩法介绍、连接方法等详细指南，助您快速开始游戏体验。',
-    type: 'article',
+      '如何加入 Voidix？小游戏服和生存服分别支持哪些 Minecraft 版本？了解基岩版连接方式、服务器是否收费，以及如何反馈问题。',
   },
   bugReport: {
-    title: 'Bug反馈与建议 - 联系我们 | Voidix',
-    description: '发现游戏Bug或有任何建议？您可以通过QQ群或邮件向Voidix管理团队反馈，我们会认真对待每一条反馈。',
+    path: '/bug-report/',
+    title: '游戏 Bug 反馈与建议 | Voidix',
+    description:
+      '通过 QQ 群或邮件联系 Voidix 管理团队。反馈游戏 Bug 时，请附上所在服务器、发生时间和复现步骤，方便我们定位问题。',
   },
   privacy: {
+    path: '/privacy/',
     title: '隐私政策 | Voidix',
     updatedTime: '2026-12-31T00:00:00+08:00',
-    description: '了解Voidix官网如何处理访问记录、在线玩家信息和反馈，以及如何管理分析 Cookie。',
+    description:
+      '了解 Voidix 官网如何处理访问记录、在线玩家信息和反馈。官网基本功能不依赖 Cookie，您可以在此管理或撤回对访问统计的同意。',
     type: 'article',
   },
-};
+} satisfies Record<string, Meta>;
 
 export const servers = [
   {
@@ -74,28 +80,41 @@ export const servers = [
 ] as const;
 
 export const navigation = [
-  { href: '/status/', label: '状态页' },
-  { href: '/faq/', label: '常见问题' },
-  { href: '/bug-report/', label: 'Bug反馈' },
+  { href: metadata.status.path, label: '状态页' },
+  { href: metadata.faq.path, label: '常见问题' },
+  { href: metadata.bugReport.path, label: 'Bug反馈' },
 ];
 
 export const faq = [
   [
     '如何加入Voidix服务器？',
-    '请参考我们首页的Java版和基岩版连接指南。通常您只需要在游戏的多人游戏菜单中添加我们的服务器地址即可。',
+    [
+      '请参考我们首页的',
+      { label: 'Java版和基岩版连接指南', href: '/#versions' },
+      '。通常您只需要在游戏的多人游戏菜单中添加我们的服务器地址即可。',
+    ],
   ],
   [
     '服务器是免费的吗？有付费项目吗？',
-    '是的，Voidix是一个纯公益服务器，完全免费。我们没有任何付费项目或道具，致力于提供一个公平的游戏环境。',
+    ['是的，Voidix是一个纯公益服务器，完全免费。我们没有任何付费项目或道具，致力于提供一个公平的游戏环境。'],
   ],
   [
     '服务器支持哪些Minecraft版本？',
-    `小游戏服务器支持 Java 版 ${site.minigameVersions}（信息更新可能滞后），生存服务器则使用最新的Java版，但也支持1.7.2-最新版。同时，通过GeyserMC技术，基岩版玩家也可以连接到我们的服务器，基岩版一般支持最新版，过旧的基岩版可能不会被支持。`,
+    [
+      `小游戏服务器支持 Java 版 ${site.minigameVersions}（信息更新可能滞后），生存服务器则使用最新的Java版，但也支持1.7.2-最新版。同时，通过GeyserMC技术，基岩版玩家也可以连接到我们的服务器，基岩版一般支持最新版，过旧的基岩版可能不会被支持。`,
+    ],
   ],
-  ['如果我遇到了Bug或者有建议，应该怎么办？', '请在Bug反馈页面查看联系方式，通过QQ群或邮件向我们反馈。'],
+  [
+    '如果我遇到了Bug或者有建议，应该怎么办？',
+    ['请在', { label: 'Bug反馈页面', href: metadata.bugReport.path }, '查看联系方式，通过QQ群或邮件向我们反馈。'],
+  ],
   [
     '我可以申请成为管理团队的一员吗？',
-    '我们欣赏您的这份热情！我们的“开放”理念，意味着我们乐见任何为社群做出卓越贡献、并展现出责任心的成员成为我们的一员。管理团队的加入并非通过简单申请，而是基于您在社群中的长期贡献、专业能力以及与社群理念的契合度。如果您确信自己符合要求，欢迎您通过电子邮件或现管理成员提交一份正式的申请，阐述您的动机、构想和能为社群带来的价值。我们将认真评估每一份用心的申请。',
+    [
+      '我们欣赏您的这份热情！我们的“开放”理念，意味着我们乐见任何为社群做出卓越贡献、并展现出责任心的成员成为我们的一员。管理团队的加入并非通过简单申请，而是基于您在社群中的长期贡献、专业能力以及与社群理念的契合度。如果您确信自己符合要求，欢迎您通过',
+      { label: '电子邮件', href: 'mailto:support@voidix.net' },
+      '或现管理成员提交一份正式的申请，阐述您的动机、构想和能为社群带来的价值。我们将认真评估每一份用心的申请。',
+    ],
   ],
 ] as const;
 

@@ -6,22 +6,10 @@ import ServersSection from '../components/home/ServersSection.astro';
 import VersionsSection from '../components/home/VersionsSection.astro';
 import TimelineSection from '../components/home/TimelineSection.astro';
 import TeamSection from '../components/home/TeamSection.astro';
-import { metadata, site } from '../data/site';
-
-const schema = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Voidix Minecraft公益服务器',
-    url: site.url,
-    description: site.description,
-    inLanguage: 'zh-CN',
-    publisher: { '@type': 'Organization', name: 'Voidix Team' },
-  },
-];
+import { metadata } from '../data/site';
 ---
 
-<BaseLayout meta={metadata.home} path="/" schema={schema}>
+<BaseLayout meta={metadata.home}>
   <HeroSection />
   <ServersSection />
   <VersionsSection />

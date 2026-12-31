@@ -18,9 +18,12 @@ const highlights = [
       <header>
         <h1 id="headline">下一代<wbr />公益服务器</h1>
         <p class="scramble font-mono">
-          <span class="invisible" aria-hidden="true">{highlights[2][0]}</span>
-          <span aria-hidden="true" data-hero-scramble data-phrases={JSON.stringify(highlights.map(([title]) => title))}
-            >{highlights[0][0]}</span
+          <span class="invisible" aria-hidden="true" data-nosnippet>{highlights[2][0]}</span>
+          <span
+            aria-hidden="true"
+            data-nosnippet
+            data-hero-scramble
+            data-phrases={JSON.stringify(highlights.map(([title]) => title))}>{highlights[0][0]}</span
           >
           <span class="sr-only">{highlights.map(([title, detail]) => title + '，' + detail).join('')}</span>
         </p>
@@ -53,7 +56,9 @@ const highlights = [
             <a href={`/status/#${id}`} class="flex items-center gap-2 whitespace-nowrap text-sm">
               <>
                 <i data-status-dot={id} class="size-2 rounded-full bg-gray-400" />
-                <span data-status={id}>连接中...</span>
+                <span data-status={id} data-nosnippet>
+                  连接中...
+                </span>
               </>
             </a>
           </article>
