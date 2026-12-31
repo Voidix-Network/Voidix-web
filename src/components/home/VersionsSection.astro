@@ -5,30 +5,45 @@ import LucideIcon from '../LucideIcon.astro';
 const versions = [
   {
     id: 'java',
-    label: 'Java版',
+    label: 'Java 版',
     icon: 'monitor',
-    steps: ['启动Minecraft Java版', '点击“多人游戏”', '点击“添加服务器”', '输入服务器地址：', '点击“完成”并加入服务器'],
+    steps: ['启动 Minecraft Java 版，点击“多人游戏”', '点击“添加服务器”，输入服务器地址', '点击“完成”并加入服务器'],
   },
   {
     id: 'bedrock',
     label: '基岩版',
     icon: 'smartphone',
     steps: [
-      '启动Minecraft基岩版 (Windows 10/11, Mobile, Xbox, PS, Switch)',
-      '点击“游戏” → “服务器”选项卡',
-      '滚动到底部，点击“添加服务器”',
-      '输入以下信息：',
-      '点击“保存”，然后在服务器列表中找到并加入Voidix',
+      '启动 Minecraft 基岩版（Windows 10/11、Mobile、Xbox、PS、Switch），点击“游戏” → “服务器”选项卡',
+      '滚动到底部，点击“添加服务器”，输入服务器名称、地址和端口',
+      '点击“保存”，然后在服务器列表中找到并加入 Voidix',
     ],
   },
 ] as const;
 ---
 
 <section id="versions" class="wrap">
-  <div class="home-section grid gap-10 min-[961px]:grid-cols-[1fr_1.4fr]">
+  <div class="home-section grid gap-10 md:grid-cols-[1fr_1.4fr]">
     <div>
       <h2 class="section-title">跨平台连接</h2>
-      <p class="section-intro max-w-sm">我们采用先进技术实现Java版与基岩版的互通，让不同平台的玩家可以一起游戏。</p>
+      <p class="section-intro md:max-w-sm">
+        我们采用先进技术实现 Java 版与基岩版的互通，让不同平台的玩家可以一起游戏。
+      </p>
+      <dl class="mt-6 divide-y border-y md:max-w-sm">
+        {
+          servers.map(({ name, address, icon }) => (
+            <div class="flex flex-wrap items-center justify-between gap-x-2 py-3">
+              <dt class="flex items-center gap-2 text-sm">
+                <LucideIcon name={icon} class="size-4 text-gray-400" />
+                {name}
+              </dt>
+              <dd>
+                <CopyAddress address={address} />
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
     </div>
     <div>
       <div class="tabs border-b" role="tablist" aria-label="连接平台">
@@ -51,7 +66,7 @@ const versions = [
       </div>
       {
         versions.map(({ id, steps, label }, i) => (
-          <div id={id + '-guide'} role="tabpanel" aria-labelledby={id + '-tab'} hidden={i !== 0}>
+          <div id={id + '-guide'} role="tabpanel" aria-labelledby={id + '-tab'} tabindex="0" hidden={i !== 0}>
             <h3 class="sr-only">{label}玩家连接指南</h3>
             <ol class="divide-y">
               {steps.map((step, index) => (
@@ -59,23 +74,14 @@ const versions = [
                   <span class="font-mono text-sm leading-6 text-gray-500">0{index + 1}</span>
                   <div>
                     <p>{step}</p>
-                    {index === 3 && (
-                      <div class="mt-3 space-y-2 text-sm">
-                        {id === 'bedrock' && <p>服务器名称：Voidix（任意）</p>}
-                        <div class="flex flex-col items-start gap-x-4 gap-y-2 sm:flex-row sm:flex-wrap sm:items-center">
-                          {id === 'bedrock' && <span>服务器地址：</span>}
-                          {servers.map(({ address }, i) => (
-                            <>
-                              {i > 0 && <span class="sr-only text-gray-400 sm:not-sr-only">或</span>}
-                              <CopyAddress address={address} />
-                            </>
-                          ))}
-                        </div>
-                        {id === 'bedrock' && (
-                          <p class="text-sm">
-                            端口：<code class="text-white">10205</code>
-                          </p>
-                        )}
+                    {id === 'bedrock' && index === 1 && (
+                      <div class="mt-3 flex flex-wrap gap-x-6 gap-y-1 text-sm text-gray-400">
+                        <p>
+                          服务器名称：<span class="text-white">Voidix</span>（任意）
+                        </p>
+                        <p>
+                          端口：<code class="text-base text-white">10205</code>
+                        </p>
                       </div>
                     )}
                   </div>
@@ -84,7 +90,7 @@ const versions = [
             </ol>
             {id === 'bedrock' && (
               <a
-                class="inline-flex items-center gap-2 text-sm text-gray-400 hover:text-white"
+                class="inline-flex items-center gap-1 text-sm text-gray-400 hover:text-white"
                 href="https://geysermc.org/wiki/geyser/"
                 target="_blank"
                 rel="noopener noreferrer"

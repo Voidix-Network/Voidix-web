@@ -9,15 +9,15 @@ const icons = ['shield', 'eye', 'cookie', 'database', 'file-text', 'lock', 'mail
 
 <BaseLayout meta={metadata.privacy}>
   <section class="doc-page">
-    <Breadcrumb current="隐私政策" class="mb-8" />
+    <Breadcrumb current="隐私政策" />
     <header class="doc-lead">
       <h1>隐私政策</h1><p>我们如何收集、使用和保护您的信息</p><time
         class="mt-6 block text-sm text-gray-500"
         datetime="2026-12-31">最后更新：2026年12月31日</time
       >
     </header>
-    <aside id="analytics" class="mb-8 rounded-xl border bg-[#0a0a0a] p-5 sm:p-6">
-      <div class="flex items-center gap-2">
+    <aside id="analytics" class="mb-8 rounded-xl border bg-[var(--surface)] p-5 sm:p-6">
+      <div class="flex flex-wrap items-center gap-2">
         <LucideIcon name="cookie" class="size-5" />
         <h2 class="text-xl font-semibold">分析 Cookie</h2>
         <span class="ml-auto text-sm text-gray-400" role="status" data-cookie-status>未选择</span>
@@ -26,31 +26,25 @@ const icons = ['shield', 'eye', 'cookie', 'database', 'file-text', 'lock', 'mail
         只有在您同意后，我们才会使用分析 Cookie 了解网站的使用情况。不同意也可以正常浏览网站、查看服务器状态。
       </p>
       <div class="flex flex-wrap items-center gap-3">
-        <button class="action small" data-consent="deny">不同意</button>
-        <button class="action small" data-consent="allow">同意</button>
-        <button class="ml-auto text-sm text-gray-400 hover:text-white" data-reset-consent hidden>重置选择</button>
+        <button class="action small min-h-10 min-w-20" data-consent="deny">不同意</button>
+        <button class="action small min-h-10 min-w-20" data-consent="allow">同意</button>
+        <button class="ml-auto min-h-10 text-sm text-gray-400 hover:text-white" data-reset-consent hidden
+          >重置选择</button
+        >
       </div>
     </aside>
     <div class="space-y-8">
       {
         privacySections.map(([title, content], index) => (
           <article class="border-t pt-8">
-            <div class="flex items-start gap-4">
-              <>
-                <span class="hidden pt-1 sm:block">
-                  <LucideIcon name={icons[index]} class="h-6 w-6 text-gray-400" />
-                </span>
-                <div class="flex-1">
-                  <>
-                    <h2 class="mb-4 text-xl font-medium text-white">{title}</h2>
-                    <div class="space-y-3 leading-relaxed text-gray-300">
-                      {content.split('\n').map((line) => (
-                        <p>{line}</p>
-                      ))}
-                    </div>
-                  </>
-                </div>
-              </>
+            <h2 class="mb-4 flex items-center gap-3 text-xl font-medium text-white">
+              <LucideIcon name={icons[index]} class="size-5 text-gray-400" />
+              {title}
+            </h2>
+            <div class="space-y-3 leading-7 text-gray-300 sm:pl-8">
+              {content.split('\n').map((line) => (
+                <p class:list={{ 'pl-4 -indent-4': line.startsWith('•') }}>{line}</p>
+              ))}
             </div>
           </article>
         ))

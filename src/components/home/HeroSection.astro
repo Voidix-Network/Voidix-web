@@ -69,15 +69,16 @@ const highlights = [
 </section>
 <style>
   .hero {
+    --hero-height: min(calc(100svh - 64px), 1100px);
+    min-height: var(--hero-height);
     overflow: clip;
   }
   .frame {
     display: flex;
     flex-direction: column;
-    min-height: min(calc(100svh - 64px), 1100px);
     position: relative;
-    padding-bottom: var(--consent-height, 0px);
-    transition: padding-bottom 280ms var(--ease-out);
+    min-height: calc(var(--hero-height) - var(--consent-height, 0px));
+    transition: min-height 280ms var(--ease-out);
   }
   .stage {
     flex: 1;
@@ -228,7 +229,7 @@ const highlights = [
     color: var(--muted);
     font-size: 13px;
   }
-  @media (width < 1150px) {
+  @media (width < 1200px) {
     article {
       display: grid;
       grid-template-columns: auto auto;
@@ -326,10 +327,45 @@ const highlights = [
   }
   @media (width < 370px) {
     .version {
-      font-size: 11px;
+      font-size: 12px;
     }
     article :global(.copy-address) {
       font-size: 12px;
+    }
+  }
+  @media (width < 961px) and (height < 700px) {
+    .art {
+      flex-basis: 112px;
+    }
+    h1 {
+      font-size: 42px;
+      line-height: 1.12;
+    }
+    header {
+      gap: 12px;
+    }
+    .join {
+      margin-top: 4px;
+    }
+  }
+  @media (480px <= width < 961px) and (height < 480px) {
+    .stage {
+      flex-direction: row;
+      padding-block: 16px;
+    }
+    .art {
+      flex: 1;
+      height: 36svh;
+      --logo-size: min(100cqw, 155cqh);
+    }
+    header {
+      width: max(58%, 292px);
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 40px);
+    }
+    .scramble {
+      font-size: 14px;
     }
   }
 </style>

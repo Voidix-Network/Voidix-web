@@ -82,31 +82,31 @@ export const servers = [
 export const navigation = [
   { href: metadata.status.path, label: '状态页' },
   { href: metadata.faq.path, label: '常见问题' },
-  { href: metadata.bugReport.path, label: 'Bug反馈' },
+  { href: metadata.bugReport.path, label: 'Bug 反馈' },
 ];
 
 export const faq = [
   [
-    '如何加入Voidix服务器？',
+    '如何加入 Voidix 服务器？',
     [
       '请参考我们首页的',
-      { label: 'Java版和基岩版连接指南', href: '/#versions' },
+      { label: 'Java 版和基岩版连接指南', href: '/#versions' },
       '。通常您只需要在游戏的多人游戏菜单中添加我们的服务器地址即可。',
     ],
   ],
   [
     '服务器是免费的吗？有付费项目吗？',
-    ['是的，Voidix是一个纯公益服务器，完全免费。我们没有任何付费项目或道具，致力于提供一个公平的游戏环境。'],
+    ['是的，Voidix 是一个纯公益服务器，完全免费。我们没有任何付费项目或道具，致力于提供一个公平的游戏环境。'],
   ],
   [
-    '服务器支持哪些Minecraft版本？',
+    '服务器支持哪些 Minecraft 版本？',
     [
-      `小游戏服务器支持 Java 版 ${site.minigameVersions}（信息更新可能滞后），生存服务器则使用最新的Java版，但也支持1.7.2-最新版。同时，通过GeyserMC技术，基岩版玩家也可以连接到我们的服务器，基岩版一般支持最新版，过旧的基岩版可能不会被支持。`,
+      `小游戏服务器支持 Java 版 ${site.minigameVersions}（信息更新可能滞后），生存服务器则使用最新的 Java 版，但也支持 1.7.2 至最新版。同时，通过 GeyserMC 技术，基岩版玩家也可以连接到我们的服务器，基岩版一般支持最新版，过旧的基岩版可能不会被支持。`,
     ],
   ],
   [
-    '如果我遇到了Bug或者有建议，应该怎么办？',
-    ['请在', { label: 'Bug反馈页面', href: metadata.bugReport.path }, '查看联系方式，通过QQ群或邮件向我们反馈。'],
+    '如果我遇到了 Bug 或者有建议，应该怎么办？',
+    ['请在', { label: 'Bug 反馈页面', href: metadata.bugReport.path }, '查看联系方式，通过 QQ 群或邮件向我们反馈。'],
   ],
   [
     '我可以申请成为管理团队的一员吗？',

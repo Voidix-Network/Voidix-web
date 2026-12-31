@@ -13,7 +13,7 @@ const islands = games
       [168, 156],
       [472, 132],
     ]
-  : [[320, 154]];
+  : [[320, 141]];
 const trees = [
   [-72, 0, 1],
   [0, -28, 1.3],
@@ -72,7 +72,7 @@ const trees = [
   <rect y="40" width="640" height="248" fill={`url(#${mode}-grid)`} class="ground"></rect>
   {
     islands.map(([x, y], i) => (
-      <g transform={`translate(${x} ${y}) scale(${games ? 1 : 1.55} ${games ? 1 : 1.35})`}>
+      <g transform={`translate(${x} ${y}) scale(${games ? 1 : 1.32} ${games ? 1 : 1.15})`}>
         <path fill="#2f3542" d="M-72 0L0 42L72 0V40L48 54V66L24 80V93L0 107L-24 93V77L-48 63V53L-72 39Z" />
         <path fill="#191c26" d="M0 42L72 0V40L48 54V66L24 80V93L0 107Z" />
         <path d="M-48 28V63M-24 44V93M24 44V93M48 28V66" stroke="#fff" opacity=".08" />

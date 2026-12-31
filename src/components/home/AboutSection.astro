@@ -4,38 +4,37 @@ import { servers } from '../../data/site';
 
 <section class="wrap" id="about">
   <div class="home-section">
-    <div class="grid gap-8 md:grid-cols-2">
+    <div class="about-grid">
       <h2 class="section-title">关于 Voidix</h2>
-      <div>
-        <p class="max-w-2xl text-lg leading-8 text-gray-400">
-          Voidix是一个由开发者NekoSora和CYsonHab创建的公益小游戏Minecraft服务器，继承VBPIXEL和EternalStar的精神。我们坚持无商业化运营，致力于为所有玩家提供公平与和谐的游戏环境。
-        </p>
-        <a href="/status/" class="mt-6 inline-flex items-center gap-2 text-sm font-medium hover:underline"
-          >查看完整状态 <span aria-hidden="true">→</span></a
-        >
-      </div>
+      <p class="section-intro mt-0">
+        Voidix 是由 NekoSora 和 CYAN-HEX 创建的 Minecraft 公益服务器，继承了 VBPIXEL 和 EternalStar
+        的精神。我们坚持无商业化运营，致力于为所有玩家提供公平与和谐的游戏环境。
+      </p>
     </div>
-    <div class="mt-12 grid gap-8 border-t pt-8 tabular-nums md:grid-cols-3 md:divide-x">
-      <div>
-        <p class="text-sm text-gray-400">在线玩家</p>
-        <p class="mt-3 text-3xl tracking-tight" data-total-players>—</p>
-        <p class="mt-2 text-sm text-gray-400" data-stat-scope>小游戏与生存服合计</p>
+    <div class="about-grid metrics" data-nosnippet>
+      <div class="metric">
+        <div class="metric-header">
+          <h3>在线玩家</h3>
+          <a href="/status/">查看完整状态 <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="value" data-total-players>—</p>
+        <p data-stat-scope>小游戏与生存服合计</p>
       </div>
       {
         servers.map(({ id, name }) => (
-          <div class="md:pl-8">
-            <div class="flex flex-wrap items-center justify-between gap-3 text-sm text-gray-400">
-              <span>{name}运行时间</span>
-              <a href={`/status/#${id}`} class="flex items-center gap-2">
+          <div class="metric">
+            <div class="metric-header">
+              <h3>{name}运行时间</h3>
+              <a href={`/status/#${id}`}>
                 <i class="size-2 rounded-full bg-gray-400" data-status-dot={id} />
                 <span data-status={id}>连接中...</span>
               </a>
             </div>
-            <p class="mt-3 text-3xl tracking-tight" data-current-uptime={id}>
+            <p class="value" data-current-uptime={id}>
               —
             </p>
-            <p class="mt-2 text-sm text-gray-400">
-              累计 <span data-total-uptime={id}>—</span>
+            <p>
+              累计运行 <span data-total-uptime={id}>—</span>
             </p>
           </div>
         ))
@@ -43,3 +42,83 @@ import { servers } from '../../data/site';
     </div>
   </div>
 </section>
+
+<style>
+  .about-grid {
+    display: grid;
+    gap: 20px;
+  }
+  .metrics {
+    margin-top: clamp(32px, 4vw, 56px);
+    border-top: 1px solid var(--line);
+    padding-top: 24px;
+    color: var(--muted);
+    font-size: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .metric + .metric {
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+  }
+  .metric-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--ink);
+  }
+  .metric-header a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .metric-header a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .value {
+    margin: 12px 0 8px;
+    min-height: 40px;
+    align-content: center;
+    font-size: 16px;
+    line-height: 1;
+    color: #c9c9c9;
+  }
+  .value :global(span) {
+    margin-right: 5px;
+    color: var(--ink);
+    font-size: clamp(32px, 2.6vw, 40px);
+    font-weight: 500;
+    letter-spacing: -0.04em;
+  }
+  .value :global(span + span) {
+    margin-left: 8px;
+  }
+  @media (width >= 768px) {
+    .about-grid {
+      --gutter-half: clamp(20px, 3vw, 48px);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: calc(2 * var(--gutter-half));
+    }
+    .section-intro {
+      grid-column: span 2;
+    }
+    .metrics {
+      padding-top: 36px;
+    }
+    .metric + .metric {
+      position: relative;
+      padding-top: 0;
+      border-top: none;
+    }
+    .metric + .metric::before {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 calc(-1 * var(--gutter-half));
+      border-left: 1px solid var(--line);
+    }
+  }
+</style>

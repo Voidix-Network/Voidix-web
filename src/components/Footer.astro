@@ -10,7 +10,7 @@ const community = [
 
 <footer class="border-t bg-[#0a0a0a] text-sm text-gray-400">
   <div class="wrap py-14">
-    <div class="grid grid-cols-2 gap-10 pb-12 md:grid-cols-4">
+    <div class="grid grid-cols-2 gap-x-6 gap-y-10 pb-12 md:grid-cols-[1fr_minmax(12rem,1fr)_1fr_1fr] lg:gap-x-10">
       <div class="col-span-2 md:col-span-1">
         <a class="flex items-center gap-1" href="/">
           <img class="-ml-1" src="/logo.svg" width="42" height="42" alt="" loading="lazy" /><span
@@ -32,7 +32,7 @@ const community = [
           ))
         }
       </div>
-      <div class="space-y-3 md:pl-8">
+      <div class="space-y-3 lg:pl-8">
         <h2 class="font-medium text-gray-100">网站导航</h2>
         {
           navigation.map(({ href, label }) => (

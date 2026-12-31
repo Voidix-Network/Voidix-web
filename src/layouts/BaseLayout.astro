@@ -114,12 +114,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
     }
   </head>
   <body data-ga={ga} data-clarity={clarity} data-baidu={baidu} data-bytedance={bytedance}>
-    <div class="min-h-screen">
-      <a class="skip-to-content" href="#main-content">跳转到主内容</a>
-      <Header currentPath={meta.path} />
-      <main id="main-content" class="pt-16"><slot /></main>
-      <Footer />
-    </div>
+    <a class="skip-to-content" href="#main-content">跳转到主内容</a>
     <aside class="consent-bar" data-consent-banner hidden aria-label="分析 Cookie">
       <div class="wrap" data-nosnippet>
         <div>
@@ -139,6 +134,9 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
         </div>
       </div>
     </aside>
+    <Header currentPath={meta.path} />
+    <main id="main-content" class="pt-16"><slot /></main>
+    <Footer />
     <script is:inline>
       const brandArt = `
  __     __    _     _ _

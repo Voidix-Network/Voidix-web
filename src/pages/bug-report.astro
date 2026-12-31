@@ -5,16 +5,16 @@ import LucideIcon from '../components/LucideIcon.astro';
 import { metadata, site } from '../data/site';
 
 const channels = [
-  ['QQ群', '186438621 (推荐，可截图和实时交流)', 'message-square', site.qqGroupUrl],
+  ['QQ 群', '186438621（推荐，可截图和实时交流）', 'message-square', site.qqGroupUrl],
   ['邮件支持', 'support@voidix.net', 'mail', 'mailto:support@voidix.net'],
 ] as const;
 const requirements = [
   ['bug', '您当时所在的服务器', '例如：小游戏服、生存服'],
-  ['clock', 'Bug发生的具体时间和日期', '大致即可'],
-  ['check-circle', 'Bug的详细描述', '您做了什么操作？预期结果是什么？实际发生了什么？'],
-  ['check-circle', '复现步骤', '如果可能，请提供如何让Bug再次出现的步骤'],
+  ['clock', 'Bug 发生的时间和日期', '大致即可'],
+  ['file-text', 'Bug 的详细描述', '操作过程、预期结果和实际结果'],
+  ['check-circle', '复现步骤', '如果可能，请提供让 Bug 再次出现的步骤'],
   ['camera', '截图或录屏', '这对于我们理解问题非常有帮助'],
-  ['user', '您的游戏内ID', '帮助我们定位相关的游戏记录'],
+  ['user', '您的游戏内 ID', '帮助我们定位相关的游戏记录'],
 ] as const;
 ---
 
@@ -23,71 +23,51 @@ const requirements = [
     <Breadcrumb current="Bug 反馈" />
     <header class="doc-lead">
       <h1>Bug 反馈</h1>
-      <p>
-        我们非常重视您在游戏过程中遇到的任何问题。如果您发现了Bug，请尽可能详细地告诉我们，这将帮助我们更快地定位和修复问题。
-      </p>
+      <p>如果您在游戏中发现了 Bug，请尽可能详细地告诉我们，方便我们定位和修复问题。</p>
     </header>
-    <section class="mt-12">
-      <h2 class="mb-6 flex items-center gap-3 text-xl font-semibold text-white">
-        <LucideIcon name="message-square" class="size-5 text-gray-400" />反馈渠道
-      </h2>
-      <div class="grid gap-4 md:grid-cols-2">
+    <section>
+      <h2 class="mb-4 text-xl font-medium">反馈渠道</h2>
+      <div class="grid gap-3 md:grid-cols-2 md:gap-5">
         {
           channels.map(([name, description, icon, href]) => (
             <a
               href={href}
               target={href.startsWith('mailto:') ? undefined : '_blank'}
               rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-              class="group flex items-center gap-3 rounded-lg border bg-[#0a0a0a] p-4 md:items-start transition-colors hover:border-gray-600 hover:bg-gray-800"
+              class="group flex items-center gap-3 rounded-xl border bg-[var(--surface)] px-4 py-5 transition-colors hover:border-gray-600 hover:bg-gray-800 sm:px-5"
             >
-              <span class="text-gray-300">
-                <LucideIcon name={icon} class="h-5 w-5 text-white" />
-              </span>
+              <LucideIcon name={icon} class="size-5 shrink-0" />
               <span class="min-w-0 flex-1 wrap-anywhere">
-                <>
-                  <span class="flex items-center gap-2">
-                    <b class="font-semibold text-white transition-colors group-hover:text-blue-300">{name}</b>
-                    <LucideIcon
-                      name="external-link"
-                      class="h-4 w-4 text-gray-400 transition-colors group-hover:text-blue-300"
-                    />
-                  </span>
-                  <small class="block text-sm text-gray-400 transition-colors group-hover:text-gray-300">
-                    {description}
-                  </small>
-                </>
+                <span class="font-medium">{name}</span>
+                <small class="mt-1 block text-sm text-gray-400">{description}</small>
               </span>
+              <LucideIcon
+                name="external-link"
+                class="size-4 shrink-0 text-gray-400 transition-colors group-hover:text-white"
+              />
             </a>
           ))
         }
       </div>
     </section>
-    <section class="mt-12">
-      <h2 class="mb-6 flex items-center gap-3 text-xl font-semibold text-white">
-        <LucideIcon name="bug" class="size-5 text-gray-400" />反馈时请尽量包含以下信息
-      </h2>
-      <div class="grid">
+    <section class="mt-10 sm:mt-12">
+      <h2 class="mb-4 text-xl font-medium">反馈时请尽量包含以下信息</h2>
+      <ul class="grid gap-x-5 md:grid-cols-2">
         {
           requirements.map(([icon, title, description]) => (
-            <article class="flex items-start gap-4 border-t py-4">
-              <>
-                <span class="flex h-8 w-8 flex-shrink-0 items-center justify-center text-gray-400">
-                  <LucideIcon name={icon} class="h-4 w-4 text-gray-400" />
-                </span>
-                <span class="flex-1">
-                  <>
-                    <h3 class="mb-1 font-semibold">{title}</h3>
-                    <p class="text-sm leading-relaxed text-gray-400">{description}</p>
-                  </>
-                </span>
-              </>
-            </article>
+            <li class="flex items-start gap-3 border-t py-4 md:py-5">
+              <LucideIcon name={icon} class="mt-1 size-4 shrink-0 text-gray-400" />
+              <div>
+                <h3 class="mb-1 font-medium">{title}</h3>
+                <p class="text-sm leading-relaxed text-gray-400">{description}</p>
+              </div>
+            </li>
           ))
         }
-      </div>
+      </ul>
     </section>
-    <aside class="mt-8 border-t pt-8">
-      <p class="text-gray-400">感谢您的帮助，让我们一起把Voidix建设得更好！</p>
+    <aside class="border-t pt-6">
+      <p class="text-gray-400">感谢您的帮助，让我们一起把 Voidix 建设得更好！</p>
     </aside>
   </section>
 </BaseLayout>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
+import LucideIcon from '../components/LucideIcon.astro';
 import { faq, metadata, site } from '../data/site';
 const schema = {
   '@type': 'FAQPage',
@@ -17,38 +18,50 @@ const schema = {
 
 <BaseLayout meta={metadata.faq} schema={schema}>
   <section class="doc-page">
-    <Breadcrumb current="常见问题" class="mb-8" /><header class="doc-lead">
-      <h1>常见问题</h1><p>快速解答关于 Voidix 服务器的常见疑问</p>
-    </header><div class="divide-y border-y">
+    <Breadcrumb current="常见问题" />
+    <header class="doc-lead">
+      <h1>常见问题</h1>
+      <p>快速解答关于 Voidix 服务器的常见疑问</p>
+    </header>
+    <div class="divide-y border-y">
       {
         faq.map(([question, answer], index) => (
-          <article class="flex items-start gap-5 py-7">
-            <span class="mt-1 font-mono text-sm text-gray-500">0{index + 1}</span>
-            <div class="min-w-0 flex-1">
-              <h2 class="mb-3 text-lg font-semibold text-white">{question}</h2>
-              <p class="leading-relaxed text-gray-300">
-                {answer.map((part) =>
-                  typeof part === 'string' ? (
-                    part
-                  ) : (
-                    <a
-                      class="text-blue-400 hover:text-blue-300 hover:underline"
-                      href={part.href}
-                      set:text={part.label}
-                    />
-                  ),
-                )}
-              </p>
-            </div>
-          </article>
+          <details class="group" open={index === 0}>
+            <summary class="flex list-none items-center gap-3 py-5 hover:text-white sm:gap-5 sm:py-6 [&::-webkit-details-marker]:hidden">
+              <span class="font-mono text-sm text-gray-500" aria-hidden="true">
+                0{index + 1}
+              </span>
+              <h2 class="flex-1 text-balance text-base font-medium sm:text-lg">{question}</h2>
+              <LucideIcon
+                name="chevron-down"
+                class="size-5 shrink-0 text-gray-400 transition-transform group-open:rotate-180"
+              />
+            </summary>
+            <p class="max-w-3xl pb-6 pl-7 leading-7 text-gray-300 sm:pl-9">
+              {answer.map((part) =>
+                typeof part === 'string' ? (
+                  part
+                ) : (
+                  <a
+                    class="text-blue-400 underline decoration-blue-400/50 underline-offset-4 hover:text-blue-300"
+                    href={part.href}
+                    set:text={part.label}
+                  />
+                ),
+              )}
+            </p>
+          </details>
         ))
       }
-    </div><aside class="mt-12">
-      <h2 class="mb-4 text-2xl font-bold text-white">还有其他问题？</h2><p class="mb-6 text-gray-300">
-        如果以上解答没有解决您的问题，欢迎加入QQ群联系我们。
-      </p><div class="flex flex-col gap-4 sm:flex-row">
-        <a class="action primary" href={site.qqGroupUrl} target="_blank" rel="noopener noreferrer">加入QQ群</a>
+    </div>
+    <aside class="mt-10 flex flex-wrap items-center justify-between gap-5">
+      <div>
+        <h2 class="text-xl font-medium">还有其他问题？</h2>
+        <p class="mt-2 text-gray-400">如果以上解答没有解决您的问题，欢迎加入 QQ 群联系我们。</p>
       </div>
+      <a class="action primary" href={site.qqGroupUrl} target="_blank" rel="noopener noreferrer">
+        加入 QQ 群 <LucideIcon name="external-link" class="size-4" />
+      </a>
     </aside>
   </section>
 </BaseLayout>
