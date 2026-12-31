@@ -107,7 +107,7 @@ test('校准时玩家已经离服，重放其切服和离服事件不会扣掉�
   assert.equal(status.servers.get('game').playerCount, 1);
 });
 
-test('无请求 ID 的推送立即生效，校准中的旧快照不能覆盖推送，断线后重新订阅', (t) => {
+function mockSockets(t) {
   t.mock.timers.enable({ apis: ['setTimeout', 'setInterval'] });
   const sockets = [];
   globalThis.window = globalThis;
@@ -128,13 +128,18 @@ test('无请求 ID 的推送立即生效，校准中的旧快照不能覆盖推�
     }
     respond(data = snapshot) {
       for (const { id, method, params } of this.requests.splice(0)) {
-        this.receive({ id, result: data[method] ?? { subscribed: params.event } });
+        this.receive({ id, result: method === 'subscribe' ? { subscribed: params.event } : data[method] });
       }
     }
     close() {
       this.onclose?.();
     }
   };
+  return sockets;
+}
+
+test('无请求 ID 的推送立即生效，校准中的旧快照不能覆盖推送，断线后重新订阅', (t) => {
+  const sockets = mockSockets(t);
   let current;
   const stop = watchStatus('wss://example.test', (status) => (current = status));
   const socket = sockets[0];
@@ -171,4 +176,58 @@ test('无请求 ID 的推送立即生效，校准中的旧快照不能覆盖推�
   stop();
   t.mock.timers.tick(60000);
   assert.equal(sockets.length, 2);
+});
+
+test('维护状态每分钟独立查询，快照校准和玩家推送不会覆盖结果', (t) => {
+  const sockets = mockSockets(t);
+  let current;
+  const stop = watchStatus('wss://example.test', (status) => (current = status));
+  const [socket] = sockets;
+  socket.onopen();
+  const takeMaintenance = () => {
+    const index = socket.requests.findIndex((r) => r.method === 'proxy.maintenance');
+    assert.notEqual(index, -1);
+    const [request] = socket.requests.splice(index, 1);
+    assert.deepEqual(request.params, {});
+    return request.id;
+  };
+  const id = takeMaintenance();
+  socket.receive({ id, result: { is_maintenance: true } });
+  socket.respond();
+  assert.equal(current.maintenance, true);
+  function nextMinute() {
+    t.mock.timers.tick(30000);
+    assert.equal(socket.requests.length, 4);
+    socket.respond();
+    t.mock.timers.tick(30000);
+    const id = takeMaintenance();
+    socket.respond();
+    return id;
+  }
+  const next = nextMinute();
+  assert.equal(current.maintenance, true);
+  socket.receive({ method: 'player.join', params: { player } });
+  socket.receive({ id: next, result: { is_maintenance: false } });
+  assert.equal(current.totalPlayers, 1);
+  assert.equal(current.maintenance, false);
+  socket.receive({ id: nextMinute(), result: { is_maintenance: null } });
+  assert.equal(current.maintenance, null);
+  socket.receive({ id: nextMinute(), result: { is_maintenance: true } });
+  socket.receive({ id: nextMinute(), error: { code: -32601 } });
+  assert.equal(current.maintenance, null);
+  socket.receive({ id: nextMinute(), result: { is_maintenance: true } });
+  const expired = nextMinute();
+  t.mock.timers.tick(10000);
+  socket.receive({ id: expired, result: { is_maintenance: false } });
+  assert.equal(current.maintenance, null);
+  assert.equal(current.onlineServers, 2);
+  assert.equal(sockets.length, 1);
+  socket.close();
+  t.mock.timers.tick(3000);
+  sockets[1].onopen();
+  sockets[1].respond({ ...snapshot, 'proxy.maintenance': { is_maintenance: false } });
+  assert.equal(current.maintenance, false);
+  stop();
+  t.mock.timers.tick(60000);
+  assert.equal(socket.requests.length + sockets[1].requests.length, 0);
 });

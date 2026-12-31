@@ -32,15 +32,15 @@ const rules = [
 
 <section class="wrap" id="team">
   <div class="home-section">
-    <div class="max-w-2xl">
-      <h2 class="section-title">谁在维护这里</h2>
-      <p class="section-intro">这是一个小团队，也有玩家一起帮忙测试、提建议和维护社区。</p>
+    <div class="max-w-3xl">
+      <h2 class="section-title">我们的团队</h2>
+      <p class="section-intro">这些热爱Minecraft的开发者/管理员——与热爱游戏的你们，撑起了整个Voidix</p>
     </div>
 
     <div class="mt-12 grid gap-x-12 md:grid-cols-2">
       {
         team.map((member) => (
-          <article class="border-t border-white/10 py-6">
+          <article class="border-t border-white/10 py-6 md:last:odd:col-span-2">
             <div class="flex gap-4">
               {member.avatar ? (
                 <img
@@ -67,7 +67,7 @@ const rules = [
                 {member.contributions.length > 0 && (
                   <details class="group mt-4">
                     <summary class="list-none cursor-pointer text-sm text-gray-300 transition-colors hover:text-white">
-                      查看主要贡献 <span class="ml-1 text-gray-500 group-open:hidden">+</span>
+                      查看贡献 <span class="ml-1 text-gray-500 group-open:hidden">+</span>
                       <span class="ml-1 text-gray-500 hidden group-open:inline">-</span>
                     </summary>
                     <ul class="mt-4 space-y-2 border-l border-white/10 pl-4 text-sm leading-6 text-gray-400">

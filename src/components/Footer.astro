@@ -1,13 +1,9 @@
 ---
 import CopyAddress from './CopyAddress.astro';
 import LucideIcon from './LucideIcon.astro';
-import { navigation, servers } from '../data/site';
+import { navigation, servers, site } from '../data/site';
 const community = [
-  [
-    'QQ群',
-    'https://qm.qq.com/cgi-bin/qm/qr?k=aMRoacVuxcGVSzEwfjb49oN4CWCv6yHj&jump_from=webapi&authKey=hw0EhRKGDGN1vmHD4AfK2yJCzPzSA+AXGJOEcugZpsA7KfK9GhNXpe9GNWCjCcmr',
-  ],
-  ['Discord', 'https://discord.gg/fUMyfhuQ5b'],
+  ['QQ群', site.qqGroupUrl],
   ['GitHub', 'https://github.com/Voidix-Network'],
 ];
 ---
@@ -17,7 +13,9 @@ const community = [
     <div class="grid grid-cols-2 gap-10 pb-12 md:grid-cols-4">
       <div class="col-span-2 md:col-span-1">
         <a class="flex items-center gap-1 text-2xl font-semibold tracking-tighter text-gray-100" href="/">
-          <img class="-ml-1" src="/logo.svg" width="42" height="42" alt="" loading="lazy" />Voidix
+          <img class="-ml-1" src="/logo.svg" width="42" height="42" alt="" loading="lazy" /><span
+            class="voidix-logo-flow">Voidix</span
+          >
         </a>
         <p>Open, Free, Harmonious</p>
       </div>

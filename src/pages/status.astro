@@ -50,7 +50,7 @@ import { metadata, servers } from '../data/site';
         {
           servers.map(({ id, name }) => (
             <section id={id}>
-              <div class="mb-4 flex items-center justify-between gap-2">
+              <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <h2 class="text-xl font-bold sm:text-2xl">{name}服务器</h2>
                 <span class="text-sm font-semibold text-gray-400" data-network-status={id}>
                   连接中...

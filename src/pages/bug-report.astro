@@ -2,19 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import LucideIcon from '../components/LucideIcon.astro';
-import { metadata } from '../data/site';
+import { metadata, site } from '../data/site';
 
 const channels = [
-  [
-    'QQ群',
-    '186438621 (推荐，可截图和实时交流)',
-    'message-square',
-    'https://qm.qq.com/cgi-bin/qm/qr?k=aMRoacVuxcGVSzEwfjb49oN4CWCv6yHj&jump_from=webapi&authKey=hw0EhRKGDGN1vmHD4AfK2yJCzPzSA+AXGJOEcugZpsA7KfK9GhNXpe9GNWCjCcmr',
-    false,
-  ],
-  ['Discord服务器', '加入我们的 Discord', 'globe', 'https://discord.gg/fUMyfhuQ5b', false],
-  ['邮件支持', 'support@voidix.net', 'mail', 'mailto:support@voidix.net', false],
-  ['Issue系统', '在我们的Issue系统中提交Bug', 'github', '/issue/', true],
+  ['QQ群', '186438621 (推荐，可截图和实时交流)', 'message-square', site.qqGroupUrl],
+  ['邮件支持', 'support@voidix.net', 'mail', 'mailto:support@voidix.net'],
 ] as const;
 const requirements = [
   ['bug', '您当时所在的服务器', '例如：小游戏服、生存服'],
@@ -41,28 +33,24 @@ const requirements = [
       </h2>
       <div class="grid gap-4 md:grid-cols-2">
         {
-          channels.map(([name, description, icon, href, internal]) => (
+          channels.map(([name, description, icon, href]) => (
             <a
               href={href}
-              target={internal || href.startsWith('mailto:') ? undefined : '_blank'}
-              rel={internal || href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-              class="group flex items-center gap-4 rounded-lg border bg-[#0a0a0a] p-5 transition-colors hover:border-gray-600 hover:bg-gray-800"
+              target={href.startsWith('mailto:') ? undefined : '_blank'}
+              rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
+              class="group flex items-center gap-3 rounded-lg border bg-[#0a0a0a] p-4 md:items-start transition-colors hover:border-gray-600 hover:bg-gray-800"
             >
               <span class="text-gray-300">
                 <LucideIcon name={icon} class="h-5 w-5 text-white" />
               </span>
-              <span class="min-w-0 flex-1">
+              <span class="min-w-0 flex-1 wrap-anywhere">
                 <>
                   <span class="flex items-center gap-2">
                     <b class="font-semibold text-white transition-colors group-hover:text-blue-300">{name}</b>
-                    {internal ? (
-                      <span class="rounded bg-blue-500/20 px-2 py-0.5 text-xs text-blue-300">内部</span>
-                    ) : (
-                      <LucideIcon
-                        name="external-link"
-                        class="h-4 w-4 text-gray-400 transition-colors group-hover:text-blue-300"
-                      />
-                    )}
+                    <LucideIcon
+                      name="external-link"
+                      class="h-4 w-4 text-gray-400 transition-colors group-hover:text-blue-300"
+                    />
                   </span>
                   <small class="block text-sm text-gray-400 transition-colors group-hover:text-gray-300">
                     {description}

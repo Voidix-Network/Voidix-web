@@ -3,9 +3,9 @@ import { servers } from '../../data/site';
 import CopyAddress from '../CopyAddress.astro';
 import LucideIcon from '../LucideIcon.astro';
 const highlights = [
-  ['公平至上的 Minecraft 体验', '免费加入，没有付费优势。'],
-  ['NekoSora 和 CYAN-HEX', '两位开发者共同创建了 Voidix。'],
-  ['传承 VBPIXEL 和 EternalStar', '延续公益、免费、和谐的社区精神。'],
+  ['公平至上的 Minecraft 体验', '无付费优势，只有纯粹的 Minecraft 乐趣。'],
+  ['由 NekoSora 和 CYAN-HEX 创建', '两位开发者共同负责插件开发与服务器维护。'],
+  ['继承 VBPIXEL 和 EternalStar 的精神', '公益、免费、和谐的游戏环境。'],
 ];
 ---
 
@@ -25,8 +25,8 @@ const highlights = [
           <span class="sr-only">{highlights.map(([title, detail]) => title + '，' + detail).join('')}</span>
         </p>
         <div class="join">
-          <a href="#versions" class="action primary">加入方式</a>
-          <a href="/status/" class="action">服务器状态</a>
+          <a href="#versions" class="action primary">加入服务器</a>
+          <a href="/status/" class="action">查看服务器状态</a>
         </div>
       </header>
       <div class="highlights">
@@ -49,7 +49,7 @@ const highlights = [
               {name}服务器
             </h2>
             <CopyAddress address={address} />
-            <span class="version">Java {version}</span>
+            <span class="version">兼容 {version}</span>
             <a href={`/status/#${id}`} class="flex items-center gap-2 whitespace-nowrap text-sm">
               <>
                 <i data-status-dot={id} class="size-2 rounded-full bg-gray-400" />
@@ -71,6 +71,8 @@ const highlights = [
     flex-direction: column;
     min-height: min(calc(100svh - 64px), 1100px);
     position: relative;
+    padding-bottom: var(--consent-height, 0px);
+    transition: padding-bottom 280ms var(--ease-out);
   }
   .stage {
     flex: 1;
@@ -116,11 +118,11 @@ const highlights = [
     gap: 32px;
     align-items: flex-start;
     width: 100%;
-    max-width: 444px;
+    max-width: min(444px, 36%);
   }
   h1 {
-    font-size: 64px;
-    line-height: 64px;
+    font-size: clamp(52px, 5vw, 64px);
+    line-height: 1.1;
     font-weight: 400;
     letter-spacing: -0.042em;
     word-break: keep-all;
@@ -131,7 +133,7 @@ const highlights = [
   }
   .join .action {
     min-width: 124px;
-    padding-inline: 24px;
+    padding-inline: 18px;
   }
   .scramble {
     display: none;
@@ -170,9 +172,27 @@ const highlights = [
   .highlights:has([aria-expanded='true']) button[aria-expanded='false'] strong {
     color: var(--muted);
   }
-  @media (min-width: 961px) {
-    :global(body:has(.consent-bar:not([hidden]))) .frame {
-      padding-bottom: 70px;
+  .stage header,
+  .networks,
+  .highlights button {
+    animation: fadeInUp 520ms var(--ease-out) backwards;
+  }
+  .highlights button:nth-child(2) {
+    animation-delay: 70ms;
+  }
+  .highlights button:nth-child(3) {
+    animation-delay: 140ms;
+  }
+  .networks {
+    animation-delay: 190ms;
+  }
+  .art img {
+    animation: assemble 720ms var(--ease-out) backwards;
+  }
+  @keyframes assemble {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.88);
     }
   }
   .networks {
@@ -225,15 +245,18 @@ const highlights = [
     .stage {
       flex-direction: column;
       justify-content: center;
-      padding: 0 0 40px;
+      padding: 0 0 24px;
     }
     .art {
       position: relative;
       width: 100%;
-      height: min(60vw, 390px);
-      --logo-size: min(84vw, 510px);
+      flex: 1 0 164px;
+      max-height: min(60vw, 390px);
+      container-type: size;
+      --logo-size: min(84vw, 510px, 155cqh);
     }
     header {
+      max-width: 444px;
       align-items: center;
       text-align: center;
       gap: 16px;
@@ -249,6 +272,7 @@ const highlights = [
       color: var(--muted);
       font-size: 16px;
       line-height: 24px;
+      text-wrap: balance;
     }
     [data-hero-scramble] {
       position: absolute;
@@ -268,7 +292,7 @@ const highlights = [
     .networks {
       grid-template-columns: 1fr;
       gap: 16px;
-      padding: 10px 0 32px;
+      padding: 10px 0 20px;
     }
     article,
     article + article {
@@ -281,18 +305,18 @@ const highlights = [
     }
   }
   @media (width < 601px) {
-    .art {
-      height: min(75vw, 240px);
-      --logo-size: min(90vw, 360px);
-    }
     .networks {
       font-size: 14px;
     }
   }
-  @media (width < 401px) {
-    .join {
-      width: 100%;
-      flex-direction: column;
+  @media (width < 355px) {
+    .join .action {
+      min-width: 0;
+      padding-inline: 14px;
+      font-size: 14px;
+    }
+    .scramble {
+      font-size: 14px;
     }
   }
   @media (width < 370px) {

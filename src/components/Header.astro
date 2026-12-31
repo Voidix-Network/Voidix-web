@@ -10,7 +10,8 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
 <header data-site-header>
   <nav class="wrap flex h-16 items-center" aria-label="主导航">
     <a class="wordmark" href="/" aria-label="Voidix 首页">
-      <img src="/logo.svg" width="46" height="46" alt="" />Voidix
+      <img src="/logo.svg" width="46" height="46" alt="" />
+      <span class="voidix-logo-flow">Voidix</span>
     </a>
     <button type="button" aria-label="主菜单" aria-expanded="false" aria-controls="mobile-menu" data-mobile-menu-button>
       <span></span><span></span>
@@ -23,11 +24,9 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
           </a>
         ))
       }
-      <a class="mobile-only" href="/login/">登录</a>
       <a class="mobile-only" href="/#versions">加入服务器</a>
     </div>
     <div class="actions">
-      <a class="action small" href="/login/">登录</a>
       <a class="action small primary" href="/#versions">加入服务器</a>
     </div>
   </nav>
@@ -54,6 +53,12 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
     letter-spacing: -0.065em;
   }
 
+  .wordmark img {
+    transition: transform 300ms var(--ease-out);
+  }
+  .wordmark:is(:hover, :focus-visible) img {
+    transform: translateY(-2px) scale(1.08);
+  }
   .links,
   .actions {
     display: flex;
@@ -86,8 +91,7 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
     display: none;
   }
   @media (width < 880px) {
-    .actions,
-    .links {
+    .actions {
       display: none;
     }
     button {
@@ -111,7 +115,7 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
     button[aria-expanded='true'] span:last-child {
       transform: translateY(-3px) rotate(-45deg);
     }
-    .links[data-open] {
+    .links {
       display: block;
       position: absolute;
       top: 64px;
@@ -120,8 +124,20 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
       background: var(--canvas);
       border-block: 1px solid var(--line);
       padding: 12px 16px;
-      max-height: calc(100dvh - 64px);
+      max-height: calc(100dvh - 64px - var(--consent-height, 0px));
       overflow: auto;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition:
+        opacity 180ms,
+        transform 180ms,
+        visibility 180ms;
+    }
+    .links[data-open] {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
     }
     .links a {
       display: block;

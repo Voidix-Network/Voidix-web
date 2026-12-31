@@ -25,7 +25,7 @@ type Snapshot = {
   'server.status_all': Record<string, ServerStatus>;
 };
 
-export function createStatus(snapshot: Snapshot, queued: PlayerEvent[] = []) {
+export function createStatus(snapshot: Snapshot, queued: PlayerEvent[] = [], maintenance: boolean | null = null) {
   const roster = snapshot['player.list'];
   const players = new Map(roster.players.map((player) => [player.uuid, player]));
   // 子服可能接受其他入口的连接，不能把子服人数累加到当前代理的在线人数中。
@@ -57,6 +57,7 @@ export function createStatus(snapshot: Snapshot, queued: PlayerEvent[] = []) {
   const state = {
     tree: snapshot['server.tree'],
     runtime: snapshot['proxy.running_times'],
+    maintenance,
     servers,
     onlineServers: [...servers.values()].filter((server) => server.online).length,
     get totalPlayers() {
@@ -133,6 +134,10 @@ export function watchStatus(url: string, update: (status: Status | null) => void
     let status: Status | undefined;
     let timeout = window.setTimeout(disconnect, 30000);
     let poll: number;
+    let maintenance: boolean | null = null;
+    let maintenanceId: string | undefined;
+    let maintenancePoll: number;
+    let maintenanceTimeout: number;
     let snapshot: Partial<Snapshot> = {};
     const pending = new Map<string, keyof Snapshot | 'subscribe'>();
     const queued: PlayerEvent[] = [];
@@ -142,6 +147,24 @@ export function watchStatus(url: string, update: (status: Status | null) => void
       const id = `r${++sequence}`;
       pending.set(id, method);
       socket.send(JSON.stringify({ id, method, params }));
+    }
+
+    // 维护查询没有推送，超时或不支持时也不能阻塞玩家快照。
+    function setMaintenance(value: unknown) {
+      clearTimeout(maintenanceTimeout);
+      maintenanceId = undefined;
+      maintenance = typeof value === 'boolean' ? value : null;
+      if (status && status.maintenance !== maintenance) {
+        status.maintenance = maintenance;
+        update(status);
+      }
+    }
+
+    function queryMaintenance() {
+      if (socket.readyState !== WebSocket.OPEN || maintenanceId) return;
+      maintenanceId = `r${++sequence}`;
+      socket.send(JSON.stringify({ id: maintenanceId, method: 'proxy.maintenance', params: {} }));
+      maintenanceTimeout = window.setTimeout(() => setMaintenance(null), 10000);
     }
 
     function sync() {
@@ -159,6 +182,8 @@ export function watchStatus(url: string, update: (status: Status | null) => void
     dispose = () => {
       clearTimeout(timeout);
       clearInterval(poll);
+      clearTimeout(maintenanceTimeout);
+      clearInterval(maintenancePoll);
       document.removeEventListener('visibilitychange', onVisible);
       socket.onopen = socket.onmessage = socket.onclose = socket.onerror = null;
       socket.close();
@@ -166,13 +191,19 @@ export function watchStatus(url: string, update: (status: Status | null) => void
 
     socket.onopen = () => {
       sync();
+      queryMaintenance();
       poll = window.setInterval(sync, 30000);
+      maintenancePoll = window.setInterval(queryMaintenance, 60000);
       document.addEventListener('visibilitychange', onVisible);
     };
     socket.onclose = socket.onerror = disconnect;
     socket.onmessage = ({ data }) => {
       try {
         const message = JSON.parse(data);
+        if (maintenanceId && message.id === maintenanceId) {
+          setMaintenance(message.error ? null : message.result?.is_maintenance);
+          return;
+        }
         if (events.includes(message.method) && message.params?.player?.uuid) {
           // 快照返回期间也会收到推送，按 UUID 重放可防止旧名单覆盖新事件。
           if (pending.size) queued.push(message);
@@ -186,7 +217,7 @@ export function watchStatus(url: string, update: (status: Status | null) => void
           if (method !== 'subscribe') snapshot[method] = message.result;
           if (pending.size) return;
           clearTimeout(timeout);
-          status = createStatus(snapshot as Snapshot, queued);
+          status = createStatus(snapshot as Snapshot, queued, maintenance);
           snapshot = {};
           queued.length = 0;
           retries = 0;

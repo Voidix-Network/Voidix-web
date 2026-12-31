@@ -13,13 +13,23 @@ const icons = ['shield', 'eye', 'cookie', 'database', 'file-text', 'lock', 'mail
     <header class="doc-lead">
       <h1>隐私政策</h1><p>我们如何收集、使用和保护您的信息</p><time
         class="mt-6 block text-sm text-gray-500"
-        datetime="2026-08-17">最后更新：2026年8月17日</time
+        datetime="2026-12-31">最后更新：2026年12月31日</time
       >
     </header>
-    <aside class="mb-8 rounded-xl border bg-[#0a0a0a] p-6">
-      <h2 class="mb-3 text-xl font-semibold">重要说明</h2><p class="leading-relaxed text-gray-300">
-        Voidix致力于最小化数据收集并保护您的信息。本政策说明我们如何处理网站、统计和Issue功能相关信息。分析Cookie仅在您明确同意后启用；使用必要功能不等于同意可选分析技术。
+    <aside id="analytics" class="mb-8 rounded-xl border bg-[#0a0a0a] p-5 sm:p-6">
+      <div class="flex items-center gap-2">
+        <LucideIcon name="cookie" class="size-5" />
+        <h2 class="text-xl font-semibold">分析 Cookie</h2>
+        <span class="ml-auto text-sm text-gray-400" role="status" data-cookie-status>未选择</span>
+      </div>
+      <p class="my-4 leading-relaxed text-gray-300">
+        只有在您同意后，我们才会使用分析 Cookie 了解网站的使用情况。不同意也可以正常浏览网站、查看服务器状态。
       </p>
+      <div class="flex flex-wrap items-center gap-3">
+        <button class="action small" data-consent="deny">不同意</button>
+        <button class="action small" data-consent="allow">同意</button>
+        <button class="ml-auto text-sm text-gray-400 hover:text-white" data-reset-consent hidden>重置选择</button>
+      </div>
     </aside>
     <div class="space-y-8">
       {
@@ -33,7 +43,11 @@ const icons = ['shield', 'eye', 'cookie', 'database', 'file-text', 'lock', 'mail
                 <div class="flex-1">
                   <>
                     <h2 class="mb-4 text-xl font-medium text-white">{title}</h2>
-                    <p class="whitespace-pre-line leading-relaxed text-gray-300">{content}</p>
+                    <div class="space-y-3 leading-relaxed text-gray-300">
+                      {content.split('\n').map((line) => (
+                        <p>{line}</p>
+                      ))}
+                    </div>
                   </>
                 </div>
               </>
@@ -43,25 +57,11 @@ const icons = ['shield', 'eye', 'cookie', 'database', 'file-text', 'lock', 'mail
       }
     </div>
     <aside class="mt-12 border-t pt-8">
-      <div class="flex items-start gap-4">
-        <span class="hidden pt-1 sm:block"><LucideIcon name="sliders-horizontal" class="h-6 w-6 text-gray-400" /></span
-        ><div class="flex-1">
-          <h2 class="mb-4 text-xl font-medium text-white">管理您的Cookie设置</h2><p
-            class="mb-4 leading-relaxed text-gray-300"
-          >
-            您可以随时查看和管理您对我们网站Cookie使用的同意情况。
-          </p><p class="mb-6 text-gray-300">
-            分析Cookie: <strong class="font-bold text-red-400" data-cookie-status>未同意</strong>
-          </p><button class="action primary" data-reset-consent>修改或重置设置</button>
-        </div>
-      </div>
-    </aside>
-    <aside class="mt-12 border-t pt-8">
       <h2 class="mb-4 text-xl font-medium text-white">政策更新</h2><p class="mb-4 leading-relaxed text-gray-300">
         我们可能会不时更新此隐私政策。重大变更将通过以下方式通知：
       </p><ul class="ml-6 space-y-2 text-gray-300">
         <li>• 在网站上发布更新通知</li><li>• 通过社交媒体渠道公告</li><li>• 在服务器内发送通知</li>
-      </ul><p class="mt-4 text-sm text-gray-400">继续使用我们的服务即表示您接受更新后的政策。</p>
+      </ul>
     </aside>
   </section>
 </BaseLayout>

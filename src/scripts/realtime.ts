@@ -1,4 +1,4 @@
-import { site } from '../data/site';
+import { servers, site } from '../data/site';
 import { watchStatus, type ServerNode, type Status } from './status-client';
 
 type Network = keyof typeof site.websocket;
@@ -128,13 +128,17 @@ document.querySelector('[data-server-groups]')?.addEventListener('click', (event
 
 function renderNetwork(id: Network, status: Status | null | undefined) {
   const online = status && status.onlineServers > 0;
-  const label =
-    status === undefined ? '连接中...' : !status ? '重连中...' : online ? `${status.totalPlayers} 在线` : '离线';
-  const color = !status ? 'text-yellow-400' : online ? 'text-green-400' : 'text-red-400';
-  const dot = !status ? 'bg-yellow-500 animate-pulse' : online ? 'bg-green-500 animate-pulse' : 'bg-red-500';
+  const warning = !status || status.maintenance;
+  const color = warning ? 'text-yellow-400' : online ? 'text-green-400' : 'text-red-400';
+  const dot = warning ? 'bg-yellow-500 animate-pulse' : online ? 'bg-green-500 animate-pulse' : 'bg-red-500';
   document.querySelectorAll<HTMLElement>(`[data-status="${id}"], [data-network-status="${id}"]`).forEach((node) => {
-    node.textContent =
-      online && node.hasAttribute('data-network-status') ? `代理在线 ${status.totalPlayers} 人` : label;
+    const detailed = node.hasAttribute('data-network-status');
+    if (!status) node.textContent = status === undefined ? '连接中...' : '重连中...';
+    else if (status.maintenance) node.textContent = detailed ? `维护中 · 代理在线 ${status.totalPlayers} 人` : '维护中';
+    else if (detailed) {
+      const label = online ? `代理在线 ${status.totalPlayers} 人` : '离线';
+      node.textContent = status.maintenance === null ? label + ' · 维护状态未知' : label;
+    } else node.textContent = online ? `${status.totalPlayers} 在线` : '离线';
     node.classList.remove('text-gray-400', 'text-red-400', 'text-yellow-400', 'text-green-400');
     node.classList.add(color);
   });
@@ -167,12 +171,18 @@ function renderTotals() {
   write('[data-stat-scope]', complete ? '小游戏与生存服合计' : '仅统计已连接的服务器');
   write('[data-stat-online-servers]', connected.length ? `${online}/${total}` : '—');
 
-  const healthy = complete && connected.every((s) => s.onlineServers > 0);
+  const maintenance = servers.filter(({ id }) => sources[id]?.maintenance);
+  const allOnline = complete && connected.every((s) => s.onlineServers > 0);
+  const healthy = allOnline && connected.every((s) => s.maintenance === false);
   find(document, '[data-footer-dot]').className =
     'size-2 shrink-0 rounded-full ' + (healthy ? 'bg-green-400' : 'bg-yellow-400');
   const footer = find(document, '[data-footer-status]');
   footer.className = 'text-sm font-medium ' + (healthy ? 'text-green-400' : 'text-yellow-400');
-  footer.textContent = '服务器状态: ' + (!complete ? text : healthy ? '正常运行' : online ? '部分离线' : '离线');
+  let summary = text;
+  if (maintenance.length) summary = maintenance.map(({ name }) => name + '服').join('、') + '维护中';
+  else if (allOnline) summary = healthy ? '正常运行' : '在线 · 维护状态未知';
+  else if (complete) summary = online ? '部分离线' : '离线';
+  footer.textContent = '服务器状态: ' + summary;
 }
 
 function start() {

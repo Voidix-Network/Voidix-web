@@ -88,8 +88,10 @@ const trees = [
         ) : (
           <>
             <path d="M-48 32L-36 39V101H-48ZM-36 39L-24 46V98H-36Z" fill={`url(#${mode}-fall)`} />
-            {trees.map(([tx, ty, scale]) => (
-              <use href="#spruce" transform={`translate(${tx} ${ty}) scale(${scale})`} />
+            {trees.map(([tx, ty, scale], index) => (
+              <g transform={`translate(${tx} ${ty}) scale(${scale})`}>
+                <use href="#spruce" class="tree" style={`--delay: ${120 + index * 65}ms`} />
+              </g>
             ))}
           </>
         )}
@@ -101,6 +103,8 @@ const trees = [
       Array.from({ length: 13 }, (_, i) => (
         <use
           href={`#${block}`}
+          class="bridge"
+          style={`--delay: ${100 + Math.min(i, 12 - i) * 55}ms`}
           x={248 + i * 12}
           y={154 - i * 2 - Math.sin((i * Math.PI) / 12) * 24}
           color={i < 6 ? '#ea756a' : i === 6 ? '#fff' : '#568ced'}
@@ -119,5 +123,23 @@ const trees = [
   }
   .ground {
     mask-image: linear-gradient(transparent 12%, black 60%, transparent);
+  }
+  :global(.revealed) .tree {
+    animation: grow 500ms var(--ease-out) var(--delay) backwards;
+  }
+  :global(.revealed) .bridge {
+    animation: place 360ms var(--ease-out) var(--delay) backwards;
+  }
+  @keyframes grow {
+    from {
+      opacity: 0;
+      transform: scale(0.4);
+    }
+  }
+  @keyframes place {
+    from {
+      opacity: 0;
+      transform: translateY(-24px);
+    }
   }
 </style>

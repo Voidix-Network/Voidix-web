@@ -4,6 +4,7 @@ import '@fontsource-variable/geist-mono';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import LucideIcon from '../components/LucideIcon.astro';
 import { site, type Meta } from '../data/site';
 
 interface Props {
@@ -97,60 +98,25 @@ const webPage = {
       <main id="main-content" class="pt-16"><slot /></main>
       <Footer />
     </div>
-    <aside class="consent-bar" data-consent-banner hidden aria-label="Cookie 设置">
+    <aside class="consent-bar" data-consent-banner hidden aria-label="分析 Cookie">
       <div class="wrap">
-        <p>
-          我们使用 Cookie 来改善浏览体验、提供个性化内容并分析网站流量。<a
-            href="/privacy/"
-            class="underline underline-offset-4">了解更多</a
-          >
-        </p>
+        <div>
+          <h2 class="mb-1 flex items-center gap-2 font-medium text-white">
+            <LucideIcon name="cookie" class="size-4" />分析 Cookie
+          </h2>
+          <p>
+            我们希望使用分析 Cookie 了解网站的使用情况。您可以拒绝，网站功能不受影响。<a
+              href="/privacy/#analytics"
+              class="ml-1 underline underline-offset-4">了解更多</a
+            >
+          </p>
+        </div>
         <div class="flex shrink-0 gap-2">
-          <button class="action small" data-consent-settings>自定义设置</button>
-          <button class="action small" data-consent="deny">拒绝非必要</button>
-          <button class="action small primary" data-consent="allow">接受所有</button>
+          <button class="action small" data-consent="deny">不同意</button>
+          <button class="action small" data-consent="allow">同意</button>
         </div>
       </div>
     </aside>
-    <section
-      class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
-      data-consent-settings-dialog
-      hidden
-      aria-modal="true"
-      aria-labelledby="consent-settings-title"
-      role="dialog"
-    >
-      <div class="max-h-[80vh] w-full max-w-md overflow-y-auto rounded-xl border bg-[#0a0a0a] p-6">
-        <h2 id="consent-settings-title" class="mb-4 text-xl font-bold text-white">Cookie设置</h2><div
-          class="mb-6 space-y-4"
-        >
-          <div class="flex items-center justify-between rounded-lg bg-gray-800 p-3">
-            <div>
-              <h3 class="font-medium text-white">必要Cookie</h3><p class="text-sm text-gray-400">
-                网站基本功能所需，始终启用。
-              </p>
-            </div><span class="flex h-6 w-10 items-center rounded-full bg-blue-600 px-1"
-              ><i class="ml-auto h-4 w-4 rounded-full bg-white"></i></span
-            >
-          </div><div class="flex items-center justify-between rounded-lg bg-gray-800 p-3">
-            <div>
-              <h3 class="font-medium text-white">分析Cookie</h3><p class="text-sm text-gray-400">
-                帮助我们了解网站使用情况。
-              </p>
-            </div><label class="relative inline-flex cursor-pointer items-center"
-              ><input type="checkbox" class="peer sr-only" aria-label="分析 Cookie" data-analytics-toggle /><span
-                class="h-6 w-10 rounded-full bg-gray-600 after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-all peer-checked:bg-blue-600 peer-focus-visible:ring-2 peer-checked:after:translate-x-full"
-              ></span></label
-            >
-          </div>
-        </div><div class="flex gap-3">
-          <button class="action flex-1" data-consent-settings-cancel>取消</button><button
-            class="action primary flex-1"
-            data-consent-settings-save>保存设置</button
-          >
-        </div>
-      </div>
-    </section>
     <script is:inline>
       const brandArt = `
  __     __    _     _ _
@@ -178,8 +144,22 @@ const webPage = {
       (() => {
         const key = 'voidix-analytics-consent';
         const banner = document.querySelector('[data-consent-banner]');
-        const dialog = document.querySelector('[data-consent-settings-dialog]');
-        const analyticsToggle = document.querySelector('[data-analytics-toggle]');
+        const status = document.querySelector('[data-cookie-status]');
+        const reset = document.querySelector('[data-reset-consent]');
+        const readConsent = () => {
+          try {
+            return localStorage.getItem(key);
+          } catch {
+            return null;
+          }
+        };
+        let value = readConsent();
+        try {
+          localStorage.removeItem('voidix_user');
+        } catch {}
+        new ResizeObserver(() => {
+          document.documentElement.style.setProperty('--consent-height', banner.offsetHeight + 'px');
+        }).observe(banner);
         const ga = document.body.dataset.ga;
         const clarity = document.body.dataset.clarity;
         const baidu = document.body.dataset.baidu;
@@ -187,10 +167,16 @@ const webPage = {
         const analyticsCookieName =
           /^(?:_ga(?:_|$)|_gid$|_gat(?:_|$)|_gcl_au$|_clck$|_clsk$|CLID$|ANONCHK$|MR$|MUID$|SM$|Hm_lvt_|Hm_lpvt_|HMACCOUNT$|BAIDUID$|tt_webid|ttwid$)/;
         const syncConsentStatus = () => {
-          const allowed = localStorage.getItem(key) === 'true';
-          document.querySelectorAll('[data-cookie-status]').forEach((node) => {
-            node.textContent = allowed ? '已同意' : '未同意';
-            node.classList.toggle('allowed', allowed);
+          const allowed = value === 'true';
+          const chosen = allowed || value === 'false';
+          banner.hidden = chosen || Boolean(status);
+          if (!status) return;
+          status.textContent = allowed ? '已同意' : chosen ? '已拒绝' : '未选择';
+          status.classList.toggle('allowed', allowed);
+          reset.hidden = !chosen;
+          document.querySelectorAll('#analytics [data-consent]').forEach((button) => {
+            button.hidden = chosen && (button.dataset.consent === 'allow') === allowed;
+            if (button.dataset.consent === 'deny') button.textContent = allowed ? '撤回同意' : '不同意';
           });
         };
         const updateGoogleConsent = (allowed) => {
@@ -218,7 +204,9 @@ const webPage = {
           document
             .querySelectorAll('script[data-ga], script[data-clarity], script[data-baidu], script[data-bytedance]')
             .forEach((script) => script.remove());
-          clearAnalyticsCookies();
+          try {
+            clearAnalyticsCookies();
+          } catch {}
         };
         const loadAnalytics = () => {
           updateGoogleConsent(true);
@@ -259,38 +247,36 @@ const webPage = {
             document.head.append(t);
           }
         };
-        const saveAnalyticsConsent = (allowed) => {
-          localStorage.setItem(key, String(allowed));
-          if (allowed) loadAnalytics();
-          else disableAnalytics();
-          if (banner) banner.hidden = true;
-          if (dialog) dialog.hidden = true;
+        const applyConsent = (next) => {
+          const revoke = value === 'true' && next !== 'true';
+          value = next;
           syncConsentStatus();
+          if (value === 'true') loadAnalytics();
+          else if (revoke || value === 'false') disableAnalytics();
+          // 移除 script 节点不会停止已执行的统计脚本。
+          if (revoke) location.reload();
         };
-        const value = localStorage.getItem(key);
-        if (value === 'true') loadAnalytics();
-        else if (value === 'false') disableAnalytics();
-        else if (banner) banner.hidden = false;
-        syncConsentStatus();
-        document.addEventListener('click', (event) => {
-          const el = event.target.closest('[data-consent]');
-          if (el) saveAnalyticsConsent(el.dataset.consent === 'allow');
-          if (event.target.closest('[data-consent-settings]')) {
-            if (analyticsToggle) analyticsToggle.checked = localStorage.getItem(key) === 'true';
-            if (dialog) dialog.hidden = false;
-          }
-          if (event.target.closest('[data-consent-settings-cancel]')) {
-            if (dialog) dialog.hidden = true;
-          }
-          if (event.target.closest('[data-consent-settings-save]'))
-            saveAnalyticsConsent(analyticsToggle?.checked === true);
-          if (event.target.closest('[data-reset-consent]')) {
-            localStorage.removeItem(key);
-            disableAnalytics();
-            if (banner) banner.hidden = false;
-            syncConsentStatus();
-            window.alert('您的Cookie设置已被重置。请在页面底部的横幅中重新进行选择。');
-          }
+        const saveConsent = (next) => {
+          try {
+            if (next === null) localStorage.removeItem(key);
+            else localStorage.setItem(key, next);
+          } catch {}
+          applyConsent(next);
+        };
+        applyConsent(value);
+        document.querySelectorAll('[data-consent]').forEach((button) => {
+          button.addEventListener('click', () => saveConsent(String(button.dataset.consent === 'allow')));
+        });
+        reset?.addEventListener('click', () => saveConsent(null));
+        const refreshConsent = () => {
+          const next = readConsent();
+          if (next !== value) applyConsent(next);
+        };
+        window.addEventListener('storage', (event) => {
+          if (event.key === key || event.key === null) refreshConsent();
+        });
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted) refreshConsent();
         });
       })();
     </script>

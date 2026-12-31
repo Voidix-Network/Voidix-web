@@ -4,7 +4,9 @@ export const site = {
   title: 'Voidix Minecraft公益服务器 - 免费我的世界生存与小游戏服务器',
   description:
     'Voidix是一个永久免费的Minecraft公益服务器，提供稳定的MC小游戏与生存服务器体验。包含起床战争、空岛战争等热门小游戏，低延迟连接，致力于为玩家打造公平、互助、绿色的MC玩家社区。',
-  api: 'https://webba.voidix.net:5699',
+  minigameVersions: '26.1-26.3',
+  qqGroupUrl:
+    'https://qm.qq.com/cgi-bin/qm/qr?k=aMRoacVuxcGVSzEwfjb49oN4CWCv6yHj&jump_from=webapi&authKey=hw0EhRKGDGN1vmHD4AfK2yJCzPzSA+AXGJOEcugZpsA7KfK9GhNXpe9GNWCjCcmr',
   websocket: {
     minigame: 'wss://api.voidix.net:10203',
     survival: 'wss://svapi.voidix.net:10203',
@@ -25,12 +27,12 @@ export const metadata: Record<string, Meta> = {
     title: site.title,
     description: site.description,
     publishedTime: '2025-07-01T00:00:00+08:00',
-    updatedTime: '2026-08-17T00:00:00+08:00',
+    updatedTime: '2026-12-31T00:00:00+08:00',
   },
   status: {
-    title: '服务器实时状态 - 在线玩家与延迟监控 | Voidix',
+    title: '服务器实时状态 - 在线玩家与维护状态 | Voidix',
     description:
-      '查看Voidix服务器的实时状态监控。我们提供精确的在线玩家数量、服务器延迟和版本信息，支持Java版和基岩版连接。实时监控确保为所有玩家提供稳定、流畅的低延迟游戏环境。',
+      '查看Voidix小游戏服和生存服的在线玩家、运行时间、版本和维护状态。玩家变动实时推送，维护状态每分钟更新一次。',
   },
   faq: {
     title: '常见问题解答 - Voidix问题解答 | Voidix',
@@ -40,21 +42,14 @@ export const metadata: Record<string, Meta> = {
   },
   bugReport: {
     title: 'Bug反馈与建议 - 联系我们 | Voidix',
-    description:
-      '发现游戏Bug或有任何建议？请通过此页面向Voidix管理团队提交。我们提供QQ群、Discord和邮件等多种联系方式，并承诺会认真对待每一条反馈。',
+    description: '发现游戏Bug或有任何建议？您可以通过QQ群或邮件向Voidix管理团队反馈，我们会认真对待每一条反馈。',
   },
   privacy: {
     title: '隐私政策 | Voidix',
-    description:
-      'Voidix隐私政策。我们尊重并保护您的隐私，不会收集任何不必要的个人信息。我们承诺只收集必要的数据，并确保数据的安全性和隐私性。',
+    updatedTime: '2026-12-31T00:00:00+08:00',
+    description: '了解Voidix官网如何处理访问记录、在线玩家信息和反馈，以及如何管理分析 Cookie。',
     type: 'article',
   },
-  issue: {
-    title: 'Issue 系统 | Voidix',
-    description: '查看、提交和追踪 Voidix 社区 Issue。',
-    noindex: true,
-  },
-  login: { title: '登录 | Voidix', description: '使用游戏账号登录 Voidix。', noindex: true },
 };
 
 export const servers = [
@@ -62,18 +57,18 @@ export const servers = [
     id: 'minigame',
     name: '小游戏',
     address: 'minigame.voidix.net',
-    version: '26.1–26.1.2',
+    version: site.minigameVersions,
     icon: 'trophy',
     description: '我们有起床战争等玩法，更多玩法正在持续更新中！',
-    features: ['支持 26.1–26.1.2', '持续优化性能', '多种玩法可选择'],
+    features: [`支持 ${site.minigameVersions}`, '尽最大努力的优化', '多种玩法可选择'],
   },
   {
     id: 'survival',
     name: '生存',
     address: 'survival.voidix.net',
-    version: '1.7.2–最新',
+    version: '1.7.2-最新',
     icon: 'mountain',
-    description: '没有花里胡哨的特效，没有乱糟糟的界面，只有最纯净的生存。',
+    description: '没有花里胡哨的特效，没有乱糟糟的界面，只有最纯净的生存',
     features: ['极致的性能', '超纯净生存', '装有回档保护'],
   },
 ] as const;
@@ -82,7 +77,6 @@ export const navigation = [
   { href: '/status/', label: '状态页' },
   { href: '/faq/', label: '常见问题' },
   { href: '/bug-report/', label: 'Bug反馈' },
-  { href: '/issue/', label: 'Issue系统' },
 ];
 
 export const faq = [
@@ -96,12 +90,9 @@ export const faq = [
   ],
   [
     '服务器支持哪些Minecraft版本？',
-    '我们的小游戏服务器支持26.1-26.1.2(信息更新可能滞后)的Java版，生存服务器则使用最新的Java版，但也支持1.7.2-最新版。同时，通过GeyserMC技术，基岩版玩家也可以连接到我们的服务器，基岩版一般支持最新版，过旧的基岩版可能不会被支持。',
+    `小游戏服务器支持 Java 版 ${site.minigameVersions}（信息更新可能滞后），生存服务器则使用最新的Java版，但也支持1.7.2-最新版。同时，通过GeyserMC技术，基岩版玩家也可以连接到我们的服务器，基岩版一般支持最新版，过旧的基岩版可能不会被支持。`,
   ],
-  [
-    '如果我遇到了Bug或者有建议，应该怎么办？',
-    '您可以通过我们的Bug反馈页面提交问题，或者在我们的QQ群/Discord社群中向管理员反馈。',
-  ],
+  ['如果我遇到了Bug或者有建议，应该怎么办？', '请在Bug反馈页面查看联系方式，通过QQ群或邮件向我们反馈。'],
   [
     '我可以申请成为管理团队的一员吗？',
     '我们欣赏您的这份热情！我们的“开放”理念，意味着我们乐见任何为社群做出卓越贡献、并展现出责任心的成员成为我们的一员。管理团队的加入并非通过简单申请，而是基于您在社群中的长期贡献、专业能力以及与社群理念的契合度。如果您确信自己符合要求，欢迎您通过电子邮件或现管理成员提交一份正式的申请，阐述您的动机、构想和能为社群带来的价值。我们将认真评估每一份用心的申请。',
@@ -124,6 +115,7 @@ export const timeline = [
     '2025年5月11日',
     '新老交替',
     'Voidix正式替换VBPIXEL，后者完成历史使命。Voidix同时继承了EternalStar和VBPIXEL的核心理念：公益、免费、和谐的游戏环境。',
+    'Voidix将带着这些理念，继续走下去。',
   ],
   ['2025年5月13日', '官网建设', 'Voidix官网开始搭建，采用现代化设计语言，展示服务器理念和技术特点。'],
   ['2025年7月1日', 'Voidix正式启航', 'Voidix正式启航，开启全新的Minecraft服务器篇章。'],
@@ -132,23 +124,23 @@ export const timeline = [
 export const privacySections = [
   [
     '我们收集的信息',
-    '我们会根据您使用的功能处理以下信息：\n• 网站访问与技术信息：IP地址、访问时间、浏览器和设备信息、请求日志及错误信息，用于安全、故障排查和服务运行。\n• 分析信息（仅在您同意分析Cookie后）：页面浏览、来源、设备信息、点击和使用情况，可能由Google Analytics、Microsoft Clarity、百度统计和字节跳动相关统计脚本处理。\n• Issue功能信息：登录时提交的用户名和密码、服务器返回的账号标识（如UUID）及登录令牌；您提交的Issue、评论、标签和相关时间信息。登录令牌保存在浏览器本地存储中，用于维持登录状态。\n• 联系信息：您主动通过邮件、QQ群或Discord提供的内容。\n请勿在Issue、评论或联系渠道中提交身份证号、支付信息、密码等不必要的敏感信息。',
+    '• 访问记录：IP 地址、访问时间、浏览器和设备信息、请求日志及错误信息。\n• 服务器状态：浏览器通过 WebSocket 获取小游戏服和生存服的运行时间、维护状态、在线人数和在线玩家列表。列表包括玩家名、UUID 和所在子服。\n• 联系信息：您主动通过邮件或 QQ 群提供的内容。请勿发送密码、身份证号或支付信息。\n• 访问统计：仅在您同意后，统计服务才会处理页面浏览、访问来源、设备信息和点击等使用情况。',
   ],
   [
     '信息的使用',
-    '我们使用上述信息用于：\n• 提供网站、登录、Issue提交和服务器状态等功能。\n• 维护网站和服务器的安全，识别滥用、攻击和故障。\n• 在您同意后统计访问和使用情况，改进性能、内容和用户体验。\n• 回复反馈、处理Bug和提供技术支持。\n• 履行适用的法律义务或保护用户、服务和运营方的合法权益。',
+    '我们使用访问记录维护网站安全和排查故障，使用服务器数据展示实时状态和在线玩家。您提供的反馈用于定位游戏问题和回复您的请求。经您同意后，我们还会根据访问统计改进网站的内容和体验。',
   ],
   [
-    'Cookie及类似技术政策',
-    '本网站使用Cookie及浏览器本地存储：\n• 必要技术：用于保存Cookie选择、登录状态和网站基本功能。没有这些数据，部分功能可能无法正常工作。\n• 分析技术（可选）：在您点击同意后，Google Analytics、Microsoft Clarity、百度统计和字节跳动相关脚本可能写入Cookie或读取设备信息，用于访问统计、来源分析、体验分析和页面时间因子。\n• 拒绝或撤回：您可以在Cookie设置中拒绝或撤回分析同意。撤回后我们会停止后续脚本加载，并尝试清除浏览器可访问的相关Cookie；第三方已收集的数据及第三方域名下的Cookie可能无法由本网站直接删除。',
+    'Cookie 和浏览器本地存储',
+    '• 官网基本功能不依赖 Cookie。为了记住您是否同意访问统计，我们将这一选择保存在当前浏览器的本地存储（localStorage）中。重置选择或清除网站数据后，网站会再次询问。\n• 仅在您同意后，网站才会加载统计脚本。这些脚本可能写入分析 Cookie 或读取设备信息。\n• 您可以随时在本页撤回同意。网站会停止加载统计脚本，并尝试清除本站可访问的分析 Cookie。我们无法直接删除第三方域名下的 Cookie 或第三方已收集的数据。',
   ],
   [
     '数据共享与第三方服务',
-    '为提供功能和统计服务，信息可能传输给以下第三方：\n• 分析服务：Google Analytics、Microsoft Clarity、百度统计和字节跳动相关统计服务。它们会依据各自的隐私政策处理数据；请在其官方网站查看最新条款。\n• 网站和服务器服务：网站托管、网络加速、API/WebSocket、头像或外部链接服务可能接收处理请求中的IP、设备和请求信息。\n• 法律或安全需要：在法律要求、有效法律程序或处理安全事件时，我们可能披露必要信息。\n我们不出售个人信息，也不会将Issue登录令牌主动提供给统计服务。',
+    '• 网站托管、网络加速和服务器状态服务在处理请求时可能收到您的 IP 地址、设备和请求信息。\n• 状态页使用玩家 UUID 向 Minotar 请求头像。请求头像时，Minotar 会收到该 UUID 和访问者的 IP 地址。\n• 您同意访问统计后，Google Analytics、Microsoft Clarity、百度统计和字节跳动相关统计服务会依据各自的隐私政策处理数据。\n• 在法律要求、有效法律程序或处理安全事件时，我们可能披露必要信息。我们不出售个人信息。',
   ],
   [
     '数据保留与您的权利',
-    '• 保留期限：网站访问日志、Issue数据、账号信息和第三方统计数据的实际保留期限取决于服务器配置、业务需要及相应服务商的设置；我们不会在未核实配置前承诺固定期限。\n• 您可以请求了解、更正或删除我们控制范围内的个人信息，也可以撤回分析Cookie同意。部分信息可能因安全、法律或争议处理需要依法保留。\n• 您可以向所在地的数据保护监管机构投诉。由于不同地区的法律要求不同，具体权利和适用范围以当地法律为准。',
+    '• 访问日志、反馈记录和统计数据的保留期限取决于服务器配置、处理反馈的需要和相应服务商的设置。\n• 您可以请求了解、更正或删除我们控制范围内的个人信息，也可以撤回对访问统计的同意。部分信息可能因安全、法律或争议处理需要依法保留。\n• 您可以向所在地的数据保护监管机构投诉。由于不同地区的法律要求不同，具体权利和适用范围以当地法律为准。',
   ],
   [
     '数据安全',
@@ -156,7 +148,7 @@ export const privacySections = [
   ],
   [
     '联系我们',
-    '如有隐私相关问题、访问或删除请求，请联系：\n• 邮箱：support@voidix.net\n• QQ群：186438621\n• Discord：https://discord.gg/fUMyfhuQ5b\n请在请求中说明您的需求和可用于核验的信息。我们会在合理期限内回复，并可能在处理前进行必要的身份核验。',
+    '如有隐私相关问题、访问或删除请求，请联系：\n• 邮箱：support@voidix.net\n• QQ群：186438621\n请在请求中说明您的需求和可用于核验的信息。我们会在合理期限内回复，并可能在处理前进行必要的身份核验。',
   ],
 ] as const;
 
@@ -190,14 +182,6 @@ export const team: readonly TeamMember[] = [
     avatar: 'cyh2',
     aka: ['cyh', 'CYsonHab'],
     contributions: ['2025-至今: Voidix联合创始人', '现任EternalStar服主', '负责次要编程开发'],
-  },
-  {
-    name: 'Almost Declaes',
-    role: '服务器管理员',
-    description: '游戏玩法设计师，擅长构思创新玩法并提出建设性意见',
-    avatar: 'Almost_Declaes',
-    aka: ['Hao_zi-Rat'],
-    contributions: ['2025-至今: 服务器玩法顾问', '提出多个服务器特色玩法方案', '善于发现游戏平衡性问题并提供解决方案'],
   },
   {
     name: 'ASKLL',

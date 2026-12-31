@@ -3,10 +3,11 @@
   "installCommand": "npm install",
   "outputDirectory": "dist",
   "nodeVersion": "24.11.0",
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/issue/*",
-      "destination": "/issue/index.html"
+      "source": "https://voidix.net/*",
+      "destination": "https://www.voidix.net/:splat",
+      "statusCode": 301
     }
   ],
   "headers": [
