@@ -66,9 +66,9 @@
     padding-inline: var(--gutter);
   }
   .voidix-logo-flow {
-    font-family: 'Inter', system-ui, sans-serif;
     font-size: 1.5rem;
-    font-weight: 700;
+    font-weight: 600;
+    letter-spacing: -0.045em;
     line-height: 1.25;
     background: linear-gradient(45deg, #6a93ff, #7367f0, #6a93ff, #7367f0, #6a93ff);
     background-size: 300% 300%;
