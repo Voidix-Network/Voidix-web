@@ -12,5 +12,5 @@
 
 ## Server addresses
 
-- Minigame server: `minigame.voidix.net`
-- Survival server: `survival.voidix.net`
+- Minigame server: `minigame.voidix.net` (Bedrock port: `10205`)
+- Survival server: `survival.voidix.net` (Bedrock port: `13401`)

@@ -28,7 +28,7 @@ export const metadata = {
     title: site.title,
     description: site.description,
     publishedTime: '2025-07-01T00:00:00+08:00',
-    updatedTime: '2026-12-31T00:00:00+08:00',
+    updatedTime: '2027-01-01T00:00:00+08:00',
   },
   status: {
     path: '/status/',
@@ -63,6 +63,7 @@ export const servers = [
     id: 'minigame',
     name: '小游戏',
     address: 'minigame.voidix.net',
+    bedrockPort: 10205,
     version: site.minigameVersions,
     icon: 'trophy',
     description: '我们有起床战争等玩法，更多玩法正在持续更新中！',
@@ -72,6 +73,7 @@ export const servers = [
     id: 'survival',
     name: '生存',
     address: 'survival.voidix.net',
+    bedrockPort: 13401,
     version: '1.7.2-最新',
     icon: 'mountain',
     description: '没有花里胡哨的特效，没有乱糟糟的界面，只有最纯净的生存',
@@ -91,7 +93,9 @@ export const faq = [
     [
       '请参考我们首页的',
       { label: 'Java 版和基岩版连接指南', href: '/#versions' },
-      '。通常您只需要在游戏的多人游戏菜单中添加我们的服务器地址即可。',
+      '。Java 版只需填写服务器地址。基岩版请分别填写地址和端口：',
+      servers.map(({ name, address, bedrockPort }) => `${name}服 ${address}（端口 ${bedrockPort}）`).join('，'),
+      '。',
     ],
   ],
   [

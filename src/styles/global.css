@@ -1,6 +1,19 @@
 @import 'tailwindcss/index.css';
 @config '../../tailwind.config.cjs';
 
+@font-face {
+  font-family: 'Geist Latin';
+  src: url('../../.astro/fonts/geist.woff2') format('woff2');
+  font-weight: 400 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono Latin';
+  src: url('../../.astro/fonts/geist-mono.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
 @layer base {
   :root {
     --canvas: #000;
@@ -66,27 +79,41 @@
     padding-inline: var(--gutter);
   }
   .voidix-logo-flow {
+    position: relative;
+    overflow: hidden;
     font-size: 1.5rem;
     font-weight: 600;
     letter-spacing: -0.045em;
     line-height: 1.25;
+    color: white;
+    background: black;
+    mix-blend-mode: lighten;
+  }
+  .voidix-logo-flow::after {
+    content: '';
+    position: absolute;
+    inset: -100% -200% -100% 0;
     background: linear-gradient(45deg, #6a93ff, #7367f0, #6a93ff, #7367f0, #6a93ff);
-    background-size: 300% 300%;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    mix-blend-mode: multiply;
     animation: voidix-gradient-flow 6s linear infinite;
+    animation-play-state: paused;
+  }
+  .voidix-logo-flow.in-view::after {
+    animation-play-state: running;
   }
   @keyframes voidix-gradient-flow {
-    from {
-      background-position: 0% 50%;
-    }
     to {
-      background-position: 100% 50%;
+      transform: translateX(calc(-200% / 3));
     }
   }
   @media (forced-colors: active) {
     .voidix-logo-flow {
-      -webkit-text-fill-color: currentColor;
+      mix-blend-mode: normal;
+      color: inherit;
+      background: none;
+    }
+    .voidix-logo-flow::after {
+      content: none;
     }
   }
   .action {

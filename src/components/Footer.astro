@@ -83,4 +83,9 @@ const community = [
 </style>
 <script>
   import '../scripts/realtime';
+
+  const wordmark = document.querySelector('.voidix-logo-flow')!;
+  new IntersectionObserver(([entry]) => {
+    wordmark.classList.toggle('in-view', entry.isIntersecting);
+  }).observe(wordmark);
 </script>

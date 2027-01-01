@@ -32,8 +32,17 @@ module.exports = {
         indigo: { 400: '#818cf8', 500: '#6366f1', 600: '#4f46e5' },
       },
       fontFamily: {
-        sans: ['Geist Variable', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+        sans: [
+          'Geist Latin',
+          'Geist Variable',
+          'PingFang SC',
+          'Microsoft YaHei',
+          'Noto Sans SC',
+          'system-ui',
+          'sans-serif',
+        ],
         mono: [
+          'Geist Mono Latin',
           'Geist Mono Variable',
           'PingFang SC',
           'Microsoft YaHei',

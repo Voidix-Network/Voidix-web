@@ -14,9 +14,9 @@ const versions = [
     label: '基岩版',
     icon: 'smartphone',
     steps: [
-      '启动 Minecraft 基岩版（Windows 10/11、Mobile、Xbox、PS、Switch），点击“游戏”，再选择“服务器”选项卡',
-      '滚动到底部，点击“添加服务器”，输入服务器名称、地址和端口',
-      '点击“保存”，然后在服务器列表中找到并加入 Voidix',
+      '启动 Minecraft 基岩版，点击“游戏”，选择“服务器”选项卡',
+      '点击“添加服务器”，自定义服务器名称，按所选服务器分别填写地址和端口',
+      '点击“保存”，在服务器列表中选择刚添加的服务器并加入',
     ],
   },
 ] as const;
@@ -77,14 +77,19 @@ const versions = [
                   <div>
                     <p>{step}</p>
                     {id === 'bedrock' && index === 1 && (
-                      <div class="mt-3 flex flex-wrap items-baseline gap-x-6 gap-y-1 text-sm leading-6 text-gray-400">
-                        <p>
-                          服务器名称：<code class="text-white">Voidix</code>（任意）
-                        </p>
-                        <p>
-                          端口：<code class="text-white">10205</code>
-                        </p>
-                      </div>
+                      <dl class="mt-3 space-y-3 text-sm leading-6">
+                        {servers.map(({ name, address, bedrockPort }) => (
+                          <div>
+                            <dt class="text-white">{name}服</dt>
+                            <dd class="flex flex-wrap items-center gap-x-5 text-gray-400">
+                              <CopyAddress address={address} />
+                              <span>
+                                端口：<code class="text-white">{bedrockPort}</code>
+                              </span>
+                            </dd>
+                          </div>
+                        ))}
+                      </dl>
                     )}
                   </div>
                 </li>

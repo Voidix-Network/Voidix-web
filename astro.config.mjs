@@ -1,8 +1,10 @@
 import { defineConfig, svgoOptimizer } from 'astro/config';
+import { buildFonts } from './scripts/subset-fonts.mjs';
 
 export default defineConfig({
   site: 'https://www.voidix.net',
   output: 'static',
+  integrations: [{ name: 'subset-fonts', hooks: { 'astro:config:setup': buildFonts } }],
   server: {
     host: 'localhost',
     port: 4321,
