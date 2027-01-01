@@ -1,5 +1,6 @@
 ---
 import { servers } from '../../data/site';
+import LucideIcon from '../LucideIcon.astro';
 ---
 
 <section class="wrap" id="about">
@@ -15,7 +16,7 @@ import { servers } from '../../data/site';
       <div class="metric">
         <div class="metric-header">
           <h3>在线玩家</h3>
-          <a href="/status/">查看完整状态 <span aria-hidden="true">→</span></a>
+          <a href="/status/">查看完整状态 <LucideIcon name="chevron-right" class="size-4" /></a>
         </div>
         <p class="value" data-total-players>—</p>
         <p data-stat-scope>小游戏与生存服合计</p>

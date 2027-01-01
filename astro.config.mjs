@@ -16,7 +16,12 @@ export default defineConfig({
   compressHTML: true,
   prefetch: false,
   vite: {
-    build: { target: 'es2022' },
+    build: {
+      target: 'es2022',
+      assetsInlineLimit(path, content) {
+        if (path.endsWith('.css')) return content.length < 12 * 1024;
+      },
+    },
     server: {
       // When the browser reaches Astro through localhost:4321, keep the
       // injected Vite client on that same socket instead of falling back to

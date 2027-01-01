@@ -11,6 +11,10 @@ export default {
   endOfLine: 'lf',
   overrides: [
     {
+      files: 'esa.jsonc',
+      options: { trailingComma: 'none' },
+    },
+    {
       files: '*.astro',
       options: {
         parser: 'astro',
