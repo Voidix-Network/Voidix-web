@@ -51,7 +51,7 @@ export const metadata = {
   privacy: {
     path: '/privacy/',
     title: '隐私政策 | Voidix',
-    updatedTime: '2026-12-31T00:00:00+08:00',
+    updatedTime: '2027-01-01T00:00:00+08:00',
     description:
       '了解 Voidix 官网如何处理访问记录、在线玩家信息和反馈。官网基本功能不依赖 Cookie，您可以在此管理或撤回对访问统计的同意。',
     type: 'article',
@@ -155,7 +155,7 @@ export const privacySections = [
   ],
   [
     '数据共享与第三方服务',
-    '• 网站托管、网络加速和服务器状态服务在处理请求时可能收到您的 IP 地址、设备和请求信息。\n• 状态页使用玩家 UUID 向 Minotar 请求头像。请求头像时，Minotar 会收到该 UUID 和访问者的 IP 地址。\n• 您同意访问统计后，Google Analytics、Microsoft Clarity、百度统计和字节跳动相关统计服务会依据各自的隐私政策处理数据。\n• 在法律要求、有效法律程序或处理安全事件时，我们可能披露必要信息。我们不出售个人信息。',
+    '• 网站托管、网络加速和服务器状态服务在处理请求时可能收到您的 IP 地址、设备和请求信息。\n• 状态页使用玩家 UUID 向 Minotar 请求头像。请求头像时，Minotar 会收到该 UUID 和访问者的 IP 地址。\n• 您同意访问统计后，Google Analytics、Microsoft Clarity、百度统计和字节跳动相关统计服务会依据各自的隐私政策处理数据。\n• 您同意访问统计后，阿里云 ESA 网页监测会接收当前页面的完整网址、浏览器信息和页面性能指标，用于分析加载速度和交互体验。\n• 在法律要求、有效法律程序或处理安全事件时，我们可能披露必要信息。我们不出售个人信息。',
   ],
   [
     '数据保留与您的权利',

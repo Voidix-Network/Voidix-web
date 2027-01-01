@@ -230,11 +230,24 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
             });
           });
         };
+        const loadEsa = () => {
+          const src = 'https://rjsperf.myalicdn.com/sdk.js';
+          if (document.querySelector(`script[src^="https://rjsperf.myalicdn.com/auto.js"], script[src^="${src}"]`))
+            return;
+          const sdk = document.createElement('script');
+          sdk.async = true;
+          sdk.src = src;
+          sdk.dataset.esa = '';
+          document.head.append(sdk);
+        };
         const disableAnalytics = () => {
+          window.removeEventListener('load', loadEsa);
           updateGoogleConsent(false);
           if (typeof window.clarity === 'function') window.clarity('consent', false);
           document
-            .querySelectorAll('script[data-ga], script[data-clarity], script[data-baidu], script[data-bytedance]')
+            .querySelectorAll(
+              'script[data-ga], script[data-clarity], script[data-baidu], script[data-bytedance], script[data-esa]',
+            )
             .forEach((script) => script.remove());
           try {
             clearAnalyticsCookies();
@@ -242,6 +255,8 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
         };
         const loadAnalytics = () => {
           updateGoogleConsent(true);
+          if (document.readyState === 'complete') loadEsa();
+          else window.addEventListener('load', loadEsa, { once: true });
           if (ga && !document.querySelector('script[data-ga]')) {
             const g = document.createElement('script');
             g.async = true;
