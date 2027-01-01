@@ -133,6 +133,30 @@
     opacity: 0.5;
     cursor: not-allowed;
   }
+  .hero ~ section {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 680px;
+  }
+  .hero ~ #servers {
+    contain-intrinsic-block-size: auto 1040px;
+  }
+  .hero ~ :is(#team, #timeline) {
+    contain-intrinsic-block-size: auto 1360px;
+  }
+  @media (width >= 768px) {
+    .hero ~ section {
+      contain-intrinsic-block-size: auto 450px;
+    }
+    .hero ~ #servers {
+      contain-intrinsic-block-size: auto 720px;
+    }
+    .hero ~ #team {
+      contain-intrinsic-block-size: auto 940px;
+    }
+    .hero ~ #timeline {
+      contain-intrinsic-block-size: auto 1220px;
+    }
+  }
   .home-section {
     padding-block: clamp(56px, 8vw, 112px);
     border-top: 1px solid var(--line);

@@ -149,7 +149,6 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
     menu.toggleAttribute('data-open', open);
   }
   const syncBorder = () => header.toggleAttribute('data-scrolled', scrollY > 0);
-  syncBorder();
   window.addEventListener('scroll', syncBorder, { passive: true });
   button.addEventListener('click', () => setOpen(!menu.hasAttribute('data-open')));
   document.addEventListener('click', (event) => {
