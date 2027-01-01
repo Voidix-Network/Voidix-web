@@ -118,7 +118,13 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
       )
     }
   </head>
-  <body data-ga={ga} data-clarity={clarity} data-baidu={baidu} data-bytedance={bytedance}>
+  <body
+    data-ga={ga}
+    data-clarity={clarity}
+    data-baidu={baidu}
+    data-bytedance={bytedance}
+    data-esa-sdk={meta.path === '/' ? 'https://rjsperf.myalicdn.com/sdk.js' : undefined}
+  >
     <svg class="absolute" width="0" height="0" aria-hidden="true">
       <defs><Logo id="voidix-logo" width="100%" height="100%" /></defs>
     </svg>
@@ -197,6 +203,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
         const clarity = document.body.dataset.clarity;
         const baidu = document.body.dataset.baidu;
         const bytedance = document.body.dataset.bytedance;
+        const esaSdk = document.body.dataset.esaSdk;
         const analyticsCookieName =
           /^(?:_ga(?:_|$)|_gid$|_gat(?:_|$)|_gcl_au$|_clck$|_clsk$|CLID$|ANONCHK$|MR$|MUID$|SM$|Hm_lvt_|Hm_lpvt_|HMACCOUNT$|BAIDUID$|tt_webid|ttwid$)/;
         const syncConsentStatus = () => {
@@ -231,12 +238,11 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
           });
         };
         const loadEsa = () => {
-          const src = 'https://rjsperf.myalicdn.com/sdk.js';
-          if (document.querySelector(`script[src^="https://rjsperf.myalicdn.com/auto.js"], script[src^="${src}"]`))
+          if (document.querySelector(`script[src^="https://rjsperf.myalicdn.com/auto.js"], script[src^="${esaSdk}"]`))
             return;
           const sdk = document.createElement('script');
           sdk.async = true;
-          sdk.src = src;
+          sdk.src = esaSdk;
           sdk.dataset.esa = '';
           document.head.append(sdk);
         };
@@ -255,8 +261,10 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
         };
         const loadAnalytics = () => {
           updateGoogleConsent(true);
-          if (document.readyState === 'complete') loadEsa();
-          else window.addEventListener('load', loadEsa, { once: true });
+          if (esaSdk) {
+            if (document.readyState === 'complete') loadEsa();
+            else window.addEventListener('load', loadEsa, { once: true });
+          }
           if (ga && !document.querySelector('script[data-ga]')) {
             const g = document.createElement('script');
             g.async = true;
