@@ -1,4 +1,4 @@
-import { defineConfig } from 'astro/config';
+import { defineConfig, svgoOptimizer } from 'astro/config';
 
 export default defineConfig({
   site: 'https://www.voidix.net',
@@ -11,17 +11,13 @@ export default defineConfig({
   build: {
     format: 'directory',
     assets: '_astro',
-    inlineStylesheets: 'auto',
+    inlineStylesheets: 'always',
   },
+  experimental: { svgOptimizer: svgoOptimizer() },
   compressHTML: true,
   prefetch: false,
   vite: {
-    build: {
-      target: 'es2022',
-      assetsInlineLimit(path, content) {
-        if (path.endsWith('.css')) return content.length < 12 * 1024;
-      },
-    },
+    build: { target: 'es2022' },
     server: {
       // When the browser reaches Astro through localhost:4321, keep the
       // injected Vite client on that same socket instead of falling back to

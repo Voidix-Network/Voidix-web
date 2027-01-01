@@ -2,6 +2,8 @@
 import '@fontsource-variable/geist';
 import '@fontsource-variable/geist-mono';
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
+import geistMonoLatin from '@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2?url';
+import Logo from '../../public/logo.svg';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -68,8 +70,8 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {meta.path === '/' && <link rel="preload" href="/logo.svg" as="image" fetchpriority="high" />}
     <link rel="preload" href={geistLatin} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="preload" href={geistMonoLatin} as="font" type="font/woff2" crossorigin="anonymous" />
     <meta name="theme-color" content="#000000" />
     <meta name="color-scheme" content="dark" />
     <title>{meta.title}</title>
@@ -117,6 +119,9 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
     }
   </head>
   <body data-ga={ga} data-clarity={clarity} data-baidu={baidu} data-bytedance={bytedance}>
+    <svg class="absolute" width="0" height="0" aria-hidden="true">
+      <defs><Logo id="voidix-logo" width="100%" height="100%" /></defs>
+    </svg>
     <a class="skip-to-content" href="#main-content">跳转到主内容</a>
     <aside class="consent-bar" data-consent-banner hidden aria-label="分析 Cookie">
       <div class="wrap" data-nosnippet>

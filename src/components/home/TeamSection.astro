@@ -3,6 +3,8 @@ import LucideIcon from '../LucideIcon.astro';
 import PlayerGroup from './PlayerGroup.astro';
 import { team } from '../../data/site';
 
+const avatars = import.meta.glob<ImageMetadata>('../../../public/avatars/*.png', { eager: true, import: 'default' });
+
 const rules = [
   {
     icon: 'shield' as const,
@@ -44,7 +46,7 @@ const rules = [
           <article class="border-t border-white/10 py-6 md:last:odd:col-span-2">
             <div class="flex gap-4">
               <img
-                src={`/avatars/${member.avatar}.png`}
+                src={avatars[`../../../public/avatars/${member.avatar}.png`].src}
                 width="56"
                 height="56"
                 alt={`${member.name}的Minecraft头像`}

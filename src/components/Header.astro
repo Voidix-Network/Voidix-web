@@ -10,7 +10,7 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
 <header data-site-header>
   <nav class="wrap flex h-16 items-center" aria-label="主导航">
     <a class="logo" href="/" aria-label="Voidix 首页">
-      <img src="/logo.svg" width="52" height="52" alt="" />
+      <svg width="52" height="52" aria-hidden="true"><use href="#voidix-logo"></use></svg>
     </a>
     <button type="button" aria-label="主菜单" aria-expanded="false" aria-controls="mobile-menu" data-mobile-menu-button>
       <span></span><span></span>
@@ -45,11 +45,11 @@ const links = [{ href: '/#servers', label: '服务器' }, ...navigation];
   .logo {
     margin-left: -5px;
   }
-  .logo img {
+  .logo svg {
     filter: brightness(1.4);
     transition: transform 300ms var(--ease-out);
   }
-  .logo:is(:hover, :focus-visible) img {
+  .logo:is(:hover, :focus-visible) svg {
     transform: scale(1.08);
   }
   .links,

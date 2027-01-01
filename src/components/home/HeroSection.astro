@@ -13,7 +13,8 @@ const highlights = [
   <div class="wrap frame">
     <div class="stage">
       <div class="art">
-        <img src="/logo.svg" alt="Voidix" fetchpriority="high" width="420" height="420" />
+        <svg class="glow" aria-hidden="true"><use href="#voidix-logo"></use></svg>
+        <svg role="img" aria-label="Voidix"><use href="#voidix-logo"></use></svg>
       </div>
       <header>
         <h1 id="headline">下一代<wbr />公益服务器</h1>
@@ -100,23 +101,19 @@ const highlights = [
     display: grid;
     place-items: center;
   }
-  .art img,
-  .art::before {
+  .art svg {
     position: absolute;
     width: var(--logo-size);
-    max-width: none;
-    aspect-ratio: 1;
+    height: var(--logo-size);
   }
-  .art::before {
-    content: '';
-    background: url('/logo.svg') center / contain no-repeat;
+  .glow {
     filter: blur(34px);
     opacity: 0.62;
     transition:
       opacity 0.5s,
       transform 0.5s;
   }
-  .stage:has([aria-expanded='true']) .art::before {
+  .stage:has([aria-expanded='true']) .glow {
     opacity: 0.95;
     transform: scale(1.12);
   }
@@ -192,7 +189,6 @@ const highlights = [
   .highlights:has([aria-expanded='true']) button[aria-expanded='false'] strong {
     color: var(--muted);
   }
-  .stage header,
   .networks,
   .highlights button {
     animation: fadeInUp 520ms var(--ease-out) backwards;
@@ -206,12 +202,11 @@ const highlights = [
   .networks {
     animation-delay: 190ms;
   }
-  .art img {
+  .art [role='img'] {
     animation: assemble 720ms var(--ease-out) backwards;
   }
   @keyframes assemble {
     from {
-      opacity: 0;
       transform: translateY(16px) scale(0.88);
     }
   }
