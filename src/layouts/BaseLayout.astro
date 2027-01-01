@@ -148,6 +148,27 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
         </div>
       </div>
     </aside>
+    <script is:inline>
+      const consentKey = 'voidix-analytics-consent';
+      const readConsent = () => {
+        try {
+          const value = localStorage.getItem(consentKey);
+          return value === 'true' || value === 'false' ? value : null;
+        } catch {
+          return null;
+        }
+      };
+      const consentBanner = document.querySelector('[data-consent-banner]');
+      const syncBannerHeight = () => {
+        document.documentElement.style.setProperty('--consent-height', consentBanner.offsetHeight + 'px');
+      };
+      // 首页可能在页脚脚本到达前绘制，先为提示条预留实际高度。
+      if (location.pathname === '/' && readConsent() === null) {
+        consentBanner.hidden = false;
+        syncBannerHeight();
+      }
+      new ResizeObserver(syncBannerHeight).observe(consentBanner);
+    </script>
     <Header currentPath={meta.path} />
     <main id="main-content" class="pt-16"><slot /></main>
     <Footer />
@@ -181,24 +202,12 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
       }
 
       (() => {
-        const key = 'voidix-analytics-consent';
-        const banner = document.querySelector('[data-consent-banner]');
         const status = document.querySelector('[data-cookie-status]');
         const reset = document.querySelector('[data-reset-consent]');
-        const readConsent = () => {
-          try {
-            return localStorage.getItem(key);
-          } catch {
-            return null;
-          }
-        };
         let value = readConsent();
         try {
           localStorage.removeItem('voidix_user');
         } catch {}
-        new ResizeObserver(() => {
-          document.documentElement.style.setProperty('--consent-height', banner.offsetHeight + 'px');
-        }).observe(banner);
         const ga = document.body.dataset.ga;
         const clarity = document.body.dataset.clarity;
         const baidu = document.body.dataset.baidu;
@@ -208,8 +217,8 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
           /^(?:_ga(?:_|$)|_gid$|_gat(?:_|$)|_gcl_au$|_clck$|_clsk$|CLID$|ANONCHK$|MR$|MUID$|SM$|Hm_lvt_|Hm_lpvt_|HMACCOUNT$|BAIDUID$|tt_webid|ttwid$)/;
         const syncConsentStatus = () => {
           const allowed = value === 'true';
-          const chosen = allowed || value === 'false';
-          banner.hidden = chosen || Boolean(status);
+          const chosen = value !== null;
+          consentBanner.hidden = chosen || Boolean(status);
           if (!status) return;
           status.textContent = allowed ? '已同意' : chosen ? '已拒绝' : '未选择';
           status.classList.toggle('allowed', allowed);
@@ -314,8 +323,8 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
         };
         const saveConsent = (next) => {
           try {
-            if (next === null) localStorage.removeItem(key);
-            else localStorage.setItem(key, next);
+            if (next === null) localStorage.removeItem(consentKey);
+            else localStorage.setItem(consentKey, next);
           } catch {}
           applyConsent(next);
         };
@@ -329,7 +338,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
           if (next !== value) applyConsent(next);
         };
         window.addEventListener('storage', (event) => {
-          if (event.key === key || event.key === null) refreshConsent();
+          if (event.key === consentKey || event.key === null) refreshConsent();
         });
         window.addEventListener('pageshow', (event) => {
           if (event.persisted) refreshConsent();
