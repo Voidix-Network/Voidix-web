@@ -29,24 +29,29 @@ const requirements = [
       <h2 class="mb-4 text-xl font-medium">反馈渠道</h2>
       <div class="grid gap-3 md:grid-cols-2 md:gap-5">
         {
-          channels.map(([name, description, icon, href]) => (
-            <a
-              href={href}
-              target={href.startsWith('mailto:') ? undefined : '_blank'}
-              rel={href.startsWith('mailto:') ? undefined : 'noopener noreferrer'}
-              class="group flex items-center gap-3 rounded-xl border bg-[var(--surface)] px-4 py-5 transition-colors hover:border-gray-600 hover:bg-gray-800 sm:px-5"
-            >
-              <LucideIcon name={icon} class="size-5 shrink-0" />
-              <span class="min-w-0 flex-1 wrap-anywhere">
-                <span class="font-medium">{name}</span>
-                <small class="mt-1 block text-sm text-gray-400">{description}</small>
-              </span>
-              <LucideIcon
-                name="external-link"
-                class="size-4 shrink-0 text-gray-400 transition-colors group-hover:text-white"
-              />
-            </a>
-          ))
+          channels.map(([name, description, icon, href]) => {
+            const external = href.startsWith('https:');
+            return (
+              <a
+                href={href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+                class="group flex items-center gap-3 rounded-xl border bg-[var(--surface)] px-4 py-5 transition-colors hover:border-gray-600 hover:bg-gray-800 sm:px-5"
+              >
+                <LucideIcon name={icon} class="size-5 shrink-0" />
+                <span class="min-w-0 flex-1 wrap-anywhere">
+                  <span class="font-medium">{name}</span>
+                  <small class="mt-1 block text-sm text-gray-400">{description}</small>
+                </span>
+                {external && (
+                  <LucideIcon
+                    name="external-link"
+                    class="size-4 shrink-0 text-gray-400 transition-colors group-hover:text-white"
+                  />
+                )}
+              </a>
+            );
+          })
         }
       </div>
     </section>

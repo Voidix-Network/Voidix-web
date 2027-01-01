@@ -135,11 +135,18 @@ document.querySelector('[data-server-groups]')?.addEventListener('click', (event
   find(button.closest('article')!, '[data-player-panel]').hidden = open;
 });
 
+const colors = {
+  unknown: { text: 'text-gray-400', dot: 'bg-gray-400' },
+  warning: { text: 'text-yellow-400', dot: 'bg-yellow-500' },
+  online: { text: 'text-green-400', dot: 'bg-green-500' },
+  offline: { text: 'text-red-400', dot: 'bg-red-500' },
+};
+const statusTextColors = Object.values(colors).map(({ text }) => text);
+
 function renderNetwork(id: Network, status: Status | null | undefined) {
   const online = status && status.onlineServers > 0;
-  const warning = !status || status.maintenance;
-  const color = warning ? 'text-yellow-400' : online ? 'text-green-400' : 'text-red-400';
-  const dot = warning ? 'bg-yellow-500 animate-pulse' : online ? 'bg-green-500 animate-pulse' : 'bg-red-500';
+  let color = colors.unknown;
+  if (status) color = status.maintenance ? colors.warning : online ? colors.online : colors.offline;
   document.querySelectorAll<HTMLElement>(`[data-status="${id}"], [data-network-status="${id}"]`).forEach((node) => {
     const detailed = node.hasAttribute('data-network-status');
     if (!status) node.textContent = status === undefined ? '连接中...' : '重连中...';
@@ -148,11 +155,12 @@ function renderNetwork(id: Network, status: Status | null | undefined) {
       const label = online ? `代理在线 ${status.totalPlayers} 人` : '离线';
       node.textContent = status.maintenance === null ? label + ' · 维护状态未知' : label;
     } else node.textContent = online ? `${status.totalPlayers} 人在线` : '离线';
-    node.classList.remove('text-gray-400', 'text-red-400', 'text-yellow-400', 'text-green-400');
-    node.classList.add(color);
+    node.classList.remove(...statusTextColors);
+    node.classList.add(color.text);
   });
   document.querySelectorAll<HTMLElement>(`[data-status-dot="${id}"]`).forEach((node) => {
-    node.className = 'size-2 shrink-0 rounded-full ' + dot;
+    node.className = 'size-2 shrink-0 rounded-full ' + color.dot;
+    if (online || status?.maintenance) node.classList.add('animate-pulse');
   });
   writeMetric(`[data-current-uptime="${id}"]`, status ? format(status.runtime.current_running_time) : '—');
   write(`[data-total-uptime="${id}"]`, status ? format(status.runtime.total_running_time) : '—');
@@ -171,7 +179,7 @@ function renderTotals() {
   const complete = connected.length === networks.length;
   const loading = Object.values(sources).includes(undefined);
   const text = complete ? '已连接' : loading ? '连接中...' : connected.length ? '部分连接中断，正在重连' : '重连中...';
-  const dot = complete ? 'bg-green-400' : 'bg-yellow-400';
+  const dot = complete ? 'bg-green-400' : 'bg-gray-400';
   write('[data-connection-text]', text);
   const indicator = document.querySelector('[data-connection-dot]');
   if (indicator) indicator.className = 'h-2 w-2 rounded-full ' + dot;
@@ -187,17 +195,23 @@ function renderTotals() {
 
   const maintenance = servers.filter(({ id }) => sources[id]?.maintenance);
   const allOnline = complete && connected.every((s) => s.onlineServers > 0);
-  const healthy = allOnline && connected.every((s) => s.maintenance === false);
-  find(document, '[data-footer-dot]').className =
-    'size-2 shrink-0 rounded-full ' + (healthy ? 'bg-green-400' : 'bg-yellow-400');
-  const footer = find(document, '[data-footer-status]');
-  footer.className = 'text-sm font-medium ' + (healthy ? 'text-green-400' : 'text-yellow-400');
   let summary = text;
+  let color = colors.unknown;
   if (maintenance.length) {
     summary = maintenance.map(({ name }) => name + '服').join('、') + '维护中';
     if (!complete) summary += ' · ' + text;
-  } else if (allOnline) summary = healthy ? '正常运行' : '在线 · 维护状态未知';
-  else if (complete) summary = online ? '部分离线' : '离线';
+    color = colors.warning;
+  } else if (allOnline) {
+    const healthy = connected.every((s) => s.maintenance === false);
+    summary = healthy ? '正常运行' : '在线 · 维护状态未知';
+    color = healthy ? colors.online : colors.warning;
+  } else if (complete) {
+    summary = online ? '部分离线' : '离线';
+    color = online ? colors.warning : colors.offline;
+  }
+  find(document, '[data-footer-dot]').className = 'size-2 shrink-0 rounded-full ' + color.dot;
+  const footer = find(document, '[data-footer-status]');
+  footer.className = 'text-sm font-medium ' + color.text;
   footer.textContent = '服务器状态: ' + summary;
 }
 

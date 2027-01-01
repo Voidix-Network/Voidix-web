@@ -13,7 +13,7 @@ import { metadata, servers } from '../data/site';
       <Breadcrumb current="服务器状态" />
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-gray-400" data-nosnippet>
         <span class="flex items-center gap-2" role="status">
-          <i class="size-2 rounded-full bg-gray-400" data-connection-dot></i>
+          <span class="size-2 rounded-full bg-gray-400" data-connection-dot aria-hidden="true"></span>
           <span data-connection-text>连接中...</span>
         </span>
         <span class="tabular-nums max-[360px]:sr-only">
@@ -99,7 +99,7 @@ import { metadata, servers } from '../data/site';
     <template id="server-card">
       <article>
         <div class="server-row">
-          <i data-dot></i>
+          <span data-dot aria-hidden="true"></span>
           <div class="row-title">
             <h3 class="font-medium" data-name></h3>
             <p class="text-sm text-gray-400" data-description></p>

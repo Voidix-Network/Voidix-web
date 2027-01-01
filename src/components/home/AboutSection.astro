@@ -27,7 +27,7 @@ import LucideIcon from '../LucideIcon.astro';
             <div class="metric-header">
               <h3>{name}运行时间</h3>
               <a href={`/status/#${id}`}>
-                <i class="size-2 rounded-full bg-gray-400" data-status-dot={id} />
+                <span class="size-2 rounded-full bg-gray-400" data-status-dot={id} aria-hidden="true" />
                 <span data-status={id}>连接中...</span>
               </a>
             </div>

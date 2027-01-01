@@ -1,7 +1,7 @@
 ---
 import LucideIcon from '../LucideIcon.astro';
 import PlayerGroup from './PlayerGroup.astro';
-import { team } from '../../data/site';
+import { site, team } from '../../data/site';
 
 const avatars = import.meta.glob<ImageMetadata>('../../../public/avatars/*.png', { eager: true, import: 'default' });
 
@@ -125,8 +125,18 @@ const rules = [
         </a>
         <div class="mt-6 flex gap-3 border-t border-white/10 pt-6">
           <LucideIcon name="alert-triangle" class="mt-1 h-4 w-4 flex-shrink-0 text-amber-300" />
-          <p class="text-sm leading-6 text-gray-500">
-            违反服务器规则可能导致警告、暂时封禁或永久封禁。如果您对处罚有异议，可以通过渠道进行申诉。
+          <p class="text-sm leading-6 text-pretty text-gray-400">
+            违反服务器规则可能导致警告、暂时封禁或永久封禁。如需申诉，请在
+            <a
+              href={site.qqGroupUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="underline underline-offset-4 hover:text-white">QQ 群</a
+            >
+            联系管理员，或发邮件至
+            <a href="mailto:support@voidix.net" class="underline underline-offset-4 hover:text-white"
+              >support@voidix.net</a
+            >。
           </p>
         </div>
       </div>

@@ -13,8 +13,9 @@ import { site, type Meta } from '../data/site';
 interface Props {
   meta: Meta;
   schema?: Record<string, unknown>;
+  showConsentBanner?: boolean;
 }
-const { meta, schema } = Astro.props;
+const { meta, schema, showConsentBanner = true } = Astro.props;
 const home = new URL('/', Astro.site).href;
 const canonical = new URL(meta.path, home).href;
 const logo = new URL('/logo.png', home).href;
@@ -129,25 +130,34 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
       <defs><Logo id="voidix-logo" width="100%" height="100%" /></defs>
     </svg>
     <a class="skip-to-content" href="#main-content">跳转到主内容</a>
-    <aside class="consent-bar" data-consent-banner hidden aria-label="分析 Cookie">
-      <div class="wrap" data-nosnippet>
-        <div>
-          <h2 class="mb-1 flex items-center gap-2 font-medium text-white">
-            <LucideIcon name="cookie" class="size-4" />分析 Cookie
-          </h2>
-          <p>
-            我们希望使用分析 Cookie 了解网站的使用情况。您可以拒绝，网站功能不受影响。<a
-              href="/privacy/#analytics"
-              class="ml-1 underline underline-offset-4">了解更多</a
-            >
-          </p>
-        </div>
-        <div class="flex shrink-0 gap-2">
-          <button class="action small" data-consent="deny">不同意</button>
-          <button class="action small" data-consent="allow">同意</button>
-        </div>
-      </div>
-    </aside>
+    {
+      showConsentBanner && (
+        <aside class="consent-bar" data-consent-banner hidden aria-labelledby="consent-title">
+          <div class="wrap" data-nosnippet>
+            <div>
+              <h2 id="consent-title" class="mb-1 flex items-center gap-2 font-medium text-white">
+                <LucideIcon name="cookie" class="size-4" />
+                访问统计与搜索收录
+              </h2>
+              <p>
+                经您同意，我们会使用分析 Cookie，并向头条搜索提交页面网址。拒绝不影响网站功能。
+                <a href="/privacy/#analytics" class="ml-1 underline underline-offset-4">
+                  了解更多
+                </a>
+              </p>
+            </div>
+            <div class="flex shrink-0 gap-2">
+              <button type="button" class="action small" data-consent="deny">
+                不同意
+              </button>
+              <button type="button" class="action small" data-consent="allow">
+                同意
+              </button>
+            </div>
+          </div>
+        </aside>
+      )
+    }
     <script is:inline>
       const consentKey = 'voidix-analytics-consent';
       const readConsent = () => {
@@ -159,15 +169,16 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
         }
       };
       const consentBanner = document.querySelector('[data-consent-banner]');
-      const syncBannerHeight = () => {
-        document.documentElement.style.setProperty('--consent-height', consentBanner.offsetHeight + 'px');
-      };
-      // 首页可能在页脚脚本到达前绘制，先为提示条预留实际高度。
-      if (location.pathname === '/' && readConsent() === null) {
-        consentBanner.hidden = false;
-        syncBannerHeight();
+      if (consentBanner) {
+        const syncBannerHeight = () => {
+          document.documentElement.style.setProperty('--consent-height', consentBanner.offsetHeight + 'px');
+        };
+        if (readConsent() === null) {
+          consentBanner.hidden = false;
+          syncBannerHeight();
+        }
+        new ResizeObserver(syncBannerHeight).observe(consentBanner);
       }
-      new ResizeObserver(syncBannerHeight).observe(consentBanner);
     </script>
     <Header currentPath={meta.path} />
     <main id="main-content" class="pt-16"><slot /></main>
@@ -200,6 +211,12 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
       function gtag() {
         window.dataLayer.push(arguments);
       }
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+      });
 
       (() => {
         const status = document.querySelector('[data-cookie-status]');
@@ -218,7 +235,7 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
         const syncConsentStatus = () => {
           const allowed = value === 'true';
           const chosen = value !== null;
-          consentBanner.hidden = chosen || Boolean(status);
+          if (consentBanner) consentBanner.hidden = chosen;
           if (!status) return;
           status.textContent = allowed ? '已同意' : chosen ? '已拒绝' : '未选择';
           status.classList.toggle('allowed', allowed);
@@ -303,7 +320,9 @@ const structuredData = { '@context': 'https://schema.org', '@graph': [organizati
             b.dataset.baidu = baidu;
             document.head.append(b);
           }
-          if (bytedance && !document.querySelector('script[data-bytedance]')) {
+          // 头条推送脚本会读取完整的 location.href，包括查询参数和锚点。
+          const canonical = document.querySelector('link[rel="canonical"]')?.href;
+          if (bytedance && location.href === canonical && !document.querySelector('script[data-bytedance]')) {
             const t = document.createElement('script');
             t.async = true;
             t.id = 'ttzz';

@@ -60,7 +60,7 @@ const highlights = [
             <span class="version">兼容 {version}</span>
             <a href={`/status/#${id}`} class="flex items-center gap-2 whitespace-nowrap text-sm">
               <>
-                <i data-status-dot={id} class="size-2 rounded-full bg-gray-400" />
+                <span data-status-dot={id} class="size-2 rounded-full bg-gray-400" aria-hidden="true" />
                 <span data-status={id} data-nosnippet>
                   连接中...
                 </span>
